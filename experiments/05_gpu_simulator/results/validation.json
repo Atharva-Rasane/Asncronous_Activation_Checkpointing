@@ -1,0 +1,48 @@
+{
+  "exp01 GPT-2 124M (d12), T=128": {
+    "scale": 0.6726606095631492,
+    "source": "01_native_cuda_checkpointing/results/summary.csv",
+    "measured_backward_ms": {
+      "base": 6.078,
+      "sync": 7.457,
+      "asyn": 6.973
+    },
+    "simulated_backward_ms": {
+      "base": 4.955089615446543,
+      "sync": 6.020053206506802,
+      "asyn": 5.3979292095763975
+    },
+    "hidden_measured": 0.3509789702683105,
+    "hidden_simulated": 0.5841739587651334,
+    "what_if_hidden": {
+      "equal priority": 0.5841739587651334,
+      "backward high priority": 0.6285648850599347,
+      "recovery high priority": 0.5505467174516744,
+      "interference 0.1": 0.46144358515782874,
+      "interference 0.25": 0.2872264433344722
+    }
+  },
+  "exp02 GPT-2 774M (d36), T=1024, Checkmate": {
+    "scale": 0.5058564113472507,
+    "source": "02_checkmate_schedule/results/context_1024_d36_early_stop/*/summary.csv",
+    "measured_backward_ms": {
+      "base": 132.828,
+      "sync": 159.969,
+      "asyn": 154.95
+    },
+    "simulated_backward_ms": {
+      "base": 131.31079647692752,
+      "sync": 155.71237971469853,
+      "asyn": 154.8527292594303
+    },
+    "hidden_measured": 0.18492317895434976,
+    "hidden_simulated": 0.035229290119895895,
+    "what_if_hidden": {
+      "equal priority": 0.035229290119895895,
+      "backward high priority": 0.04775893236686155,
+      "recovery high priority": 0.027145912245882184,
+      "interference 0.1": 0.03487106751183758,
+      "interference 0.25": 0.034632252439806464
+    }
+  }
+}
