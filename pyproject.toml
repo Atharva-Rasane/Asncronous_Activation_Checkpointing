@@ -18,9 +18,9 @@ package = false
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-extraPaths = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator"]
+extraPaths = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator", "experiments/06_zero_cpu"]
 
 [tool.pytest.ini_options]
-testpaths = ["experiments/04_cpu_reference/tests", "experiments/05_gpu_simulator/tests"]
-pythonpath = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator"]
+testpaths = ["experiments/04_cpu_reference/tests", "experiments/05_gpu_simulator/tests", "experiments/06_zero_cpu/tests"]
+pythonpath = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator", "experiments/06_zero_cpu"]
 addopts = "-q"

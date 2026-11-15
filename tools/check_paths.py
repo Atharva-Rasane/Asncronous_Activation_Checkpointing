@@ -23,6 +23,17 @@ INCLUDE_DIRS = [THIRD / "llm.c" / "dev", THIRD / "llm.c", THIRD, THIRD / "cutlas
 # Packages installed with pip, so they are not expected as local files.
 PIP_PACKAGES = {"numpy", "matplotlib", "plotly", "torch", "cvxpy", "pandas", "scipy", "checkmate", "pytest"}
 
+def _pytest_pythonpath() -> list[Path]:
+    pyproject = ROOT / "pyproject.toml"
+    if not pyproject.exists():
+        return []
+    import tomllib
+    cfg = tomllib.loads(pyproject.read_text()).get("tool", {}).get("pytest", {}).get("ini_options", {})
+    return [ROOT / p for p in cfg.get("pythonpath", [])]
+
+
+SHARED_DIRS = _pytest_pythonpath()
+
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
 PS_LITERAL = re.compile(r"'([^'$]+\.(?:cu|cuh|h|py))'")
@@ -72,8 +83,8 @@ def check_python(path, problems):
         for name in names:
             if name in sys.stdlib_module_names or name in PIP_PACKAGES:
                 continue
-            # tests/ import from their parent folder (pytest `pythonpath` in pyproject.toml).
-            search = [path.parent] + ([path.parent.parent] if path.parent.name == "tests" else [])
+            # tests/ import from their parent folder; shared modules live in pyproject's pytest `pythonpath`.
+            search = [path.parent] + ([path.parent.parent] if path.parent.name == "tests" else []) + SHARED_DIRS
             if not any((d / f"{name}.py").exists() or (d / name).is_dir() for d in search):
                 problems.append(f"{path.relative_to(ROOT)}: local import '{name}' not found beside the script")
     # A local file that shadows a stdlib module breaks imports elsewhere (e.g. profile.py vs cProfile).

@@ -18,6 +18,7 @@ of later layers, on a second CUDA stream, so that its cost is hidden?
 | [`experiments/03_pytorch_stream_overlap`](experiments/03_pytorch_stream_overlap/README.md) | PyTorch two-stream overlap of independent forward/backward workloads across 7 model families | NVIDIA GPU, PyTorch |
 | [`experiments/04_cpu_reference`](experiments/04_cpu_reference/README.md) | CPU re-implementation of the async schedule (threads as streams), with bit-exact gradient tests, a negative-control race test and a timing demo | Python only: `uv sync` |
 | [`experiments/05_gpu_simulator`](experiments/05_gpu_simulator/README.md) | Discrete-event GPU model running the exact exp 01/02 schedules; calibrated on forward time, predicts 774M backward within 3%; shows SM idleness alone can't explain large-model overlap | Python only |
+| [`experiments/06_zero_cpu`](experiments/06_zero_cpu/README.md) | ZeRO stages 0–3 from scratch on CPU processes (gloo); trains identically to single-process, memory and communication match the ZeRO formulas | Python only |
 | [`docs/REVIEW.md`](docs/REVIEW.md) | Code review of experiments 1–3: verified-correct parts, open issues, methodology notes | — |
 | [`third_party/`](third_party/README.md) | Vendored llm.c, cutlass and Checkmate (shared by experiments 1 and 2), their provenance, and our local llm.c patch | — |
 | [`tools/check_paths.py`](tools/check_paths.py) | Static check that links, `#include`s, build-script paths and Python imports all resolve. Run after moving files | Python 3 only |
