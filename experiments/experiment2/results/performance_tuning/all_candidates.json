@@ -1,0 +1,257 @@
+[
+  {
+    "path": "experiments\\experiment2\\results\\performance_tuning\\candidates\\graph_async",
+    "configuration": {
+      "cuda_graphs": true,
+      "compact": false,
+      "workspace_mib": 32,
+      "pool_slots": 18,
+      "layers": 36,
+      "model_descriptor": "d36",
+      "sequence_length": 1024,
+      "batch_size": 1,
+      "reference_workspace_mib": 32,
+      "parameter_bytes": 1548180480
+    },
+    "measured_iterations": 24,
+    "mean_iteration_ms": 227.2065333,
+    "mean_backward_ms": 161.331859,
+    "total_training_ms": 5603.3389,
+    "postrun_validation": {
+      "gradient_elements": 774090240,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 24
+    }
+  },
+  {
+    "path": "experiments\\experiment2\\results\\performance_tuning\\candidates\\spread",
+    "configuration": {
+      "cuda_graphs": false,
+      "compact": false,
+      "workspace_mib": 32,
+      "pool_slots": 18,
+      "layers": 36,
+      "model_descriptor": "d36",
+      "sequence_length": 1024,
+      "batch_size": 1,
+      "reference_workspace_mib": 32,
+      "parameter_bytes": 1548180480
+    },
+    "measured_iterations": 36,
+    "mean_iteration_ms": 227.4436694,
+    "mean_backward_ms": 161.3552568,
+    "total_training_ms": 8413.7981,
+    "postrun_validation": {
+      "gradient_elements": 774090240,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 36
+    }
+  },
+  {
+    "path": "experiments\\experiment2\\results\\performance_tuning\\candidates\\lookahead2",
+    "configuration": {
+      "cuda_graphs": false,
+      "compact": false,
+      "workspace_mib": 32,
+      "pool_slots": 17,
+      "layers": 36,
+      "model_descriptor": "d36",
+      "sequence_length": 1024,
+      "batch_size": 1,
+      "reference_workspace_mib": 32,
+      "parameter_bytes": 1548180480
+    },
+    "measured_iterations": 36,
+    "mean_iteration_ms": 228.9152556,
+    "mean_backward_ms": 162.8581246,
+    "total_training_ms": 8466.5986,
+    "postrun_validation": {
+      "gradient_elements": 774090240,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 36
+    }
+  },
+  {
+    "path": "experiments\\experiment2\\results\\performance_tuning\\candidates\\early_stop_trial",
+    "configuration": {
+      "replay_early_stop": true,
+      "cuda_graphs": false,
+      "compact": false,
+      "workspace_mib": 32,
+      "pool_slots": 18,
+      "layers": 36,
+      "model_descriptor": "d36",
+      "sequence_length": 1024,
+      "batch_size": 1,
+      "reference_workspace_mib": 32,
+      "parameter_bytes": 1548180480
+    },
+    "measured_iterations": 36,
+    "mean_iteration_ms": 220.9939806,
+    "mean_backward_ms": 154.871379,
+    "total_training_ms": 8181.427,
+    "postrun_validation": {
+      "gradient_elements": 774090240,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 36
+    }
+  },
+  {
+    "path": "experiments\\experiment2\\results\\performance_tuning\\early_stop\\async",
+    "configuration": {
+      "backward_priority": false,
+      "replay_early_stop": true,
+      "cuda_graphs": false,
+      "compact": false,
+      "workspace_mib": 32,
+      "pool_slots": 18,
+      "layers": 36,
+      "model_descriptor": "d36",
+      "sequence_length": 1024,
+      "batch_size": 1,
+      "reference_workspace_mib": 32,
+      "parameter_bytes": 1548180480
+    },
+    "measured_iterations": 120,
+    "mean_iteration_ms": 221.1274375,
+    "mean_backward_ms": 154.9497706,
+    "total_training_ms": 27288.382,
+    "postrun_validation": {
+      "gradient_elements": 774090240,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 120
+    },
+    "paired": {
+      "means": {
+        "sync": {
+          "iterations": 120,
+          "mean_iteration_ms": 234.88714166666668,
+          "mean_backward_ms": 166.35367253666666
+        },
+        "async": {
+          "iterations": 120,
+          "mean_iteration_ms": 231.3048375,
+          "mean_backward_ms": 162.24127642583332
+        }
+      },
+      "rounds": 12,
+      "async_speedup_percent": 1.525117186597813,
+      "bootstrap_95_percent_interval": [
+        1.029849705033381,
+        1.943971529127475
+      ],
+      "validation": {
+        "gradient_elements": 774090240,
+        "checks": [
+          {
+            "round": 0,
+            "mode": "sync",
+            "exact_mismatches": 0,
+            "loss_exact": true
+          },
+          {
+            "round": 0,
+            "mode": "async",
+            "exact_mismatches": 0,
+            "loss_exact": true
+          },
+          {
+            "round": 11,
+            "mode": "async",
+            "exact_mismatches": 0,
+            "loss_exact": true
+          },
+          {
+            "round": 11,
+            "mode": "sync",
+            "exact_mismatches": 0,
+            "loss_exact": true
+          }
+        ]
+      },
+      "method": "12 rounds, 10 samples per policy; alternate policy order each round; two warmups per switch; one shared physical pool; paired-round bootstrap, 10000 samples, seed 42"
+    }
+  },
+  {
+    "path": "experiments\\experiment2\\results\\performance_tuning\\priority\\async",
+    "configuration": {
+      "backward_priority": true,
+      "replay_early_stop": true,
+      "cuda_graphs": false,
+      "compact": false,
+      "workspace_mib": 32,
+      "pool_slots": 18,
+      "layers": 36,
+      "model_descriptor": "d36",
+      "sequence_length": 1024,
+      "batch_size": 1,
+      "reference_workspace_mib": 32,
+      "parameter_bytes": 1548180480
+    },
+    "measured_iterations": 120,
+    "mean_iteration_ms": 219.9587833,
+    "mean_backward_ms": 153.8277157,
+    "total_training_ms": 27149.5033,
+    "postrun_validation": {
+      "gradient_elements": 774090240,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 120
+    },
+    "paired": {
+      "means": {
+        "sync": {
+          "iterations": 120,
+          "mean_iteration_ms": 229.88363083333334,
+          "mean_backward_ms": 162.75751406
+        },
+        "async": {
+          "iterations": 120,
+          "mean_iteration_ms": 224.60865666666666,
+          "mean_backward_ms": 157.23824818583333
+        }
+      },
+      "rounds": 12,
+      "async_speedup_percent": 2.294628002674559,
+      "bootstrap_95_percent_interval": [
+        1.964704497470815,
+        2.5697564265667605
+      ],
+      "validation": {
+        "gradient_elements": 774090240,
+        "checks": [
+          {
+            "round": 0,
+            "mode": "sync",
+            "exact_mismatches": 0,
+            "loss_exact": true
+          },
+          {
+            "round": 0,
+            "mode": "async",
+            "exact_mismatches": 0,
+            "loss_exact": true
+          },
+          {
+            "round": 11,
+            "mode": "async",
+            "exact_mismatches": 0,
+            "loss_exact": true
+          },
+          {
+            "round": 11,
+            "mode": "sync",
+            "exact_mismatches": 0,
+            "loss_exact": true
+          }
+        ]
+      },
+      "method": "12 rounds, 10 samples per policy; alternate policy order each round; two warmups per switch; one shared physical pool; paired-round bootstrap, 10000 samples, seed 42"
+    }
+  }
+]

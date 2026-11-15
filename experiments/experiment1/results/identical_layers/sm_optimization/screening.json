@@ -1,0 +1,386 @@
+[
+  {
+    "status": "valid",
+    "directory": "results\\identical_layers\\sm_optimization\\screen\\forward12_ahead2",
+    "backward_sms": 24,
+    "recovery_sms": 12,
+    "disjoint": true,
+    "lookahead": 2,
+    "layers": 64,
+    "width": 1024,
+    "tokens": 128,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 5.212744444,
+        "wall_std_ms": 0.3951961469,
+        "forward_ms": 1.863553792,
+        "backward_ms": 3.333520002
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 6.142958333,
+        "wall_std_ms": 0.6673948167,
+        "forward_ms": 1.905862212,
+        "backward_ms": 4.221351094
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 6.622894444,
+        "wall_std_ms": 0.939337955,
+        "forward_ms": 1.952865773,
+        "backward_ms": 4.654182222
+      }
+    },
+    "async_base_step_ratio": 1.2705196878820941,
+    "async_base_step_ratio_ci": [
+      1.164337829077517,
+      1.3979493795981115
+    ],
+    "async_speedup_vs_sync_pct": -7.812784736334288,
+    "async_speedup_vs_sync_ci_pct": [
+      -17.804097454914114,
+      1.7279399800061657
+    ],
+    "async_extra_backward_pct": 39.61764798794207,
+    "sync_extra_backward_ms": 0.8878310919999999,
+    "async_removed_backward_ms": -0.4328311280000001,
+    "fraction_of_observed_extra_backward_removed": -0.4875151725368953
+  },
+  {
+    "status": "valid",
+    "directory": "results\\identical_layers\\sm_optimization\\screen\\shared_ahead1",
+    "backward_sms": 36,
+    "recovery_sms": 36,
+    "disjoint": false,
+    "lookahead": 1,
+    "layers": 64,
+    "width": 1024,
+    "tokens": 128,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 4.332930556,
+        "wall_std_ms": 0.4512667819,
+        "forward_ms": 1.562255124,
+        "backward_ms": 2.756376015
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 5.388169444,
+        "wall_std_ms": 0.4357470418,
+        "forward_ms": 1.60770399,
+        "backward_ms": 3.760925319
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 5.329775,
+        "wall_std_ms": 0.4524010012,
+        "forward_ms": 1.60104089,
+        "backward_ms": 3.71266581
+      }
+    },
+    "async_base_step_ratio": 1.2300624095208785,
+    "async_base_step_ratio_ci": [
+      1.1648547714534998,
+      1.2965662940468252
+    ],
+    "async_speedup_vs_sync_pct": 1.083752925866599,
+    "async_speedup_vs_sync_ci_pct": [
+      -2.025007277443258,
+      4.12009579129724
+    ],
+    "async_extra_backward_pct": 34.69373517241261,
+    "sync_extra_backward_ms": 1.0045493040000002,
+    "async_removed_backward_ms": 0.0482595090000002,
+    "fraction_of_observed_extra_backward_removed": 0.048040956086312904
+  },
+  {
+    "status": "valid",
+    "directory": "results\\identical_layers\\sm_optimization\\screen\\shared_ahead2",
+    "backward_sms": 36,
+    "recovery_sms": 36,
+    "disjoint": false,
+    "lookahead": 2,
+    "layers": 64,
+    "width": 1024,
+    "tokens": 128,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 4.200652778,
+        "wall_std_ms": 0.4819712597,
+        "forward_ms": 1.49546311,
+        "backward_ms": 2.6860809
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 5.209611111,
+        "wall_std_ms": 0.8214166257,
+        "forward_ms": 1.579949339,
+        "backward_ms": 3.614498642
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 4.706727778,
+        "wall_std_ms": 0.6387386488,
+        "forward_ms": 1.406506668,
+        "backward_ms": 3.285008
+      }
+    },
+    "async_base_step_ratio": 1.1204753229427715,
+    "async_base_step_ratio_ci": [
+      1.0249216051555807,
+      1.2102306088772166
+    ],
+    "async_speedup_vs_sync_pct": 9.652991793152676,
+    "async_speedup_vs_sync_ci_pct": [
+      2.022885576587774,
+      16.613747874071617
+    ],
+    "async_extra_backward_pct": 22.29743340939583,
+    "sync_extra_backward_ms": 0.9284177420000002,
+    "async_removed_backward_ms": 0.3294906420000001,
+    "fraction_of_observed_extra_backward_removed": 0.3548948141492971
+  },
+  {
+    "status": "valid",
+    "directory": "results\\identical_layers\\sm_optimization\\screen\\forward4_ahead2",
+    "backward_sms": 32,
+    "recovery_sms": 4,
+    "disjoint": true,
+    "lookahead": 2,
+    "layers": 64,
+    "width": 1024,
+    "tokens": 128,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 4.326758333,
+        "wall_std_ms": 0.6991321924,
+        "forward_ms": 1.573098663,
+        "backward_ms": 2.735422214
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 5.080155556,
+        "wall_std_ms": 0.8670167253,
+        "forward_ms": 1.55217422,
+        "backward_ms": 3.507904013
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 5.289727778,
+        "wall_std_ms": 0.7917969536,
+        "forward_ms": 1.488475548,
+        "backward_ms": 3.784345799
+      }
+    },
+    "async_base_step_ratio": 1.222561412236841,
+    "async_base_step_ratio_ci": [
+      1.1318410628083053,
+      1.3257217364361291
+    ],
+    "async_speedup_vs_sync_pct": -4.125311118721164,
+    "async_speedup_vs_sync_ci_pct": [
+      -17.62051523066681,
+      8.999811228112275
+    ],
+    "async_extra_backward_pct": 38.345948191528436,
+    "sync_extra_backward_ms": 0.7724817989999999,
+    "async_removed_backward_ms": -0.2764417859999999,
+    "fraction_of_observed_extra_backward_removed": -0.35786187630292626
+  },
+  {
+    "status": "valid",
+    "directory": "results\\identical_layers\\sm_optimization\\screen\\forward6_ahead2",
+    "backward_sms": 30,
+    "recovery_sms": 6,
+    "disjoint": true,
+    "lookahead": 2,
+    "layers": 64,
+    "width": 1024,
+    "tokens": 128,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 4.376991667,
+        "wall_std_ms": 0.6251552504,
+        "forward_ms": 1.680973344,
+        "backward_ms": 2.682888005
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 5.422988889,
+        "wall_std_ms": 0.5769397066,
+        "forward_ms": 1.653803554,
+        "backward_ms": 3.750254234
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 5.68665,
+        "wall_std_ms": 0.621391066,
+        "forward_ms": 1.577989333,
+        "backward_ms": 4.091732442
+      }
+    },
+    "async_base_step_ratio": 1.2992142623606233,
+    "async_base_step_ratio_ci": [
+      1.2071401933764472,
+      1.3692661673275566
+    ],
+    "async_speedup_vs_sync_pct": -4.861915013966023,
+    "async_speedup_vs_sync_ci_pct": [
+      -10.669297074241335,
+      0.5028685811163003
+    ],
+    "async_extra_backward_pct": 52.512234367382746,
+    "sync_extra_backward_ms": 1.0673662289999997,
+    "async_removed_backward_ms": -0.34147820799999984,
+    "fraction_of_observed_extra_backward_removed": -0.31992599983224684
+  },
+  {
+    "status": "valid",
+    "directory": "results\\identical_layers\\sm_optimization\\screen\\forward8_ahead2",
+    "backward_sms": 28,
+    "recovery_sms": 8,
+    "disjoint": true,
+    "lookahead": 2,
+    "layers": 64,
+    "width": 1024,
+    "tokens": 128,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 4.308875,
+        "wall_std_ms": 0.3308848003,
+        "forward_ms": 1.616042667,
+        "backward_ms": 2.677442657
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 4.862136111,
+        "wall_std_ms": 0.7525807754,
+        "forward_ms": 1.47148978,
+        "backward_ms": 3.374050677
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 5.237880556,
+        "wall_std_ms": 0.664449221,
+        "forward_ms": 1.51191022,
+        "backward_ms": 3.713107553
+      }
+    },
+    "async_base_step_ratio": 1.2156028095500568,
+    "async_base_step_ratio_ci": [
+      1.083277345162781,
+      1.3295474996155265
+    ],
+    "async_speedup_vs_sync_pct": -7.727970513822591,
+    "async_speedup_vs_sync_ci_pct": [
+      -21.510912080589904,
+      1.7230813831165537
+    ],
+    "async_extra_backward_pct": 38.68112332087941,
+    "sync_extra_backward_ms": 0.6966080200000002,
+    "async_removed_backward_ms": -0.3390568759999999,
+    "fraction_of_observed_extra_backward_removed": -0.48672548444102004
+  },
+  {
+    "status": "valid",
+    "directory": "results\\identical_layers\\sm_optimization\\screen\\forward16_ahead2",
+    "backward_sms": 20,
+    "recovery_sms": 16,
+    "disjoint": true,
+    "lookahead": 2,
+    "layers": 64,
+    "width": 1024,
+    "tokens": 128,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 4.442252778,
+        "wall_std_ms": 0.6221044072,
+        "forward_ms": 1.65261512,
+        "backward_ms": 2.772816016
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 5.494413889,
+        "wall_std_ms": 0.4544352358,
+        "forward_ms": 1.683511105,
+        "backward_ms": 3.793059554
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 5.802088889,
+        "wall_std_ms": 0.6713597527,
+        "forward_ms": 1.604827553,
+        "backward_ms": 4.182453321
+      }
+    },
+    "async_base_step_ratio": 1.3061140774641438,
+    "async_base_step_ratio_ci": [
+      1.2051675714251044,
+      1.4521559988604966
+    ],
+    "async_speedup_vs_sync_pct": -5.599778360635987,
+    "async_speedup_vs_sync_ci_pct": [
+      -13.001966941364929,
+      1.4876572191059534
+    ],
+    "async_extra_backward_pct": 50.83775111172033,
+    "sync_extra_backward_ms": 1.020243538,
+    "async_removed_backward_ms": -0.3893937669999996,
+    "fraction_of_observed_extra_backward_removed": -0.3816674671258733
+  },
+  {
+    "status": "valid",
+    "directory": "results\\identical_layers\\sm_optimization\\screen\\forward12_ahead1",
+    "backward_sms": 24,
+    "recovery_sms": 12,
+    "disjoint": true,
+    "lookahead": 1,
+    "layers": 64,
+    "width": 1024,
+    "tokens": 128,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 4.287758333,
+        "wall_std_ms": 0.5760074332,
+        "forward_ms": 1.586992896,
+        "backward_ms": 2.683935126
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 5.237497222,
+        "wall_std_ms": 0.7060517049,
+        "forward_ms": 1.613400903,
+        "backward_ms": 3.606180416
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 5.338013889,
+        "wall_std_ms": 0.8143825044,
+        "forward_ms": 1.609363563,
+        "backward_ms": 3.712745753
+      }
+    },
+    "async_base_step_ratio": 1.2449428056420269,
+    "async_base_step_ratio_ci": [
+      1.0987513523179133,
+      1.3714312175100027
+    ],
+    "async_speedup_vs_sync_pct": -1.919173657558848,
+    "async_speedup_vs_sync_ci_pct": [
+      -10.575285276763147,
+      7.271736126040363
+    ],
+    "async_extra_backward_pct": 38.33217193044776,
+    "sync_extra_backward_ms": 0.9222452899999998,
+    "async_removed_backward_ms": -0.10656533700000015,
+    "fraction_of_observed_extra_backward_removed": -0.1155498847817376
+  }
+]

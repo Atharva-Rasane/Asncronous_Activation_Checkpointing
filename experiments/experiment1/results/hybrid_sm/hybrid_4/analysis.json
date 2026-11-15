@@ -1,0 +1,40 @@
+{
+  "async_vs_sync_percent": -1.461379690459319,
+  "paired_round_bootstrap_95_percent": [
+    -1.7429916206473326,
+    -1.1859634339153955
+  ],
+  "rounds": 24,
+  "samples_per_mode": 240,
+  "method": "Ratio of mean async to mean sync, paired-round bootstrap, 10000 resamples, seed 42. Negative means async is faster. Error bars on the plot are sample standard deviations.",
+  "model": {
+    "parameters": 774090240,
+    "layers": 36,
+    "descriptor": "d36"
+  },
+  "phase_means_ms": {
+    "base": {
+      "forward_ms": 11.20056307,
+      "backward_ms": 27.35581055
+    },
+    "sync": {
+      "forward_ms": 11.15476587,
+      "backward_ms": 32.13752593
+    },
+    "async": {
+      "forward_ms": 11.15001251,
+      "backward_ms": 31.50684915
+    }
+  },
+  "backward_async_vs_sync_percent": -1.9624310265006217,
+  "backward_paired_round_bootstrap_95_percent": [
+    -2.309285676416638,
+    -1.6152073976854948
+  ],
+  "phase_note": "CUDA-event critical-path intervals, including submission gaps, with no intermediate host synchronization. Backward includes recovery and loss reduction/transfer; primary timing remains synchronized wall time.",
+  "operation_window_overlap_ms": {
+    "sync": 0,
+    "async": 9.484350000000004
+  },
+  "overlap_note": "CUDA event operation-window overlap includes host submission gaps; it is not proof of simultaneous GPU kernels."
+}

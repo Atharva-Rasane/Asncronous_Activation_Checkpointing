@@ -1,0 +1,15 @@
+# FP32 recovery and TF32 backward with device-side pair events
+
+The backward GEMMs remain in a per-layer CUDA graph. The median gap between the two backward GEMMs in the new Nsight Systems capture is approximately 0 microseconds (the trace timestamps can overlap by a few tens of nanoseconds).
+
+The async scheduler now queues backward and recovery graphs without waiting on the CPU for each pair. CUDA events enforce three dependencies: the previous pair must finish before the next recovery starts; the previous use of a recovery slot must finish before that slot is reused; and the even backward layer waits for its recovered activation. The profile has 3 `cudaStreamSynchronize` calls, one final wait per iteration, versus 111 in the prior pair-boundary profile.
+
+This did **not** produce substantial paired GEMM overlap. All 36 intended pairs physically overlap, but the median overlap is 41.6 microseconds, versus 60.4 microseconds with host stream waits. Recovery starts a median 1225 microseconds before its paired backward GEMM. Pair-level values are in `pair_overlap.csv` and the kernel timeline is in `split_timeline.html`.
+
+The 30-iteration unprofiled comparison is 27.12 ms for no checkpointing, 31.72 ms for synchronous checkpointing, and 31.91 ms for asynchronous checkpointing. The previous host-wait run was 27.02, 31.25, and 31.92 ms respectively. These small differences do not show an async speedup.
+
+Correction: the values 65,536 and 102,400 bytes previously reported as **per-block usage** were taken from Nsight Systems' `sharedMemoryExecuted` field. CUPTI defines that field as the shared-memory size **set by the driver**, not the block's static-plus-dynamic request. The FP32 recovery GEMM requests 12,800 bytes per block. The two TF32 backward GEMMs request 81,920 and 73,728 bytes per block. The GPU reports 102,400 bytes of shared memory per SM. Shared memory alone therefore does not forbid the recovery block from sharing an SM with either backward block. For the second backward GEMM, the unrounded register counts (216 registers × 256 threads plus 122 × 128 threads) exceed the reported 65,536 registers per SM; that particular block pairing cannot co-reside on one SM. Actual allocation granularity and scheduling still require measurement.
+
+The second pair in the event-based trace makes the delay concrete. Its backward GELU kernel starts 24.6 microseconds *before* the recovery GEMM. The TF32 GEMM starts 1224.8 microseconds *after* recovery starts, just 64.8 microseconds before recovery ends. The backward stream is active on the GPU before recovery. Nsight Systems does not expose the GPU block-admission queue directly, so this trace does not establish whether the first GEMM waits for resource admission, graph scheduling, or another device-side dependency.
+
+`split_timeline_metrics.html` includes a separate capture with GPU metric samples. Sampling changes timings, so the paired numbers above come from the original no-metrics capture in `split_timeline.html`.

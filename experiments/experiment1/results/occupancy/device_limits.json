@@ -1,0 +1,7 @@
+{
+  "warp_size": 32,
+  "max_threads_per_sm": 1536,
+  "max_shared_memory_bytes_per_sm": 102400,
+  "max_registers_per_sm": 65536,
+  "max_blocks_per_sm": 24
+}

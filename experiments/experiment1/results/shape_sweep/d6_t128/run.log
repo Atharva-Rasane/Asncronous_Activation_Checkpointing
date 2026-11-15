@@ -1,0 +1,22 @@
+Multi-GPU support is disabled. Using a single GPU.
+[System]
+Device 0: NVIDIA GeForce RTX 4070 Laptop GPU
+Model d6: 30357504 padded parameters, 6 layers, 384 channels
+PASS base batch 0: loss 10.879879, 30357504 gradients, max error 0
+PASS sync batch 0: loss 10.879879, 30357504 gradients, max error 0
+PASS async batch 0: loss 10.879879, 30357504 gradients, max error 0
+PASS base batch 1: loss 10.869454, 30357504 gradients, max error 0
+PASS sync batch 1: loss 10.869454, 30357504 gradients, max error 0
+PASS async batch 1: loss 10.869454, 30357504 gradients, max error 0
+PASS base batch 2: loss 10.949738, 30357504 gradients, max error 0
+PASS sync batch 2: loss 10.949738, 30357504 gradients, max error 0
+PASS async batch 2: loss 10.949738, 30357504 gradients, max error 0
+Round 1/6
+Round 2/6
+Round 3/6
+Round 4/6
+Round 5/6
+Round 6/6
+base: 4.240 +/- 0.521 ms; forward 1.207, backward 3.021 ms
+sync: 4.740 +/- 0.832 ms; forward 1.282, backward 3.445 ms
+async: 4.399 +/- 0.738 ms; forward 1.177, backward 3.211 ms

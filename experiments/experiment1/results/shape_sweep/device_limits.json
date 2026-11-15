@@ -1,0 +1,7 @@
+{
+  "sms": 36,
+  "threads_per_sm": 1536,
+  "registers_per_sm": 65536,
+  "shared_bytes_per_sm": 102400,
+  "gpu_resident_thread_limit": 55296
+}

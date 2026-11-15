@@ -1,4 +1,4 @@
 # To Do
 
-- [ ] Understand how asynchronous activation checkpointing is implemented in reversible neural networks.
-- [ ] Replicate the results for an alternatively checkpointed algorithm.
+- [x] Understand how asynchronous activation checkpointing is implemented in reversible neural networks.
+- [ ] Do Syncronous Async Checkpointing For A non reversible net (AKA Experiment 1)

@@ -1,0 +1,2 @@
+iteration,forward_gpu_ms,backward_gpu_ms,total_gpu_ms,wall_ms
+1,2573.54541,94.51725006,2668.062744,2668.5356

@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "base": {
+      "samples": 240.0,
+      "wall_ms": 23.69171083,
+      "wall_std_ms": 0.04708512419,
+      "forward_ms": 7.686751465,
+      "backward_ms": 15.97193446
+    },
+    "sync": {
+      "samples": 240.0,
+      "wall_ms": 27.06481042,
+      "wall_std_ms": 0.04611392768,
+      "forward_ms": 7.713153875,
+      "backward_ms": 19.31873406
+    },
+    "async": {
+      "samples": 240.0,
+      "wall_ms": 26.88758833,
+      "wall_std_ms": 0.0486489589,
+      "forward_ms": 7.733618406,
+      "backward_ms": 19.12044555
+    }
+  },
+  "layers": 16,
+  "width": 2048,
+  "tokens": 2048,
+  "rounds": 24,
+  "sync_extra_backward_ms": 3.3467996000000007,
+  "sync_extra_backward_ci_ms": [
+    3.3460164624625,
+    3.3475273003125015
+  ],
+  "async_saved_backward_ms": 0.19828851000000114,
+  "async_saved_backward_ci_ms": [
+    0.193436718515623,
+    0.20345159122395673
+  ],
+  "observed_extra_backward_removed_fraction": 0.059247201415944084,
+  "async_step_speedup_pct": 0.6548063232286294,
+  "async_step_speedup_ci_pct": [
+    0.6095124309609321,
+    0.6988092553121783
+  ],
+  "ideal_sync_backward_ms": 19.8153101925,
+  "note": "Intervals resample paired rounds. Layer shapes repeat, with independent fixed weights. This is an overlap microbenchmark, not GPT-2 or a paper reproduction."
+}

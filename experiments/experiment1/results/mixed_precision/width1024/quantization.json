@@ -1,0 +1,1 @@
+{"weight_quantization_multiplier":1024,"input_quantization_multiplier":"16 * 2^floor(layer/2)","conversion_is_timed":true,"modes":[{"mode":"base","clipped_values":0,"nonfinite_values":0},{"mode":"sync","clipped_values":0,"nonfinite_values":0},{"mode":"async","clipped_values":0,"nonfinite_values":0}]}

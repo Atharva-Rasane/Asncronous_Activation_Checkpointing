@@ -1,0 +1,2 @@
+mode,iterations,total_training_ms,sum_iteration_ms,mean_iteration_ms,mean_forward_ms,mean_backward_ms,peak_allocated_bytes,block_activation_bytes,pool_slots
+async,240,2726.64,2482.1993,10.34249708,2.78378613,7.543268144,531563012,6688768,2

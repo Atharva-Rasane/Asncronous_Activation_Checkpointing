@@ -1,0 +1,62 @@
+{
+  "model": "random GPT-2 d36",
+  "parameters": 774090240,
+  "source": "experiments\\experiment1_cuda\\build\\stretch_774m.sqlite",
+  "samples_per_mode": {
+    "base": 12,
+    "sync": 12,
+    "async": 12
+  },
+  "matched_kernel_positions": 936,
+  "summary_ms": {
+    "base": {
+      "backward_kernel_ms": 23.454695333333333,
+      "backward_block_spans_ms": 25.445690833333334,
+      "internal_gap_ms": 1.9909955,
+      "late_host_launch_gap_lower_bound_ms": 0.0,
+      "late_host_launch_gap_upper_bound_ms": 0.0,
+      "recovery_kernel_ms": 0.0,
+      "recovery_backward_kernel_overlap_ms": 0.0
+    },
+    "sync": {
+      "backward_kernel_ms": 22.659610083333334,
+      "backward_block_spans_ms": 24.52248925,
+      "internal_gap_ms": 1.8628791666666666,
+      "late_host_launch_gap_lower_bound_ms": 0.0,
+      "late_host_launch_gap_upper_bound_ms": 0.0,
+      "recovery_kernel_ms": 5.382404583333333,
+      "recovery_backward_kernel_overlap_ms": 0.0
+    },
+    "async": {
+      "backward_kernel_ms": 25.357517333333334,
+      "backward_block_spans_ms": 28.393062916666665,
+      "internal_gap_ms": 3.035545583333333,
+      "late_host_launch_gap_lower_bound_ms": 0.0,
+      "late_host_launch_gap_upper_bound_ms": 0.0,
+      "recovery_kernel_ms": 7.64179275,
+      "recovery_backward_kernel_overlap_ms": 5.341919083333333
+    }
+  },
+  "async_backward_kernel_stretch_percent": 11.906238633754661,
+  "async_minus_sync_kernel_ms": 2.69790725,
+  "async_minus_sync_internal_gap_ms": 1.1726664166666665,
+  "paired_round_kernel_stretch_95_percent": [
+    11.806897434412122,
+    12.033454561956948
+  ],
+  "note": "Separate Nsight Systems diagnostic run. Kernel duration is actual device start/end time, not an NVTX or CUDA-event window. Per-layer kernel sequences, shapes and launch configurations are matched exactly across modes. Internal gaps exclude recovery intervals between blocks. Late host-launch time is a lower bound based on launch API start; other gaps may include driver/scheduling delay. Observed kernel stretching does not identify a specific hardware resource bottleneck.",
+  "matched_groups": {
+    "overlap_fraction_above_10_percent": {
+      "kernel_positions": 203,
+      "sync_kernel_ms": 7.62378816666667,
+      "async_kernel_ms": 9.592208499999993,
+      "stretch_percent": 25.81945209259362
+    },
+    "zero_overlap": {
+      "kernel_positions": 722,
+      "sync_kernel_ms": 14.99733366666666,
+      "async_kernel_ms": 15.725996416666673,
+      "stretch_percent": 4.858615312530867
+    }
+  }
+}

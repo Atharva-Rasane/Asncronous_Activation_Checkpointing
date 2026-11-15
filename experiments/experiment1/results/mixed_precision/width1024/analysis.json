@@ -1,0 +1,147 @@
+{
+  "status": "valid",
+  "directory": "results\\mixed_precision\\width1024",
+  "backward_sms": 36,
+  "recovery_sms": 36,
+  "disjoint": false,
+  "lookahead": 2,
+  "layers": 24,
+  "width": 1024,
+  "tokens": 128,
+  "summary": {
+    "base": {
+      "samples": 240.0,
+      "wall_ms": 1.699539583,
+      "wall_std_ms": 0.284533727,
+      "forward_ms": 0.707703332,
+      "backward_ms": 0.9785305329
+    },
+    "sync": {
+      "samples": 240.0,
+      "wall_ms": 2.068169167,
+      "wall_std_ms": 0.3655152282,
+      "forward_ms": 0.688624135,
+      "backward_ms": 1.364391067
+    },
+    "async": {
+      "samples": 240.0,
+      "wall_ms": 1.9006475,
+      "wall_std_ms": 0.4337935782,
+      "forward_ms": 0.6417537334,
+      "backward_ms": 1.244630266
+    }
+  },
+  "async_base_step_ratio": 1.1183308226602218,
+  "async_base_step_ratio_ci": [
+    1.0435945634607513,
+    1.1933503322654924
+  ],
+  "async_speedup_vs_sync_pct": 8.099998282200483,
+  "async_speedup_vs_sync_ci_pct": [
+    0.4941266325400408,
+    15.497816975988437
+  ],
+  "async_extra_backward_pct": 27.19380991734406,
+  "sync_extra_backward_ms": 0.3858605340999999,
+  "async_removed_backward_ms": 0.11976080099999997,
+  "fraction_of_observed_extra_backward_removed": 0.31037328365114086,
+  "precision": "E4M3 FP8 forward GEMMs; FP16 backward GEMMs and stored tensors; FP32 accumulation; loss scale 1024",
+  "quantization": {
+    "weight_quantization_multiplier": 1024,
+    "input_quantization_multiplier": "16 * 2^floor(layer/2)",
+    "conversion_is_timed": true,
+    "modes": [
+      {
+        "mode": "base",
+        "clipped_values": 0,
+        "nonfinite_values": 0
+      },
+      {
+        "mode": "sync",
+        "clipped_values": 0,
+        "nonfinite_values": 0
+      },
+      {
+        "mode": "async",
+        "clipped_values": 0,
+        "nonfinite_values": 0
+      }
+    ]
+  },
+  "forward_reference": {
+    "reference": "FP16 GEMM on dequantized FP8 operands; FP32 accumulation",
+    "elements": 131072,
+    "relative_l2_error": 0.0002421418122,
+    "max_abs_error": 0.001953125,
+    "relative_l2_limit": 0.005
+  },
+  "native_fp8_kernel_verified": true,
+  "kernel_resources": [
+    {
+      "phase": "forward",
+      "kernel_index": 0,
+      "kernel": "quantize_fp8(const __half *, __nv_fp8_e4m3 *, unsigned long long, float, unsigned long long *, unsigned long long *)",
+      "blocks": 512,
+      "threads_per_block": 256,
+      "launched_threads": 131072,
+      "registers_per_thread": 16,
+      "shared_bytes_per_block": 0,
+      "waves": 2.37
+    },
+    {
+      "phase": "forward",
+      "kernel_index": 1,
+      "kernel": "sm89_xmma_gemm_e4m3f16_e4m3f32_f32_tn_n_tilesize64x64x64_stage6_warpsize2x2x1_tensor16x8x32_bias_f16_algo2_execute_kernel__5x_cublas",
+      "blocks": 32,
+      "threads_per_block": 128,
+      "launched_threads": 4096,
+      "registers_per_thread": 132,
+      "shared_bytes_per_block": 49152,
+      "waves": 0.44
+    },
+    {
+      "phase": "forward",
+      "kernel_index": 2,
+      "kernel": "gelu_forward_kernel2(__half *, const __half *)",
+      "blocks": 32,
+      "threads_per_block": 512,
+      "launched_threads": 16384,
+      "registers_per_thread": 18,
+      "shared_bytes_per_block": 0,
+      "waves": 0.3
+    },
+    {
+      "phase": "backward",
+      "kernel_index": 0,
+      "kernel": "gelu_backward_inplace_kernel(__half *, const __half *)",
+      "blocks": 128,
+      "threads_per_block": 128,
+      "launched_threads": 16384,
+      "registers_per_thread": 24,
+      "shared_bytes_per_block": 0,
+      "waves": 0.3
+    },
+    {
+      "phase": "backward",
+      "kernel_index": 1,
+      "kernel": "ampere_fp16_s16816gemm_fp16_64x64_ldg8_f2f_stages_64x5_nn",
+      "blocks": 32,
+      "threads_per_block": 128,
+      "launched_threads": 4096,
+      "registers_per_thread": 98,
+      "shared_bytes_per_block": 81920,
+      "waves": 0.89
+    },
+    {
+      "phase": "backward",
+      "kernel_index": 2,
+      "kernel": "ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt",
+      "blocks": 64,
+      "threads_per_block": 128,
+      "launched_threads": 8192,
+      "registers_per_thread": 234,
+      "shared_bytes_per_block": 32768,
+      "waves": 0.89
+    }
+  ]
+}

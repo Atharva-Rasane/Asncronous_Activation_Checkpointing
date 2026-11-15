@@ -1,0 +1,13 @@
+[
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\build\\benchmark.exe",
+  "--model",
+  "d6",
+  "--sequence-length",
+  "64",
+  "--rounds",
+  "24",
+  "--steps",
+  "10",
+  "--output",
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\results\\shape_sweep\\near_baseline_confirmation"
+]

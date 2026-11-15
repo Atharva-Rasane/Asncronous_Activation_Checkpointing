@@ -1,0 +1,13 @@
+[
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\build\\benchmark.exe",
+  "--model",
+  "d12",
+  "--sequence-length",
+  "64",
+  "--rounds",
+  "6",
+  "--steps",
+  "6",
+  "--output",
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\results\\shape_sweep\\d12_t64"
+]

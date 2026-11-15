@@ -1,0 +1,161 @@
+{
+  "forward": {
+    "phase": "forward",
+    "mode": "base",
+    "hybrid": false,
+    "kernel_replay": false,
+    "metrics": [
+      {
+        "id": 0,
+        "kernel": "range",
+        "gpu__time_duration.sum": 28240064.0,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": 19.91,
+        "sm__warps_active.avg.pct_of_peak_sustained_elapsed": 5.94,
+        "sm__cycles_active.avg.pct_of_peak_sustained_elapsed": 29.86,
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": 8.32,
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 8.32,
+        "gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed": 26.79,
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": 6.73,
+        "dram__bytes_read.sum": 1605920256.0,
+        "dram__bytes_write.sum": 328918400.0
+      }
+    ],
+    "profile_validation": {
+      "phase": "forward",
+      "mode": "base",
+      "parameter_elements": 774090240,
+      "exact_gradient_mismatches": 0
+    },
+    "command": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\ncu.BAT",
+      "--replay-mode",
+      "app-range",
+      "--metrics",
+      "gpu__time_duration.sum,sm__warps_active.avg.pct_of_peak_sustained_active,sm__warps_active.avg.pct_of_peak_sustained_elapsed,sm__cycles_active.avg.pct_of_peak_sustained_elapsed,sm__throughput.avg.pct_of_peak_sustained_elapsed,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed,lts__throughput.avg.pct_of_peak_sustained_elapsed,dram__bytes_read.sum,dram__bytes_write.sum",
+      "--clock-control",
+      "none",
+      "--cache-control",
+      "none",
+      "--csv",
+      "--page",
+      "raw",
+      "--print-units",
+      "base",
+      "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1_cuda\\build\\benchmark.exe",
+      "--model",
+      "d36",
+      "--profile-phase",
+      "forward",
+      "--profile-mode",
+      "base",
+      "--output",
+      "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1_cuda\\results\\occupancy\\runs\\forward"
+    ]
+  },
+  "backward": {
+    "phase": "backward",
+    "mode": "base",
+    "hybrid": false,
+    "kernel_replay": false,
+    "metrics": [
+      {
+        "id": 0,
+        "kernel": "range",
+        "gpu__time_duration.sum": 75401408.0,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": 15.03,
+        "sm__warps_active.avg.pct_of_peak_sustained_elapsed": 4.12,
+        "sm__cycles_active.avg.pct_of_peak_sustained_elapsed": 27.44,
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": 6.24,
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 6.24,
+        "gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed": 26.84,
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": 6.73,
+        "dram__bytes_read.sum": 3409274496.0,
+        "dram__bytes_write.sum": 1767046656.0
+      }
+    ],
+    "profile_validation": {
+      "phase": "backward",
+      "mode": "base",
+      "parameter_elements": 774090240,
+      "exact_gradient_mismatches": 0
+    },
+    "command": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\ncu.BAT",
+      "--replay-mode",
+      "app-range",
+      "--metrics",
+      "gpu__time_duration.sum,sm__warps_active.avg.pct_of_peak_sustained_active,sm__warps_active.avg.pct_of_peak_sustained_elapsed,sm__cycles_active.avg.pct_of_peak_sustained_elapsed,sm__throughput.avg.pct_of_peak_sustained_elapsed,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed,lts__throughput.avg.pct_of_peak_sustained_elapsed,dram__bytes_read.sum,dram__bytes_write.sum",
+      "--clock-control",
+      "none",
+      "--cache-control",
+      "none",
+      "--csv",
+      "--page",
+      "raw",
+      "--print-units",
+      "base",
+      "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1_cuda\\build\\benchmark.exe",
+      "--model",
+      "d36",
+      "--profile-phase",
+      "backward",
+      "--profile-mode",
+      "base",
+      "--output",
+      "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1_cuda\\results\\occupancy\\runs\\backward"
+    ]
+  },
+  "concurrent_backward": {
+    "phase": "backward",
+    "mode": "async",
+    "hybrid": false,
+    "kernel_replay": false,
+    "metrics": [
+      {
+        "id": 0,
+        "kernel": "range",
+        "gpu__time_duration.sum": 78211456.0,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": 15.64,
+        "sm__warps_active.avg.pct_of_peak_sustained_elapsed": 4.94,
+        "sm__cycles_active.avg.pct_of_peak_sustained_elapsed": 31.59,
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": 7.41,
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 7.41,
+        "gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed": 30.6,
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": 7.61,
+        "dram__bytes_read.sum": 4162842624.0,
+        "dram__bytes_write.sum": 1959101440.0
+      }
+    ],
+    "profile_validation": {
+      "phase": "backward",
+      "mode": "async",
+      "parameter_elements": 774090240,
+      "exact_gradient_mismatches": 0
+    },
+    "command": [
+      "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\ncu.BAT",
+      "--replay-mode",
+      "app-range",
+      "--metrics",
+      "gpu__time_duration.sum,sm__warps_active.avg.pct_of_peak_sustained_active,sm__warps_active.avg.pct_of_peak_sustained_elapsed,sm__cycles_active.avg.pct_of_peak_sustained_elapsed,sm__throughput.avg.pct_of_peak_sustained_elapsed,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed,lts__throughput.avg.pct_of_peak_sustained_elapsed,dram__bytes_read.sum,dram__bytes_write.sum",
+      "--clock-control",
+      "none",
+      "--cache-control",
+      "none",
+      "--csv",
+      "--page",
+      "raw",
+      "--print-units",
+      "base",
+      "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1_cuda\\build\\benchmark.exe",
+      "--model",
+      "d36",
+      "--profile-phase",
+      "backward",
+      "--profile-mode",
+      "async",
+      "--output",
+      "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1_cuda\\results\\occupancy\\runs\\concurrent_backward"
+    ]
+  }
+}

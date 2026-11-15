@@ -1,0 +1,71 @@
+{
+  "total_measured_iteration_time_ms": {
+    "base": 1042.0002000000002,
+    "sync": 1209.9995999999996,
+    "async": 1144.6127999999997
+  },
+  "total_timing_note": "Sum of the 120 measured synchronized iteration wall times per mode; excludes setup, validation and warmup.",
+  "async_vs_sync_percent": -5.4038695549982085,
+  "paired_round_bootstrap_95_percent": [
+    -8.057506284963367,
+    -2.591009850590807
+  ],
+  "rounds": 12,
+  "samples_per_mode": 120,
+  "method": "Ratio of mean async to mean sync, paired-round bootstrap, 10000 resamples, seed 42. Negative means async is faster. Error bars on the plot are sample standard deviations.",
+  "model": {
+    "parameters": 124475904,
+    "layers": 12,
+    "descriptor": "d12"
+  },
+  "phase_means_ms": {
+    "base": {
+      "forward_ms": 2.589731195,
+      "backward_ms": 6.077607997
+    },
+    "sync": {
+      "forward_ms": 2.611155466,
+      "backward_ms": 7.457396829
+    },
+    "async": {
+      "forward_ms": 2.549309335,
+      "backward_ms": 6.973436817
+    }
+  },
+  "backward_async_vs_sync_percent": -6.489664196465961,
+  "backward_paired_round_bootstrap_95_percent": [
+    -9.439690018340897,
+    -3.412233434772919
+  ],
+  "phase_note": "CUDA-event critical-path intervals, including submission gaps, with no intermediate host synchronization. Backward includes recovery and loss reduction/transfer; primary timing remains synchronized wall time.",
+  "operation_window_overlap_ms": {
+    "sync": 0,
+    "async": 1.46228
+  },
+  "overlap_note": "CUDA event operation-window overlap includes host submission gaps; it is not proof of simultaneous GPU kernels.",
+  "gpu_kernel_overlap": {
+    "source": "experiments\\experiment1\\build\\native_overlap_rerun.sqlite",
+    "main_stream": 13,
+    "recovery_stream": 16,
+    "profiled_async_steps": 4,
+    "steps": [
+      {
+        "recovery_kernel_active_ms": 1.372715,
+        "recovery_backward_kernel_overlap_ms": 0.961735
+      },
+      {
+        "recovery_kernel_active_ms": 1.26395,
+        "recovery_backward_kernel_overlap_ms": 0.794536
+      },
+      {
+        "recovery_kernel_active_ms": 1.329742,
+        "recovery_backward_kernel_overlap_ms": 0.919528
+      },
+      {
+        "recovery_kernel_active_ms": 1.338035,
+        "recovery_backward_kernel_overlap_ms": 0.765356
+      }
+    ],
+    "method": "Nsight Systems CUDA kernel intervals intersected across streams. Kernel correlation IDs map launches to Recovery/Backward NVTX ranges. This separate profiling run is not used for bar-chart timing."
+  }
+}

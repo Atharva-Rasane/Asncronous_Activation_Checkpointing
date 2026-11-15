@@ -1,0 +1,56 @@
+{
+  "status": "valid",
+  "model": "d24",
+  "channels": 1024,
+  "layers": 24,
+  "parameters": 354871296,
+  "batch": 1,
+  "sequence": 256,
+  "samples_per_mode": 240,
+  "summary": {
+    "base": {
+      "samples": 240.0,
+      "wall_ms": 23.65953708,
+      "wall_std_ms": 0.2716342186,
+      "forward_ms": 7.342404791,
+      "backward_ms": 16.29765578,
+      "total_measured_iteration_ms": 5678.2889
+    },
+    "sync": {
+      "samples": 240.0,
+      "wall_ms": 26.80283625,
+      "wall_std_ms": 0.2833146035,
+      "forward_ms": 7.355966272,
+      "backward_ms": 19.4253221,
+      "total_measured_iteration_ms": 6432.6807
+    },
+    "async": {
+      "samples": 240.0,
+      "wall_ms": 25.55769792,
+      "wall_std_ms": 0.2503501721,
+      "forward_ms": 7.342371327,
+      "backward_ms": 18.19519679,
+      "total_measured_iteration_ms": 6133.8475
+    }
+  },
+  "async_speedup_vs_sync_pct": 4.645546905507059,
+  "async_speedup_ci_pct": [
+    4.458941406608446,
+    4.8291077313158
+  ],
+  "sync_extra_backward_ms": 3.1276663199999994,
+  "sync_extra_backward_ci_ms": [
+    3.0669685492437475,
+    3.187364532154163
+  ],
+  "async_saved_backward_ms": 1.2301253099999983,
+  "async_saved_backward_ci_ms": [
+    1.1783554687229136,
+    1.2816521959635416
+  ],
+  "async_backward_over_base_pct": 11.643030357338912,
+  "sync_backward_over_base_pct": 19.190896913151036,
+  "fraction_of_sync_extra_backward_removed": 0.39330452297097934,
+  "max_gradient_error": 0,
+  "directory": "results\\shape_sweep\\measurable_confirmation"
+}

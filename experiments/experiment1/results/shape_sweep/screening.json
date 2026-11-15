@@ -1,0 +1,506 @@
+[
+  {
+    "status": "valid",
+    "model": "d6",
+    "channels": 384,
+    "layers": 6,
+    "parameters": 30357504,
+    "batch": 1,
+    "sequence": 64,
+    "samples_per_mode": 36,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 3.9503,
+        "wall_std_ms": 0.7620417004,
+        "forward_ms": 1.153066667,
+        "backward_ms": 2.783809768,
+        "total_measured_iteration_ms": 142.2108
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 4.213161111,
+        "wall_std_ms": 0.7636724733,
+        "forward_ms": 1.099695106,
+        "backward_ms": 3.102617787,
+        "total_measured_iteration_ms": 151.6738
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 4.041677778,
+        "wall_std_ms": 0.8797491536,
+        "forward_ms": 1.192969784,
+        "backward_ms": 2.838652452,
+        "total_measured_iteration_ms": 145.5004
+      }
+    },
+    "async_speedup_vs_sync_pct": 4.0701821858243115,
+    "async_speedup_ci_pct": [
+      -10.653686120716731,
+      15.393456021013996
+    ],
+    "sync_extra_backward_ms": 0.318808019,
+    "sync_extra_backward_ci_ms": [
+      -0.04482488488888947,
+      0.6948195762500005
+    ],
+    "async_saved_backward_ms": 0.26396533499999997,
+    "async_saved_backward_ci_ms": [
+      -0.1760560008888894,
+      0.6602666643333337
+    ],
+    "async_backward_over_base_pct": 1.9700586092634254,
+    "sync_backward_over_base_pct": 11.452219999538427,
+    "fraction_of_sync_extra_backward_removed": 0.8279758326907077,
+    "max_gradient_error": 0,
+    "directory": "results\\shape_sweep\\d6_t64"
+  },
+  {
+    "status": "valid",
+    "model": "d6",
+    "channels": 384,
+    "layers": 6,
+    "parameters": 30357504,
+    "batch": 1,
+    "sequence": 128,
+    "samples_per_mode": 36,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 4.239936111,
+        "wall_std_ms": 0.5205292648,
+        "forward_ms": 1.206592004,
+        "backward_ms": 3.020992004,
+        "total_measured_iteration_ms": 152.6377
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 4.739797222,
+        "wall_std_ms": 0.8319619835,
+        "forward_ms": 1.28236712,
+        "backward_ms": 3.445347554,
+        "total_measured_iteration_ms": 170.6327
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 4.398513889,
+        "wall_std_ms": 0.7382931219,
+        "forward_ms": 1.176703109,
+        "backward_ms": 3.210950236,
+        "total_measured_iteration_ms": 158.3465
+      }
+    },
+    "async_speedup_vs_sync_pct": 7.20037834985675,
+    "async_speedup_ci_pct": [
+      -2.205785732414811,
+      16.495884114050874
+    ],
+    "sync_extra_backward_ms": 0.42435555,
+    "sync_extra_backward_ci_ms": [
+      0.238649782194444,
+      0.6100613175833334
+    ],
+    "async_saved_backward_ms": 0.23439731800000008,
+    "async_saved_backward_ci_ms": [
+      -0.07796268986111121,
+      0.6107724310277778
+    ],
+    "async_backward_over_base_pct": 6.287942230515076,
+    "sync_backward_over_base_pct": 14.046894180392533,
+    "fraction_of_sync_extra_backward_removed": 0.5523606749104615,
+    "max_gradient_error": 0,
+    "directory": "results\\shape_sweep\\d6_t128"
+  },
+  {
+    "status": "valid",
+    "model": "d6",
+    "channels": 384,
+    "layers": 6,
+    "parameters": 30357504,
+    "batch": 1,
+    "sequence": 256,
+    "samples_per_mode": 36,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 4.695797222,
+        "wall_std_ms": 0.6979890808,
+        "forward_ms": 1.554700438,
+        "backward_ms": 3.12816355,
+        "total_measured_iteration_ms": 169.0487
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 4.994738889,
+        "wall_std_ms": 0.9254075779,
+        "forward_ms": 1.543439994,
+        "backward_ms": 3.438498669,
+        "total_measured_iteration_ms": 179.8106
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 5.1426,
+        "wall_std_ms": 0.5635111752,
+        "forward_ms": 1.500557333,
+        "backward_ms": 3.63087021,
+        "total_measured_iteration_ms": 185.1336
+      }
+    },
+    "async_speedup_vs_sync_pct": -2.9603371524713262,
+    "async_speedup_ci_pct": [
+      -8.39099413887745,
+      1.5251455480145937
+    ],
+    "sync_extra_backward_ms": 0.3103351189999999,
+    "sync_extra_backward_ci_ms": [
+      0.14552270036111103,
+      0.4945110943611115
+    ],
+    "async_saved_backward_ms": -0.19237154099999998,
+    "async_saved_backward_ci_ms": [
+      -0.4286186497500002,
+      0.037043510297916714
+    ],
+    "async_backward_over_base_pct": 16.070344531698154,
+    "sync_backward_over_base_pct": 9.920680745736576,
+    "fraction_of_sync_extra_backward_removed": -0.6198832462786786,
+    "max_gradient_error": 0,
+    "directory": "results\\shape_sweep\\d6_t256"
+  },
+  {
+    "status": "valid",
+    "model": "d12",
+    "channels": 768,
+    "layers": 12,
+    "parameters": 124475904,
+    "batch": 1,
+    "sequence": 64,
+    "samples_per_mode": 36,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 8.575669444,
+        "wall_std_ms": 0.7411893877,
+        "forward_ms": 2.614788459,
+        "backward_ms": 5.946561774,
+        "total_measured_iteration_ms": 308.7241
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 9.362738889,
+        "wall_std_ms": 0.9951310381,
+        "forward_ms": 2.52754579,
+        "backward_ms": 6.820140415,
+        "total_measured_iteration_ms": 337.0586
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 9.381702778,
+        "wall_std_ms": 1.043910979,
+        "forward_ms": 2.722528011,
+        "backward_ms": 6.643801769,
+        "total_measured_iteration_ms": 337.7413
+      }
+    },
+    "async_speedup_vs_sync_pct": -0.20254638332679598,
+    "async_speedup_ci_pct": [
+      -3.4773661251789045,
+      3.042636464928483
+    ],
+    "sync_extra_backward_ms": 0.8735786409999999,
+    "sync_extra_backward_ci_ms": [
+      0.5607937574444444,
+      1.1856222153611116
+    ],
+    "async_saved_backward_ms": 0.1763386459999996,
+    "async_saved_backward_ci_ms": [
+      -0.036496943833333795,
+      0.40631645244444314
+    ],
+    "async_backward_over_base_pct": 11.725094626083333,
+    "sync_backward_over_base_pct": 14.690482907611013,
+    "fraction_of_sync_extra_backward_removed": 0.20185778099856222,
+    "max_gradient_error": 0,
+    "directory": "results\\shape_sweep\\d12_t64"
+  },
+  {
+    "status": "valid",
+    "model": "d12",
+    "channels": 768,
+    "layers": 12,
+    "parameters": 124475904,
+    "batch": 1,
+    "sequence": 128,
+    "samples_per_mode": 36,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 8.268977778,
+        "wall_std_ms": 0.85825276,
+        "forward_ms": 2.59226756,
+        "backward_ms": 5.664103972,
+        "total_measured_iteration_ms": 297.6832
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 9.474258333,
+        "wall_std_ms": 0.9164511018,
+        "forward_ms": 2.70560356,
+        "backward_ms": 6.754454189,
+        "total_measured_iteration_ms": 341.0733
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 8.895530556,
+        "wall_std_ms": 1.009015326,
+        "forward_ms": 2.55816712,
+        "backward_ms": 6.324759086,
+        "total_measured_iteration_ms": 320.2391
+      }
+    },
+    "async_speedup_vs_sync_pct": 6.108423020134667,
+    "async_speedup_ci_pct": [
+      2.4500337793148943,
+      9.740314705121545
+    ],
+    "sync_extra_backward_ms": 1.0903502169999992,
+    "sync_extra_backward_ci_ms": [
+      0.8662151627222237,
+      1.290935052861112
+    ],
+    "async_saved_backward_ms": 0.42969510299999936,
+    "async_saved_backward_ci_ms": [
+      0.0795253250555561,
+      0.821834656888889
+    ],
+    "async_backward_over_base_pct": 11.663894541235308,
+    "sync_backward_over_base_pct": 19.25018012363562,
+    "fraction_of_sync_extra_backward_removed": 0.3940890700074944,
+    "max_gradient_error": 0,
+    "directory": "results\\shape_sweep\\d12_t128"
+  },
+  {
+    "status": "valid",
+    "model": "d12",
+    "channels": 768,
+    "layers": 12,
+    "parameters": 124475904,
+    "batch": 1,
+    "sequence": 256,
+    "samples_per_mode": 36,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 9.95465,
+        "wall_std_ms": 0.3128736609,
+        "forward_ms": 3.047320008,
+        "backward_ms": 6.891814232,
+        "total_measured_iteration_ms": 358.3674
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 11.3157,
+        "wall_std_ms": 0.3730463763,
+        "forward_ms": 3.027671112,
+        "backward_ms": 8.2702213,
+        "total_measured_iteration_ms": 407.3652
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 11.00566111,
+        "wall_std_ms": 0.342360053,
+        "forward_ms": 3.066343115,
+        "backward_ms": 7.924175143,
+        "total_measured_iteration_ms": 396.2038
+      }
+    },
+    "async_speedup_vs_sync_pct": 2.739900227118075,
+    "async_speedup_ci_pct": [
+      0.7260167112120408,
+      4.552970271895774
+    ],
+    "sync_extra_backward_ms": 1.3784070679999996,
+    "sync_extra_backward_ci_ms": [
+      1.2376648452777763,
+      1.5191528532777783
+    ],
+    "async_saved_backward_ms": 0.3460461569999991,
+    "async_saved_backward_ci_ms": [
+      0.12899005427777688,
+      0.5494978956666658
+    ],
+    "async_backward_over_base_pct": 14.979523188633737,
+    "sync_backward_over_base_pct": 20.000641653975435,
+    "fraction_of_sync_extra_backward_removed": 0.2510478689739272,
+    "max_gradient_error": 0,
+    "directory": "results\\shape_sweep\\d12_t256"
+  },
+  {
+    "status": "excluded_validation_failure_observed",
+    "model": "d24",
+    "channels": 1024,
+    "layers": 24,
+    "parameters": 354871296,
+    "batch": 1,
+    "sequence": 64,
+    "samples_per_mode": 36,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 17.11641111,
+        "wall_std_ms": 0.7574955524,
+        "forward_ms": 4.681216902,
+        "backward_ms": 12.40823473,
+        "total_measured_iteration_ms": 616.1908
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 18.59559722,
+        "wall_std_ms": 0.725219669,
+        "forward_ms": 4.719742219,
+        "backward_ms": 13.8501992,
+        "total_measured_iteration_ms": 669.4415
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 18.76586667,
+        "wall_std_ms": 0.8782680756,
+        "forward_ms": 4.761200865,
+        "backward_ms": 13.98160179,
+        "total_measured_iteration_ms": 675.5712
+      }
+    },
+    "async_speedup_vs_sync_pct": -0.9156438913232368,
+    "async_speedup_ci_pct": [
+      -2.9993921340988328,
+      1.0024610970488346
+    ],
+    "sync_extra_backward_ms": 1.4419644700000003,
+    "sync_extra_backward_ci_ms": [
+      1.275633016944445,
+      1.6449307083333338
+    ],
+    "async_saved_backward_ms": -0.13140258999999865,
+    "async_saved_backward_ci_ms": [
+      -0.5816523752777769,
+      0.26884802250000206
+    ],
+    "async_backward_over_base_pct": 12.68002334124121,
+    "sync_backward_over_base_pct": 11.621028303999537,
+    "fraction_of_sync_extra_backward_removed": -0.09112748110915564,
+    "max_gradient_error": 0,
+    "directory": "results\\shape_sweep\\d24_t64"
+  },
+  {
+    "status": "valid",
+    "model": "d24",
+    "channels": 1024,
+    "layers": 24,
+    "parameters": 354871296,
+    "batch": 1,
+    "sequence": 128,
+    "samples_per_mode": 36,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 18.245325,
+        "wall_std_ms": 0.4093468493,
+        "forward_ms": 5.279848907,
+        "backward_ms": 12.9367716,
+        "total_measured_iteration_ms": 656.8317
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 20.23727778,
+        "wall_std_ms": 0.3851014101,
+        "forward_ms": 5.334733354,
+        "backward_ms": 14.87848446,
+        "total_measured_iteration_ms": 728.542
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 19.71316944,
+        "wall_std_ms": 0.4057049349,
+        "forward_ms": 5.345302211,
+        "backward_ms": 14.33608974,
+        "total_measured_iteration_ms": 709.6741
+      }
+    },
+    "async_speedup_vs_sync_pct": 2.589816405633183,
+    "async_speedup_ci_pct": [
+      1.4615492028906552,
+      3.686369611531648
+    ],
+    "sync_extra_backward_ms": 1.941712859999999,
+    "sync_extra_backward_ci_ms": [
+      1.746751864166665,
+      2.1602782663888878
+    ],
+    "async_saved_backward_ms": 0.542394719999999,
+    "async_saved_backward_ci_ms": [
+      0.2844373386111112,
+      0.7934765286111105
+    ],
+    "async_backward_over_base_pct": 10.816594613141351,
+    "sync_backward_over_base_pct": 15.009253622441632,
+    "fraction_of_sync_extra_backward_removed": 0.2793382745582677,
+    "max_gradient_error": 0,
+    "directory": "results\\shape_sweep\\d24_t128"
+  },
+  {
+    "status": "valid",
+    "model": "d24",
+    "channels": 1024,
+    "layers": 24,
+    "parameters": 354871296,
+    "batch": 1,
+    "sequence": 256,
+    "samples_per_mode": 36,
+    "summary": {
+      "base": {
+        "samples": 36.0,
+        "wall_ms": 23.59962222,
+        "wall_std_ms": 0.4194141943,
+        "forward_ms": 7.365886251,
+        "backward_ms": 16.2141362,
+        "total_measured_iteration_ms": 849.5864
+      },
+      "sync": {
+        "samples": 36.0,
+        "wall_ms": 26.75042778,
+        "wall_std_ms": 0.3687669652,
+        "forward_ms": 7.379183094,
+        "backward_ms": 19.35204358,
+        "total_measured_iteration_ms": 963.0154
+      },
+      "async": {
+        "samples": 36.0,
+        "wall_ms": 25.34606111,
+        "wall_std_ms": 0.1611134157,
+        "forward_ms": 7.353627549,
+        "backward_ms": 17.97067022,
+        "total_measured_iteration_ms": 912.4582
+      }
+    },
+    "async_speedup_vs_sync_pct": 5.249884904831226,
+    "async_speedup_ci_pct": [
+      4.507588535876838,
+      6.063389754811476
+    ],
+    "sync_extra_backward_ms": 3.1379073800000015,
+    "sync_extra_backward_ci_ms": [
+      3.076304753055556,
+      3.197551808055554
+    ],
+    "async_saved_backward_ms": 1.3813733600000013,
+    "async_saved_backward_ci_ms": [
+      1.2094579800000034,
+      1.5587872908333367
+    ],
+    "async_backward_over_base_pct": 10.8333493584444,
+    "sync_backward_over_base_pct": 19.35291119609568,
+    "fraction_of_sync_extra_backward_removed": 0.4402212024498953,
+    "max_gradient_error": 0,
+    "directory": "results\\shape_sweep\\d24_t256"
+  }
+]

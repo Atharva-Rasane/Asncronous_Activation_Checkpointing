@@ -1,0 +1,19 @@
+[
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\build\\identical_layers.exe",
+  "--width",
+  "1024",
+  "--tokens",
+  "128",
+  "--layers",
+  "64",
+  "--recovery-sms",
+  "12",
+  "--lookahead",
+  "1",
+  "--rounds",
+  "6",
+  "--steps",
+  "6",
+  "--output",
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\results\\identical_layers\\sm_optimization\\screen\\forward12_ahead1"
+]

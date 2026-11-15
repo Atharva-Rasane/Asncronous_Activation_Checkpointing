@@ -1,0 +1,19 @@
+[
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\build\\identical_layers.exe",
+  "--width",
+  "1024",
+  "--tokens",
+  "128",
+  "--layers",
+  "64",
+  "--recovery-sms",
+  "8",
+  "--lookahead",
+  "2",
+  "--rounds",
+  "24",
+  "--steps",
+  "10",
+  "--output",
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\results\\identical_layers\\sm_optimization\\confirmation\\comparison"
+]

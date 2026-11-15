@@ -1,0 +1,3 @@
+# Optional Python analysis/plotting tools; the CUDA executable does not use Python.
+numpy>=1.26,<3
+matplotlib>=3.8,<4

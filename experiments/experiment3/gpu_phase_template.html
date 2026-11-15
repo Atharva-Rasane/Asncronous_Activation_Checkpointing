@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Experiment 3 GPU phases</title>
+<style>
+body{font:16px system-ui;max-width:1150px;margin:32px auto;color:#172332;padding:0 16px}
+select{padding:8px;font:inherit;max-width:100%}canvas{width:100%;border:1px solid #cbd5e1;background:#f8fafc}
+.f{color:#2d6cdf}.b{color:#e76b00}.note{color:#526174}
+</style></head><body>
+<h1>Forward/backward GPU execution</h1>
+<p>Choose a pair. The <strong>top two rows are serial</strong>; the <strong>bottom two rows are concurrent</strong>.
+<strong class="f">Blue = forward CUDA kernels</strong>; <strong class="b">orange = backward CUDA kernels</strong>.
+Bars on both rows of one schedule at the same horizontal position are simultaneous GPU kernels.</p>
+<label>Pair <select id="pair"></select></label><p id="count"></p>
+<canvas id="plot" width="1100" height="310"></canvas>
+<p class="note">The first profiled repeat is shown. Times are microseconds from the first GPU kernel.
+Open the matching Small, Medium, or Large Nsight report for the full trace.</p>
+<script>
+const data=__DATA__;
+const keys=Object.keys(data),sel=document.getElementById('pair');
+for(const k of keys){const o=document.createElement('option');o.textContent=k;sel.appendChild(o)}
+const c=document.getElementById('plot'),ctx=c.getContext('2d');
+function draw(){
+  const d=data[sel.value],max=Math.max(...['serial','concurrent'].flatMap(mode=>
+    [...d[mode].forward.map(x=>x[1]),...d[mode].backward.map(x=>x[1])]));
+  ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#172332';ctx.font='16px system-ui';
+  for(const [mode,y0] of [['serial',25],['concurrent',155]]){
+    ctx.fillText(mode.toUpperCase(),10,y0);ctx.fillText('Forward',10,y0+38);ctx.fillText('Backward',10,y0+82);
+    for(const [side,y,col] of [['forward',y0+20,'#2d6cdf'],['backward',y0+64,'#e76b00']]){
+      ctx.fillStyle=col;
+      for(const [a,b] of d[mode][side]){const x=110+a/max*970,w=Math.max(1,(b-a)/max*970);ctx.fillRect(x,y,w,24)}
+    }
+    ctx.fillStyle='#172332';
+  }
+  ctx.fillStyle='#526174';ctx.fillText('0',110,292);ctx.fillText(max.toFixed(0)+' µs',1010,292);
+  function span(v){return Math.max(...v.forward.map(x=>x[1]),...v.backward.map(x=>x[1])).toFixed(1)}
+  document.getElementById('count').textContent='GPU span: serial '+span(d.serial)+' µs; concurrent '+span(d.concurrent)+' µs.';
+}
+sel.onchange=draw;draw();
+</script></body></html>

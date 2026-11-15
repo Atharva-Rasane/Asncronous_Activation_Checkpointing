@@ -1,0 +1,40 @@
+{
+  "reference": "original native baseline, 32 MiB workspace per context",
+  "compact_buffers": true,
+  "tested_workspace_mib": {
+    "0": {
+      "exact_gradient_match": false,
+      "mismatches_batch_0": 100071557
+    },
+    "1": {
+      "exact_gradient_match": false,
+      "mismatches_batch_0": 99944339
+    },
+    "2": {
+      "exact_gradient_match": false,
+      "mismatches_batch_0": 99944339
+    },
+    "3": {
+      "exact_gradient_match": false,
+      "mismatches_batch_0": 99944339
+    },
+    "4": {
+      "exact_gradient_match": true,
+      "batches": 3
+    },
+    "32": {
+      "exact_gradient_match": true,
+      "batches": 3
+    }
+  },
+  "selected_workspace_mib": 4,
+  "selection_rule": "smallest tested whole-MiB cap that preserved all baseline gradient elements exactly; different GEMM selection at smaller caps",
+  "async_initial_failure": "First 240-step attempt failed with unspecified launch failure after 46 rows; cause unconfirmed. Separate retry and final 240-step run completed. A 1000-step stress run passed all exact final gradients; memcheck reported zero errors.",
+  "memcheck_errors": 0,
+  "async_stress": {
+    "gradient_elements": 124475904,
+    "exact_mismatches": 0,
+    "loss_exact": true,
+    "iterations": 1000
+  }
+}

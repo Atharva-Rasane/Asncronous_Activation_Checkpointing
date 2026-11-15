@@ -1,0 +1,62 @@
+[
+  {
+    "configuration": "Shared, equal priority",
+    "directory": "experiments\\experiment1_cuda\\results\\sm_partitioning\\shared",
+    "wall_ms": {
+      "base": 38.64420542,
+      "sync": 43.45110958,
+      "async": 41.73390042
+    },
+    "async_backward_ms": 30.49850484,
+    "async_vs_own_sync_percent": -3.9520490422422117,
+    "paired_round_ci95_percent": [
+      -4.329689818840121,
+      -3.563869556748438
+    ]
+  },
+  {
+    "configuration": "Shared, backward priority",
+    "directory": "experiments\\experiment1_cuda\\results\\hybrid_sm\\priority",
+    "wall_ms": {
+      "base": 38.81939167,
+      "sync": 43.50178792,
+      "async": 42.08578042
+    },
+    "async_backward_ms": 30.82495157,
+    "async_vs_own_sync_percent": -3.255055867138257,
+    "paired_round_ci95_percent": [
+      -3.541194346638793,
+      -2.9117294605174533
+    ]
+  },
+  {
+    "configuration": "32 shared + 4 recovery-only, backward priority",
+    "directory": "experiments\\experiment1_cuda\\results\\hybrid_sm\\hybrid_4",
+    "wall_ms": {
+      "base": 38.57620583,
+      "sync": 43.3127225,
+      "async": 42.67975917
+    },
+    "async_backward_ms": 31.50684915,
+    "async_vs_own_sync_percent": -1.461379690459319,
+    "paired_round_ci95_percent": [
+      -1.7429916206473326,
+      -1.1859634339153955
+    ]
+  },
+  {
+    "configuration": "Disjoint 32 backward / 4 recovery",
+    "directory": "experiments\\experiment1_cuda\\results\\sm_partitioning\\partition_4",
+    "wall_ms": {
+      "base": 38.62720375,
+      "sync": 43.43352292,
+      "async": 46.41565875
+    },
+    "async_backward_ms": 35.22919534,
+    "async_vs_own_sync_percent": 6.865977313175309,
+    "paired_round_ci95_percent": [
+      6.615899485268561,
+      7.120397581190539
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+[
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\build\\identical_layers.exe",
+  "--calibrate-sms",
+  "--width",
+  "2048",
+  "--tokens",
+  "256",
+  "--output",
+  "experiments\\experiment1\\results\\identical_layers\\sm_calibration\\rows_256"
+]

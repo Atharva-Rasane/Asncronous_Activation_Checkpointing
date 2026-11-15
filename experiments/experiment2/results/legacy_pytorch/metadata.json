@@ -1,0 +1,20 @@
+{
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch": "2.5.1+cu124",
+  "model": "pretrained GPT-2",
+  "batch": 1,
+  "sequence": 128,
+  "seed": 42,
+  "precision": "FP32 parameters and gradients; BF16 autocast",
+  "execution": "eager; no CUDA Graphs",
+  "steps": 100,
+  "warmup": 10,
+  "optimizer": "SGD lr=0; controlled fixed weights",
+  "checkpoint": "alternating even blocks; sync torch.utils.checkpoint use_reentrant=False",
+  "correctness": "loss and all parameter gradients exactly equal baseline",
+  "timing": "iteration: forward + backward + SGD + final device synchronization; excludes zero_grad",
+  "backward": "CUDA event interval includes recomputation and joined auxiliary streams; no intermediate host synchronization",
+  "total": "wall clock measured loop including zero_grad and instrumentation; excludes setup, validation, warmup and profiling",
+  "memory": "PyTorch allocator peaks across measured loop, including model/gradients; reserved reported separately; excludes CUDA context and other processes",
+  "profiling": "Separate two-step traces contain CPU events only on this Windows installation; GPU overlap not verified. CUDA event timings independent of profiler."
+}

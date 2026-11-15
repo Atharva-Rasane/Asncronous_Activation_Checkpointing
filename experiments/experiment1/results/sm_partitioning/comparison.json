@@ -1,0 +1,59 @@
+[
+  {
+    "folder": "shared",
+    "recovery_sms": 0,
+    "backward_sms": 36,
+    "sm_ids_verified_disjoint": false,
+    "wall_ms": {
+      "base": 38.64420542,
+      "sync": 43.45110958,
+      "async": 41.73390042
+    },
+    "async_backward_ms": 30.49850484,
+    "async_vs_own_sync_percent": -3.9520490422422117,
+    "paired_round_ci95_percent": [
+      -4.329689818840121,
+      -3.563869556748438
+    ],
+    "diagnostic_late_recoveries": 0,
+    "diagnostic_lateness_sum_ms": 0
+  },
+  {
+    "folder": "partition_4",
+    "recovery_sms": 4,
+    "backward_sms": 32,
+    "sm_ids_verified_disjoint": true,
+    "wall_ms": {
+      "base": 38.62720375,
+      "sync": 43.43352292,
+      "async": 46.41565875
+    },
+    "async_backward_ms": 35.22919534,
+    "async_vs_own_sync_percent": 6.865977313175309,
+    "paired_round_ci95_percent": [
+      6.615899485268561,
+      7.120397581190539
+    ],
+    "diagnostic_late_recoveries": 16,
+    "diagnostic_lateness_sum_ms": 4.544569999999999
+  },
+  {
+    "folder": "partition_8",
+    "recovery_sms": 8,
+    "backward_sms": 28,
+    "sm_ids_verified_disjoint": true,
+    "wall_ms": {
+      "base": 39.12893375,
+      "sync": 43.87906083,
+      "async": 44.50315583
+    },
+    "async_backward_ms": 33.13780936,
+    "async_vs_own_sync_percent": 1.4223071054731973,
+    "paired_round_ci95_percent": [
+      0.9108717638906555,
+      2.0546823212481495
+    ],
+    "diagnostic_late_recoveries": 0,
+    "diagnostic_lateness_sum_ms": 0
+  }
+]

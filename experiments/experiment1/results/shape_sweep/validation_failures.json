@@ -1,0 +1,9 @@
+[
+  {
+    "model": "d24",
+    "sequence": 64,
+    "attempt": "initial screening attempt",
+    "reason": "FAIL async batch 1: bad=599 max_error=0.0011425 loss=11.04 reference_loss=11.04",
+    "note": "A subsequent rerun passed. Exclude this shape from recommendations until the intermittent failure is understood. The resumed run replaced the initial run.log; this record preserves the failure captured from its output."
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "status": "valid",
+  "model": "d6",
+  "channels": 384,
+  "layers": 6,
+  "parameters": 30357504,
+  "batch": 1,
+  "sequence": 64,
+  "samples_per_mode": 240,
+  "summary": {
+    "base": {
+      "samples": 240.0,
+      "wall_ms": 3.48343,
+      "wall_std_ms": 0.7233038203,
+      "forward_ms": 1.172107863,
+      "backward_ms": 2.301298401,
+      "total_measured_iteration_ms": 836.0232
+    },
+    "sync": {
+      "samples": 240.0,
+      "wall_ms": 3.874038333,
+      "wall_std_ms": 0.8872991907,
+      "forward_ms": 1.142430533,
+      "backward_ms": 2.721691343,
+      "total_measured_iteration_ms": 929.7692
+    },
+    "async": {
+      "samples": 240.0,
+      "wall_ms": 3.705085,
+      "wall_std_ms": 0.846903248,
+      "forward_ms": 1.141403202,
+      "backward_ms": 2.553528804,
+      "total_measured_iteration_ms": 889.2204
+    }
+  },
+  "async_speedup_vs_sync_pct": 4.361168333333576,
+  "async_speedup_ci_pct": [
+    -3.6925650052653105,
+    11.924049459665458
+  ],
+  "async_backward_over_base_pct": 10.96035189918858,
+  "sync_backward_over_base_pct": 18.26764151130178,
+  "fraction_of_sync_extra_backward_removed": 0.4000127552093868,
+  "max_gradient_error": 0,
+  "directory": "results\\shape_sweep\\near_baseline_confirmation"
+}

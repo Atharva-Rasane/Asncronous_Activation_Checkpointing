@@ -1,0 +1,1 @@
+{"mode":"base","checks":[{"batch":0,"gradient_elements":774090240,"max_abs_error":0},{"batch":1,"gradient_elements":774090240,"max_abs_error":0},{"batch":2,"gradient_elements":774090240,"max_abs_error":0}]}

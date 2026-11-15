@@ -1,0 +1,191 @@
+Multi-GPU support is disabled. Using a single GPU.
+[System]
+Device 0: NVIDIA GeForce RTX 4070 Laptop GPU
+Calibration trial 1: 36 SMs, forward 0.0424, backward 0.0703 ms
+SM partition: recovery 22, backward 14 (device 36)
+Verified physical SM IDs: backward 14, recovery 22, shared 0, recovery-only 22
+Calibration trial 1: 22 SMs, forward 0.0689, backward 0.0994 ms
+SM partition: recovery 4, backward 32 (device 36)
+Verified physical SM IDs: backward 32, recovery 4, shared 0, recovery-only 4
+Calibration trial 1: 4 SMs, forward 0.2202, backward 0.3983 ms
+SM partition: recovery 28, backward 8 (device 36)
+Verified physical SM IDs: backward 8, recovery 28, shared 0, recovery-only 28
+Calibration trial 1: 28 SMs, forward 0.0697, backward 0.1105 ms
+SM partition: recovery 16, backward 20 (device 36)
+Verified physical SM IDs: backward 20, recovery 16, shared 0, recovery-only 16
+Calibration trial 1: 16 SMs, forward 0.0738, backward 0.1172 ms
+SM partition: recovery 18, backward 18 (device 36)
+Verified physical SM IDs: backward 18, recovery 18, shared 0, recovery-only 18
+Calibration trial 1: 18 SMs, forward 0.0632, backward 0.1222 ms
+SM partition: recovery 20, backward 16 (device 36)
+Verified physical SM IDs: backward 16, recovery 20, shared 0, recovery-only 20
+Calibration trial 1: 20 SMs, forward 0.0686, backward 0.1175 ms
+SM partition: recovery 30, backward 6 (device 36)
+Verified physical SM IDs: backward 6, recovery 30, shared 0, recovery-only 30
+Calibration trial 1: 30 SMs, forward 0.0459, backward 0.0750 ms
+SM partition: recovery 12, backward 24 (device 36)
+Verified physical SM IDs: backward 24, recovery 12, shared 0, recovery-only 12
+Calibration trial 1: 12 SMs, forward 0.0647, backward 0.1113 ms
+SM partition: recovery 10, backward 26 (device 36)
+Verified physical SM IDs: backward 26, recovery 10, shared 0, recovery-only 10
+Calibration trial 1: 10 SMs, forward 0.0860, backward 0.1340 ms
+SM partition: recovery 32, backward 4 (device 36)
+Verified physical SM IDs: backward 4, recovery 32, shared 0, recovery-only 32
+Calibration trial 1: 32 SMs, forward 0.0343, backward 0.0534 ms
+SM partition: recovery 26, backward 10 (device 36)
+Verified physical SM IDs: backward 10, recovery 26, shared 0, recovery-only 26
+Calibration trial 1: 26 SMs, forward 0.0681, backward 0.1118 ms
+SM partition: recovery 8, backward 28 (device 36)
+Verified physical SM IDs: backward 28, recovery 8, shared 0, recovery-only 8
+Calibration trial 1: 8 SMs, forward 0.0806, backward 0.1429 ms
+SM partition: recovery 24, backward 12 (device 36)
+Verified physical SM IDs: backward 12, recovery 24, shared 0, recovery-only 24
+Calibration trial 1: 24 SMs, forward 0.0630, backward 0.1017 ms
+SM partition: recovery 6, backward 30 (device 36)
+Verified physical SM IDs: backward 30, recovery 6, shared 0, recovery-only 6
+Calibration trial 1: 6 SMs, forward 0.1138, backward 0.1998 ms
+SM partition: recovery 14, backward 22 (device 36)
+Verified physical SM IDs: backward 22, recovery 14, shared 0, recovery-only 14
+Calibration trial 1: 14 SMs, forward 0.0732, backward 0.1173 ms
+Calibration trial 1: 36 SMs, forward 0.0479, backward 0.0818 ms
+Calibration trial 2: 36 SMs, forward 0.0320, backward 0.0610 ms
+SM partition: recovery 12, backward 24 (device 36)
+Verified physical SM IDs: backward 24, recovery 12, shared 0, recovery-only 12
+Calibration trial 2: 12 SMs, forward 0.0701, backward 0.1178 ms
+SM partition: recovery 30, backward 6 (device 36)
+Verified physical SM IDs: backward 6, recovery 30, shared 0, recovery-only 30
+Calibration trial 2: 30 SMs, forward 0.0475, backward 0.0774 ms
+SM partition: recovery 6, backward 30 (device 36)
+Verified physical SM IDs: backward 30, recovery 6, shared 0, recovery-only 6
+Calibration trial 2: 6 SMs, forward 0.1293, backward 0.2159 ms
+SM partition: recovery 22, backward 14 (device 36)
+Verified physical SM IDs: backward 14, recovery 22, shared 0, recovery-only 22
+Calibration trial 2: 22 SMs, forward 0.0577, backward 0.0911 ms
+SM partition: recovery 4, backward 32 (device 36)
+Verified physical SM IDs: backward 32, recovery 4, shared 0, recovery-only 4
+Calibration trial 2: 4 SMs, forward 0.1638, backward 0.2791 ms
+SM partition: recovery 28, backward 8 (device 36)
+Verified physical SM IDs: backward 8, recovery 28, shared 0, recovery-only 28
+Calibration trial 2: 28 SMs, forward 0.0657, backward 0.0790 ms
+SM partition: recovery 24, backward 12 (device 36)
+Verified physical SM IDs: backward 12, recovery 24, shared 0, recovery-only 24
+Calibration trial 2: 24 SMs, forward 0.0580, backward 0.0883 ms
+SM partition: recovery 10, backward 26 (device 36)
+Verified physical SM IDs: backward 26, recovery 10, shared 0, recovery-only 10
+Calibration trial 2: 10 SMs, forward 0.0894, backward 0.1505 ms
+SM partition: recovery 20, backward 16 (device 36)
+Verified physical SM IDs: backward 16, recovery 20, shared 0, recovery-only 20
+Calibration trial 2: 20 SMs, forward 0.0470, backward 0.0801 ms
+SM partition: recovery 32, backward 4 (device 36)
+Verified physical SM IDs: backward 4, recovery 32, shared 0, recovery-only 32
+Calibration trial 2: 32 SMs, forward 0.0424, backward 0.0728 ms
+SM partition: recovery 14, backward 22 (device 36)
+Verified physical SM IDs: backward 22, recovery 14, shared 0, recovery-only 14
+Calibration trial 2: 14 SMs, forward 0.0856, backward 0.1278 ms
+SM partition: recovery 26, backward 10 (device 36)
+Verified physical SM IDs: backward 10, recovery 26, shared 0, recovery-only 26
+Calibration trial 2: 26 SMs, forward 0.0567, backward 0.0889 ms
+SM partition: recovery 18, backward 18 (device 36)
+Verified physical SM IDs: backward 18, recovery 18, shared 0, recovery-only 18
+Calibration trial 2: 18 SMs, forward 0.0592, backward 0.0956 ms
+SM partition: recovery 8, backward 28 (device 36)
+Verified physical SM IDs: backward 28, recovery 8, shared 0, recovery-only 8
+Calibration trial 2: 8 SMs, forward 0.0937, backward 0.1532 ms
+SM partition: recovery 16, backward 20 (device 36)
+Verified physical SM IDs: backward 20, recovery 16, shared 0, recovery-only 16
+Calibration trial 2: 16 SMs, forward 0.0575, backward 0.0951 ms
+Calibration trial 2: 36 SMs, forward 0.0382, backward 0.0663 ms
+Calibration trial 3: 36 SMs, forward 0.0375, backward 0.0668 ms
+SM partition: recovery 30, backward 6 (device 36)
+Verified physical SM IDs: backward 6, recovery 30, shared 0, recovery-only 30
+Calibration trial 3: 30 SMs, forward 0.0523, backward 0.0825 ms
+SM partition: recovery 14, backward 22 (device 36)
+Verified physical SM IDs: backward 22, recovery 14, shared 0, recovery-only 14
+Calibration trial 3: 14 SMs, forward 0.0688, backward 0.1059 ms
+SM partition: recovery 6, backward 30 (device 36)
+Verified physical SM IDs: backward 30, recovery 6, shared 0, recovery-only 6
+Calibration trial 3: 6 SMs, forward 0.1254, backward 0.2075 ms
+SM partition: recovery 4, backward 32 (device 36)
+Verified physical SM IDs: backward 32, recovery 4, shared 0, recovery-only 4
+Calibration trial 3: 4 SMs, forward 0.1599, backward 0.2826 ms
+SM partition: recovery 26, backward 10 (device 36)
+Verified physical SM IDs: backward 10, recovery 26, shared 0, recovery-only 26
+Calibration trial 3: 26 SMs, forward 0.0464, backward 0.0767 ms
+SM partition: recovery 24, backward 12 (device 36)
+Verified physical SM IDs: backward 12, recovery 24, shared 0, recovery-only 24
+Calibration trial 3: 24 SMs, forward 0.0477, backward 0.0817 ms
+SM partition: recovery 12, backward 24 (device 36)
+Verified physical SM IDs: backward 24, recovery 12, shared 0, recovery-only 12
+Calibration trial 3: 12 SMs, forward 0.0699, backward 0.1197 ms
+SM partition: recovery 20, backward 16 (device 36)
+Verified physical SM IDs: backward 16, recovery 20, shared 0, recovery-only 20
+Calibration trial 3: 20 SMs, forward 0.0507, backward 0.0853 ms
+SM partition: recovery 28, backward 8 (device 36)
+Verified physical SM IDs: backward 8, recovery 28, shared 0, recovery-only 28
+Calibration trial 3: 28 SMs, forward 0.0512, backward 0.0887 ms
+SM partition: recovery 22, backward 14 (device 36)
+Verified physical SM IDs: backward 14, recovery 22, shared 0, recovery-only 22
+Calibration trial 3: 22 SMs, forward 0.0499, backward 0.0899 ms
+SM partition: recovery 18, backward 18 (device 36)
+Verified physical SM IDs: backward 18, recovery 18, shared 0, recovery-only 18
+Calibration trial 3: 18 SMs, forward 0.0470, backward 0.0835 ms
+SM partition: recovery 10, backward 26 (device 36)
+Verified physical SM IDs: backward 26, recovery 10, shared 0, recovery-only 10
+Calibration trial 3: 10 SMs, forward 0.0833, backward 0.1367 ms
+SM partition: recovery 32, backward 4 (device 36)
+Verified physical SM IDs: backward 4, recovery 32, shared 0, recovery-only 32
+Calibration trial 3: 32 SMs, forward 0.0318, backward 0.0581 ms
+SM partition: recovery 16, backward 20 (device 36)
+Verified physical SM IDs: backward 20, recovery 16, shared 0, recovery-only 16
+Calibration trial 3: 16 SMs, forward 0.0551, backward 0.0931 ms
+SM partition: recovery 8, backward 28 (device 36)
+Verified physical SM IDs: backward 28, recovery 8, shared 0, recovery-only 8
+Calibration trial 3: 8 SMs, forward 0.0802, backward 0.1424 ms
+Calibration trial 3: 36 SMs, forward 0.0282, backward 0.0538 ms
+Calibration trial 4: 36 SMs, forward 0.0332, backward 0.0637 ms
+SM partition: recovery 22, backward 14 (device 36)
+Verified physical SM IDs: backward 14, recovery 22, shared 0, recovery-only 22
+Calibration trial 4: 22 SMs, forward 0.0559, backward 0.0780 ms
+SM partition: recovery 6, backward 30 (device 36)
+Verified physical SM IDs: backward 30, recovery 6, shared 0, recovery-only 6
+Calibration trial 4: 6 SMs, forward 0.1285, backward 0.2069 ms
+SM partition: recovery 20, backward 16 (device 36)
+Verified physical SM IDs: backward 16, recovery 20, shared 0, recovery-only 20
+Calibration trial 4: 20 SMs, forward 0.0601, backward 0.0905 ms
+SM partition: recovery 12, backward 24 (device 36)
+Verified physical SM IDs: backward 24, recovery 12, shared 0, recovery-only 12
+Calibration trial 4: 12 SMs, forward 0.0728, backward 0.1311 ms
+SM partition: recovery 32, backward 4 (device 36)
+Verified physical SM IDs: backward 4, recovery 32, shared 0, recovery-only 32
+Calibration trial 4: 32 SMs, forward 0.0319, backward 0.0525 ms
+SM partition: recovery 18, backward 18 (device 36)
+Verified physical SM IDs: backward 18, recovery 18, shared 0, recovery-only 18
+Calibration trial 4: 18 SMs, forward 0.0521, backward 0.0950 ms
+SM partition: recovery 4, backward 32 (device 36)
+Verified physical SM IDs: backward 32, recovery 4, shared 0, recovery-only 4
+Calibration trial 4: 4 SMs, forward 0.1505, backward 0.2748 ms
+SM partition: recovery 14, backward 22 (device 36)
+Verified physical SM IDs: backward 22, recovery 14, shared 0, recovery-only 14
+Calibration trial 4: 14 SMs, forward 0.0683, backward 0.1018 ms
+SM partition: recovery 30, backward 6 (device 36)
+Verified physical SM IDs: backward 6, recovery 30, shared 0, recovery-only 30
+Calibration trial 4: 30 SMs, forward 0.0459, backward 0.0768 ms
+SM partition: recovery 8, backward 28 (device 36)
+Verified physical SM IDs: backward 28, recovery 8, shared 0, recovery-only 8
+Calibration trial 4: 8 SMs, forward 0.1055, backward 0.1818 ms
+SM partition: recovery 26, backward 10 (device 36)
+Verified physical SM IDs: backward 10, recovery 26, shared 0, recovery-only 26
+Calibration trial 4: 26 SMs, forward 0.0590, backward 0.0874 ms
+SM partition: recovery 16, backward 20 (device 36)
+Verified physical SM IDs: backward 20, recovery 16, shared 0, recovery-only 16
+Calibration trial 4: 16 SMs, forward 0.0565, backward 0.0907 ms
+SM partition: recovery 10, backward 26 (device 36)
+Verified physical SM IDs: backward 26, recovery 10, shared 0, recovery-only 10
+Calibration trial 4: 10 SMs, forward 0.0938, backward 0.1399 ms
+SM partition: recovery 24, backward 12 (device 36)
+Verified physical SM IDs: backward 12, recovery 24, shared 0, recovery-only 24
+Calibration trial 4: 24 SMs, forward 0.0512, backward 0.0753 ms
+SM partition: recovery 28, backward 8 (device 36)
+Verified physical SM IDs: backward 8, recovery 28, shared 0, recovery-only 28
+Calibration trial 4: 28 SMs, forward 0.0589, backward 0.0794 ms
+Calibration trial 4: 36 SMs, forward 0.0360, backward 0.0598 ms

@@ -1,0 +1,2715 @@
+{
+  "solver": "Checkmate ILPSolverCVXPY constraints + binary decisions; SciPy HiGHS MILP",
+  "status": "optimal",
+  "objective_us": 10599.0,
+  "solve_seconds": 0.22332440000900533,
+  "layers": 12,
+  "activation_fraction": 0.5,
+  "pool_budget_slots": 6,
+  "serial_solver_budget_slots": 5,
+  "reserved_async_slots": 1,
+  "scope": "whole-block intermediate tensors; all block residual boundaries fixed in memory; no tensor-level optimization",
+  "native_costs_us": {
+    "0": 214,
+    "1": 189,
+    "2": 182,
+    "3": 202,
+    "4": 206,
+    "5": 195,
+    "6": 194,
+    "7": 200,
+    "8": 198,
+    "9": 196,
+    "10": 198,
+    "11": 186,
+    "12": 1570,
+    "13": 421,
+    "14": 418,
+    "15": 434,
+    "16": 455,
+    "17": 439,
+    "18": 455,
+    "19": 436,
+    "20": 443,
+    "21": 453,
+    "22": 463,
+    "23": 459,
+    "24": 441
+  },
+  "R": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "S": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "plans": {
+    "sync": {
+      "needed_slots": 5,
+      "tasks": [
+        {
+          "kind": "F",
+          "layer": 0,
+          "reg": 0,
+          "replay": 0,
+          "slot": 0
+        },
+        {
+          "kind": "F",
+          "layer": 1,
+          "reg": 1,
+          "replay": 0,
+          "slot": 1
+        },
+        {
+          "kind": "F",
+          "layer": 2,
+          "reg": 2,
+          "replay": 0,
+          "slot": 1
+        },
+        {
+          "kind": "F",
+          "layer": 3,
+          "reg": 3,
+          "replay": 0,
+          "slot": 1
+        },
+        {
+          "kind": "F",
+          "layer": 4,
+          "reg": 4,
+          "replay": 0,
+          "slot": 2
+        },
+        {
+          "kind": "F",
+          "layer": 5,
+          "reg": 5,
+          "replay": 0,
+          "slot": 3
+        },
+        {
+          "kind": "F",
+          "layer": 6,
+          "reg": 6,
+          "replay": 0,
+          "slot": 3
+        },
+        {
+          "kind": "F",
+          "layer": 7,
+          "reg": 7,
+          "replay": 0,
+          "slot": 3
+        },
+        {
+          "kind": "F",
+          "layer": 8,
+          "reg": 8,
+          "replay": 0,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 9,
+          "reg": 9,
+          "replay": 0,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 10,
+          "reg": 10,
+          "replay": 0,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 11,
+          "reg": 11,
+          "replay": 0,
+          "slot": 4
+        },
+        {
+          "kind": "H",
+          "layer": -1,
+          "slot": -1
+        },
+        {
+          "kind": "D",
+          "layer": -1,
+          "slot": -1
+        },
+        {
+          "kind": "B",
+          "layer": 11,
+          "reg": 11,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 10,
+          "reg": 14,
+          "replay": 1,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 10,
+          "reg": 14,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 9,
+          "reg": 16,
+          "replay": 1,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 9,
+          "reg": 16,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 8,
+          "reg": 18,
+          "replay": 1,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 8,
+          "reg": 18,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 6,
+          "reg": 20,
+          "replay": 1,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 7,
+          "reg": 7,
+          "slot": 3
+        },
+        {
+          "kind": "B",
+          "layer": 6,
+          "reg": 20,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 5,
+          "reg": 23,
+          "replay": 1,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 5,
+          "reg": 23,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 2,
+          "reg": 25,
+          "replay": 1,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 4,
+          "reg": 4,
+          "slot": 2
+        },
+        {
+          "kind": "B",
+          "layer": 3,
+          "reg": 3,
+          "slot": 1
+        },
+        {
+          "kind": "F",
+          "layer": 1,
+          "reg": 28,
+          "replay": 1,
+          "slot": 1
+        },
+        {
+          "kind": "B",
+          "layer": 2,
+          "reg": 25,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 1,
+          "reg": 28,
+          "slot": 1
+        },
+        {
+          "kind": "B",
+          "layer": 0,
+          "reg": 0,
+          "slot": 0
+        }
+      ]
+    },
+    "async": {
+      "needed_slots": 6,
+      "tasks": [
+        {
+          "kind": "F",
+          "layer": 0,
+          "reg": 0,
+          "replay": 0,
+          "slot": 0
+        },
+        {
+          "kind": "F",
+          "layer": 1,
+          "reg": 1,
+          "replay": 0,
+          "slot": 1
+        },
+        {
+          "kind": "F",
+          "layer": 2,
+          "reg": 2,
+          "replay": 0,
+          "slot": 1
+        },
+        {
+          "kind": "F",
+          "layer": 3,
+          "reg": 3,
+          "replay": 0,
+          "slot": 1
+        },
+        {
+          "kind": "F",
+          "layer": 4,
+          "reg": 4,
+          "replay": 0,
+          "slot": 2
+        },
+        {
+          "kind": "F",
+          "layer": 5,
+          "reg": 5,
+          "replay": 0,
+          "slot": 3
+        },
+        {
+          "kind": "F",
+          "layer": 6,
+          "reg": 6,
+          "replay": 0,
+          "slot": 3
+        },
+        {
+          "kind": "F",
+          "layer": 7,
+          "reg": 7,
+          "replay": 0,
+          "slot": 3
+        },
+        {
+          "kind": "F",
+          "layer": 8,
+          "reg": 8,
+          "replay": 0,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 9,
+          "reg": 9,
+          "replay": 0,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 10,
+          "reg": 10,
+          "replay": 0,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 11,
+          "reg": 11,
+          "replay": 0,
+          "slot": 4
+        },
+        {
+          "kind": "H",
+          "layer": -1,
+          "slot": -1
+        },
+        {
+          "kind": "D",
+          "layer": -1,
+          "slot": -1
+        },
+        {
+          "kind": "F",
+          "layer": 10,
+          "reg": 14,
+          "replay": 1,
+          "slot": 5
+        },
+        {
+          "kind": "B",
+          "layer": 11,
+          "reg": 11,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 9,
+          "reg": 16,
+          "replay": 1,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 10,
+          "reg": 14,
+          "slot": 5
+        },
+        {
+          "kind": "F",
+          "layer": 8,
+          "reg": 18,
+          "replay": 1,
+          "slot": 5
+        },
+        {
+          "kind": "B",
+          "layer": 9,
+          "reg": 16,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 6,
+          "reg": 20,
+          "replay": 1,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 8,
+          "reg": 18,
+          "slot": 5
+        },
+        {
+          "kind": "B",
+          "layer": 7,
+          "reg": 7,
+          "slot": 3
+        },
+        {
+          "kind": "F",
+          "layer": 5,
+          "reg": 23,
+          "replay": 1,
+          "slot": 3
+        },
+        {
+          "kind": "B",
+          "layer": 6,
+          "reg": 20,
+          "slot": 4
+        },
+        {
+          "kind": "F",
+          "layer": 2,
+          "reg": 25,
+          "replay": 1,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 5,
+          "reg": 23,
+          "slot": 3
+        },
+        {
+          "kind": "B",
+          "layer": 4,
+          "reg": 4,
+          "slot": 2
+        },
+        {
+          "kind": "F",
+          "layer": 1,
+          "reg": 28,
+          "replay": 1,
+          "slot": 2
+        },
+        {
+          "kind": "B",
+          "layer": 3,
+          "reg": 3,
+          "slot": 1
+        },
+        {
+          "kind": "B",
+          "layer": 2,
+          "reg": 25,
+          "slot": 4
+        },
+        {
+          "kind": "B",
+          "layer": 1,
+          "reg": 28,
+          "slot": 2
+        },
+        {
+          "kind": "B",
+          "layer": 0,
+          "reg": 0,
+          "slot": 0
+        }
+      ]
+    }
+  },
+  "recomputed_blocks": [
+    10,
+    9,
+    8,
+    6,
+    5,
+    2,
+    1
+  ],
+  "checkmate_schedule": [
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 0,
+        "for_operation_id": 0,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 0,
+        "arg_regs": {},
+        "out_register": 0,
+        "operator_cost": 214,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 1,
+        "for_operation_id": 1,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 1,
+        "arg_regs": {},
+        "out_register": 1,
+        "operator_cost": 189,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 1,
+        "register_id": 1
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 2,
+        "for_operation_id": 2,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 2,
+        "arg_regs": {},
+        "out_register": 2,
+        "operator_cost": 182,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 2,
+        "register_id": 2
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 3,
+        "for_operation_id": 3,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 3,
+        "arg_regs": {},
+        "out_register": 3,
+        "operator_cost": 202,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 4,
+        "for_operation_id": 4,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 4,
+        "arg_regs": {},
+        "out_register": 4,
+        "operator_cost": 206,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 5,
+        "for_operation_id": 5,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 5,
+        "arg_regs": {},
+        "out_register": 5,
+        "operator_cost": 195,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 5,
+        "register_id": 5
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 6,
+        "for_operation_id": 6,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 6,
+        "arg_regs": {},
+        "out_register": 6,
+        "operator_cost": 194,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 6,
+        "register_id": 6
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 7,
+        "for_operation_id": 7,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 7,
+        "arg_regs": {},
+        "out_register": 7,
+        "operator_cost": 200,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 8,
+        "for_operation_id": 8,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 8,
+        "arg_regs": {},
+        "out_register": 8,
+        "operator_cost": 198,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 8,
+        "register_id": 8
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 9,
+        "for_operation_id": 9,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 9,
+        "arg_regs": {},
+        "out_register": 9,
+        "operator_cost": 196,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 9,
+        "register_id": 9
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 10,
+        "for_operation_id": 10,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 10,
+        "arg_regs": {},
+        "out_register": 10,
+        "operator_cost": 198,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 10,
+        "register_id": 10
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 11,
+        "for_operation_id": 11,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 11,
+        "arg_regs": {},
+        "out_register": 11,
+        "operator_cost": 186,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 12,
+        "for_operation_id": 12,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 12,
+        "arg_regs": {},
+        "out_register": 12,
+        "operator_cost": 1570,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 13,
+        "for_operation_id": 13,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 13,
+        "arg_regs": {
+          "11": 11,
+          "12": 12
+        },
+        "out_register": 13,
+        "operator_cost": 421,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 11,
+        "register_id": 11
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 12,
+        "register_id": 12
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 14,
+        "for_operation_id": 10,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 10,
+        "arg_regs": {},
+        "out_register": 14,
+        "operator_cost": 198,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 15,
+        "for_operation_id": 14,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 14,
+        "arg_regs": {
+          "10": 14,
+          "13": 13
+        },
+        "out_register": 15,
+        "operator_cost": 418,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 10,
+        "register_id": 14
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 13,
+        "register_id": 13
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 16,
+        "for_operation_id": 9,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 9,
+        "arg_regs": {},
+        "out_register": 16,
+        "operator_cost": 196,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 17,
+        "for_operation_id": 15,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 15,
+        "arg_regs": {
+          "9": 16,
+          "14": 15
+        },
+        "out_register": 17,
+        "operator_cost": 434,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 9,
+        "register_id": 16
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 14,
+        "register_id": 15
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 18,
+        "for_operation_id": 8,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 8,
+        "arg_regs": {},
+        "out_register": 18,
+        "operator_cost": 198,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 19,
+        "for_operation_id": 16,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 16,
+        "arg_regs": {
+          "8": 18,
+          "15": 17
+        },
+        "out_register": 19,
+        "operator_cost": 455,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 8,
+        "register_id": 18
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 15,
+        "register_id": 17
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 20,
+        "for_operation_id": 6,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 6,
+        "arg_regs": {},
+        "out_register": 20,
+        "operator_cost": 194,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 21,
+        "for_operation_id": 17,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 17,
+        "arg_regs": {
+          "16": 19,
+          "7": 7
+        },
+        "out_register": 21,
+        "operator_cost": 439,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 16,
+        "register_id": 19
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 7,
+        "register_id": 7
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 22,
+        "for_operation_id": 18,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 18,
+        "arg_regs": {
+          "17": 21,
+          "6": 20
+        },
+        "out_register": 22,
+        "operator_cost": 455,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 17,
+        "register_id": 21
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 6,
+        "register_id": 20
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 23,
+        "for_operation_id": 5,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 5,
+        "arg_regs": {},
+        "out_register": 23,
+        "operator_cost": 195,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 24,
+        "for_operation_id": 19,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 19,
+        "arg_regs": {
+          "18": 22,
+          "5": 23
+        },
+        "out_register": 24,
+        "operator_cost": 436,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 18,
+        "register_id": 22
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 5,
+        "register_id": 23
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 25,
+        "for_operation_id": 2,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 2,
+        "arg_regs": {},
+        "out_register": 25,
+        "operator_cost": 182,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 26,
+        "for_operation_id": 20,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 20,
+        "arg_regs": {
+          "19": 24,
+          "4": 4
+        },
+        "out_register": 26,
+        "operator_cost": 443,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 19,
+        "register_id": 24
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 4,
+        "register_id": 4
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 27,
+        "for_operation_id": 21,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 21,
+        "arg_regs": {
+          "3": 3,
+          "20": 26
+        },
+        "out_register": 27,
+        "operator_cost": 453,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 3,
+        "register_id": 3
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 20,
+        "register_id": 26
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 28,
+        "for_operation_id": 1,
+        "register_size": 1
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 1,
+        "arg_regs": {},
+        "out_register": 28,
+        "operator_cost": 189,
+        "is_backwards": false,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 29,
+        "for_operation_id": 22,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 22,
+        "arg_regs": {
+          "2": 25,
+          "21": 27
+        },
+        "out_register": 29,
+        "operator_cost": 463,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 2,
+        "register_id": 25
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 21,
+        "register_id": 27
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 30,
+        "for_operation_id": 23,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 23,
+        "arg_regs": {
+          "1": 28,
+          "22": 29
+        },
+        "out_register": 30,
+        "operator_cost": 459,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 1,
+        "register_id": 28
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 22,
+        "register_id": 29
+      }
+    },
+    {
+      "type": "AllocateRegister",
+      "fields": {
+        "register_id": 31,
+        "for_operation_id": 24,
+        "register_size": 0
+      }
+    },
+    {
+      "type": "OperatorEvaluation",
+      "fields": {
+        "id": 24,
+        "arg_regs": {
+          "0": 0,
+          "23": 30
+        },
+        "out_register": 31,
+        "operator_cost": 441,
+        "is_backwards": true,
+        "update_aux_vars": false
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 0,
+        "register_id": 0
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 23,
+        "register_id": 30
+      }
+    },
+    {
+      "type": "DeallocateRegister",
+      "fields": {
+        "op_id": 24,
+        "register_id": 31
+      }
+    }
+  ],
+  "checkmate_note": "upstream CVXPY LP promoted to binary MILP; strengthened free liveness; backward recomputation forbidden"
+}

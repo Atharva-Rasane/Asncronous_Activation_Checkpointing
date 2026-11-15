@@ -1,0 +1,4 @@
+mode,iteration,forward_gpu_ms,backward_gpu_ms,total_gpu_ms,wall_ms
+no_checkpoint,1,0.2138880044,0.2211840004,0.4350720048,0.4571
+sync_checkpoint,1,0.1553599983,0.3092480004,0.4646080136,0.4755
+async_checkpoint,1,0.1781760007,0.4720639884,0.6502400041,0.6669

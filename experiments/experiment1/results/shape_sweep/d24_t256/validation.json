@@ -1,0 +1,28 @@
+{
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "model": "random GPT-2 d24",
+  "model_descriptor": "d24", "parameter_elements": 354871296, "layers": 24, "channels": 1024,
+  "recovery_sms": 0, "backward_sms": 36,
+  "sm_policy": "shared",
+  "reserved_recovery_sms": 0,
+  "shared_sms": 36,
+  "sm_layout_verified": false,
+  "backward_priority": 0, "recovery_priority": 0,
+  "sm_ids_verified_disjoint": false,
+  "precision": "BF16 weights, activations and gradients; FP32 accumulation",
+  "batch_size": 1, "sequence_length": 256, "optimizer": false,
+  "timing": "synchronized forward + backward + loss transfer; gradient clearing excluded",
+  "gradient_rtol": 0.02, "gradient_atol": 0.00001,
+  "checks": [
+    {"mode": "base", "batch": 0, "loss": 10.98381805, "gradient_elements_checked": 354871296, "max_abs_gradient_error": 0, "relative_l2_error": 0},
+    {"mode": "sync", "batch": 0, "loss": 10.98381805, "gradient_elements_checked": 354871296, "max_abs_gradient_error": 0, "relative_l2_error": 0},
+    {"mode": "async", "batch": 0, "loss": 10.98381805, "gradient_elements_checked": 354871296, "max_abs_gradient_error": 0, "relative_l2_error": 0},
+    {"mode": "base", "batch": 1, "loss": 11.04641342, "gradient_elements_checked": 354871296, "max_abs_gradient_error": 0, "relative_l2_error": 0},
+    {"mode": "sync", "batch": 1, "loss": 11.04641342, "gradient_elements_checked": 354871296, "max_abs_gradient_error": 0, "relative_l2_error": 0},
+    {"mode": "async", "batch": 1, "loss": 11.04641342, "gradient_elements_checked": 354871296, "max_abs_gradient_error": 0, "relative_l2_error": 0},
+    {"mode": "base", "batch": 2, "loss": 10.99365616, "gradient_elements_checked": 354871296, "max_abs_gradient_error": 0, "relative_l2_error": 0},
+    {"mode": "sync", "batch": 2, "loss": 10.99365616, "gradient_elements_checked": 354871296, "max_abs_gradient_error": 0, "relative_l2_error": 0},
+    {"mode": "async", "batch": 2, "loss": 10.99365616, "gradient_elements_checked": 354871296, "max_abs_gradient_error": 0, "relative_l2_error": 0}
+  ],
+  "mode_allocation_bytes": {"base": 381858820, "sync": 262272004, "async": 262272004}
+}

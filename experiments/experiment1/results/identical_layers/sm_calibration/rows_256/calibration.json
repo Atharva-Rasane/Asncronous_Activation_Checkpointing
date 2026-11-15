@@ -1,0 +1,570 @@
+{
+  "config": {
+    "width": 2048,
+    "tokens": 256,
+    "device_sms": 36,
+    "trials": 4,
+    "samples_per_partition_per_trial": 24,
+    "single_layer": true,
+    "method": "Randomized partition order, full-device controls before and after each trial; fixed layer-0 inputs and weights; backward incoming gradient reset outside timing; exact parameter/input gradients and output checks for every allocation"
+  },
+  "speed_tolerance_pct": 3,
+  "selection": "Smallest backward SM count whose upper paired-trial 95% relative latency bound is within tolerance of full GPU.",
+  "minimum_sms": {
+    "forward": 36,
+    "backward": 36
+  },
+  "backward_sms": 36,
+  "remaining_sms": 0,
+  "forward_on_remaining_ms": null,
+  "backward_on_selected_ms": 0.159719333440625,
+  "one_backward_window_can_cover_recovery": false,
+  "two_backward_throughput_can_cover_recovery": false,
+  "note": "Isolated single-layer calibration uses repeated layer-0 weights and inputs, including warm cache effects. A full network is measured separately. Shared DRAM/cache and green-context scheduling can still change concurrent speed.",
+  "measurements": [
+    {
+      "phase": "forward",
+      "sms": 4,
+      "mean_ms": 0.5696896643583333,
+      "mean_ms_by_trial": [
+        0.7285693263,
+        0.5191786587166667,
+        0.5070440073541667,
+        0.5239666650625
+      ],
+      "relative_latency": 6.3337294355783795,
+      "relative_latency_ci": [
+        5.828755576657682,
+        6.954596093494846
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 6,
+      "mean_ms": 0.3977616659072916,
+      "mean_ms_by_trial": [
+        0.39932933449166663,
+        0.4061066644875,
+        0.3851813338874999,
+        0.4004293307625
+      ],
+      "relative_latency": 4.468206673900807,
+      "relative_latency_ci": [
+        4.14336735018309,
+        4.737454738396291
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 8,
+      "mean_ms": 0.26495966563958334,
+      "mean_ms_by_trial": [
+        0.25958799696249996,
+        0.2641266659,
+        0.2662853313083333,
+        0.2698386683875
+      ],
+      "relative_latency": 2.982250931746479,
+      "relative_latency_ci": [
+        2.721355096043342,
+        3.234200666687067
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 10,
+      "mean_ms": 0.26236866756875,
+      "mean_ms_by_trial": [
+        0.26355866716250004,
+        0.26862533512916664,
+        0.258250667425,
+        0.2590400005583333
+      ],
+      "relative_latency": 2.947813338523983,
+      "relative_latency_ci": [
+        2.719280845500629,
+        3.140021392674605
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 12,
+      "mean_ms": 0.204857334503125,
+      "mean_ms_by_trial": [
+        0.2012800028125,
+        0.21314666543333335,
+        0.19854266819166666,
+        0.206460001575
+      ],
+      "relative_latency": 2.3024475839912584,
+      "relative_latency_ci": [
+        2.101986629867477,
+        2.442270681526219
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 14,
+      "mean_ms": 0.21007666753645834,
+      "mean_ms_by_trial": [
+        0.21476400023333334,
+        0.1990040025541667,
+        0.22169733235,
+        0.20484133500833335
+      ],
+      "relative_latency": 2.364440619644144,
+      "relative_latency_ci": [
+        2.152253054609799,
+        2.609272651917368
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 16,
+      "mean_ms": 0.13684666438333332,
+      "mean_ms_by_trial": [
+        0.1346079974375,
+        0.13776933154999998,
+        0.13734666385,
+        0.13766266469583333
+      ],
+      "relative_latency": 1.5397375337060595,
+      "relative_latency_ci": [
+        1.404525454072996,
+        1.659279027699228
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 18,
+      "mean_ms": 0.14373666483020833,
+      "mean_ms_by_trial": [
+        0.14383999939583333,
+        0.1563066641541667,
+        0.13792533179583333,
+        0.136874663975
+      ],
+      "relative_latency": 1.6127516269411795,
+      "relative_latency_ci": [
+        1.4970667432702245,
+        1.7105843669979546
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 20,
+      "mean_ms": 0.14076733310208334,
+      "mean_ms_by_trial": [
+        0.136740000925,
+        0.14667733385416667,
+        0.13890933184583334,
+        0.14074266578333333
+      ],
+      "relative_latency": 1.5832252550112267,
+      "relative_latency_ci": [
+        1.4294050490838226,
+        1.6949472380675201
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 22,
+      "mean_ms": 0.15363800044999998,
+      "mean_ms_by_trial": [
+        0.19087333544166665,
+        0.143445333475,
+        0.14259599892916666,
+        0.13763733395416666
+      ],
+      "relative_latency": 1.7110075231930755,
+      "relative_latency_ci": [
+        1.5894858488846428,
+        1.8325291975015081
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 24,
+      "mean_ms": 0.144474665953125,
+      "mean_ms_by_trial": [
+        0.13891999797916665,
+        0.15294533409166666,
+        0.13687199852083334,
+        0.14916133322083333
+      ],
+      "relative_latency": 1.624070565728371,
+      "relative_latency_ci": [
+        1.4586837110630129,
+        1.7278475745913422
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 26,
+      "mean_ms": 0.14333566635625,
+      "mean_ms_by_trial": [
+        0.15360400080416667,
+        0.13889999875,
+        0.1391906663875,
+        0.14164799948333331
+      ],
+      "relative_latency": 1.6073311169957503,
+      "relative_latency_ci": [
+        1.5205920950341492,
+        1.6940701389573514
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 28,
+      "mean_ms": 0.141671332696875,
+      "mean_ms_by_trial": [
+        0.13903200006666666,
+        0.141537332925,
+        0.14324933105416668,
+        0.14286666674166668
+      ],
+      "relative_latency": 1.5945697166047237,
+      "relative_latency_ci": [
+        1.4526760644294594,
+        1.726418313634332
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 30,
+      "mean_ms": 0.140988666728125,
+      "mean_ms_by_trial": [
+        0.13717733449583333,
+        0.14175066539166667,
+        0.137829332925,
+        0.1471973341
+      ],
+      "relative_latency": 1.5863975998059832,
+      "relative_latency_ci": [
+        1.4486917799513777,
+        1.7181079089625855
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 32,
+      "mean_ms": 0.08610600023406251,
+      "mean_ms_by_trial": [
+        0.0830453345525,
+        0.08497999856833334,
+        0.09645200023875,
+        0.07994666757666667
+      ],
+      "relative_latency": 0.9716891964222014,
+      "relative_latency_ci": [
+        0.8519211181122691,
+        1.1308272355962032
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "forward",
+      "sms": 36,
+      "mean_ms": 0.08955550015015624,
+      "mean_ms_by_trial": [
+        0.10080666637520834,
+        0.09153600005875,
+        0.08049000008,
+        0.08538933408666667
+      ],
+      "relative_latency": 1.0,
+      "relative_latency_ci": [
+        1.0,
+        1.0
+      ],
+      "preserves_speed": true
+    },
+    {
+      "phase": "backward",
+      "sms": 4,
+      "mean_ms": 1.1102236720864582,
+      "mean_ms_by_trial": [
+        1.4418346585416666,
+        0.9998346691208333,
+        0.9970333526333333,
+        1.00219200805
+      ],
+      "relative_latency": 6.906202613287876,
+      "relative_latency_ci": [
+        6.527057308931569,
+        7.499620197867548
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 6,
+      "mean_ms": 0.7187279934916666,
+      "mean_ms_by_trial": [
+        0.7211760009499999,
+        0.7237519994541667,
+        0.7118986522416666,
+        0.7180853213208334
+      ],
+      "relative_latency": 4.534503929107844,
+      "relative_latency_ci": [
+        4.109016809332609,
+        4.790562551381943
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 8,
+      "mean_ms": 0.50814601403125,
+      "mean_ms_by_trial": [
+        0.5047453566958334,
+        0.5070066849,
+        0.5117400139333333,
+        0.5090920005958334
+      ],
+      "relative_latency": 3.2080333011907824,
+      "relative_latency_ci": [
+        2.8866131541954325,
+        3.422274029923615
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 10,
+      "mean_ms": 0.46092033324791665,
+      "mean_ms_by_trial": [
+        0.46254800012083336,
+        0.4649506646083333,
+        0.45947866638749996,
+        0.45670400187499993
+      ],
+      "relative_latency": 2.9080651741281294,
+      "relative_latency_ci": [
+        2.6290679426712145,
+        3.088447022738717
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 12,
+      "mean_ms": 0.37267600311041665,
+      "mean_ms_by_trial": [
+        0.3708626665208333,
+        0.3813440029958333,
+        0.36684267222916667,
+        0.3716546706958333
+      ],
+      "relative_latency": 2.351820965468102,
+      "relative_latency_ci": [
+        2.1182730442589017,
+        2.4808234054215466
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 14,
+      "mean_ms": 0.3576406681270833,
+      "mean_ms_by_trial": [
+        0.36069599909583333,
+        0.3447013373375,
+        0.3789786671458333,
+        0.3461866689291666
+      ],
+      "relative_latency": 2.2575682469638485,
+      "relative_latency_ci": [
+        2.03372641770789,
+        2.4848238986742133
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 16,
+      "mean_ms": 0.262187005296875,
+      "mean_ms_by_trial": [
+        0.26119333874166667,
+        0.2621800067125,
+        0.26240000497916666,
+        0.26297467075416664
+      ],
+      "relative_latency": 1.654916101755027,
+      "relative_latency_ci": [
+        1.4929790998167114,
+        1.7586025905441867
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 18,
+      "mean_ms": 0.2617883330020833,
+      "mean_ms_by_trial": [
+        0.25451733298333334,
+        0.28757466374583335,
+        0.2526453342458333,
+        0.25241600103333334
+      ],
+      "relative_latency": 1.6528515212732264,
+      "relative_latency_ci": [
+        1.46054213118942,
+        1.8073691667454785
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 20,
+      "mean_ms": 0.24287900063541665,
+      "mean_ms_by_trial": [
+        0.23972933427083332,
+        0.24779466477916667,
+        0.23778000223749998,
+        0.24621200125416665
+      ],
+      "relative_latency": 1.5332769841721794,
+      "relative_latency_ci": [
+        1.375365749509125,
+        1.619715835652869
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 22,
+      "mean_ms": 0.25791533275833334,
+      "mean_ms_by_trial": [
+        0.3268266680083334,
+        0.24177466581250004,
+        0.23483999943333334,
+        0.22821999777916668
+      ],
+      "relative_latency": 1.606588810575166,
+      "relative_latency_ci": [
+        1.528562373220295,
+        1.7147543197200326
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 24,
+      "mean_ms": 0.23033966621145835,
+      "mean_ms_by_trial": [
+        0.2292359986708333,
+        0.23836666656250002,
+        0.2235040006625,
+        0.23025199895
+      ],
+      "relative_latency": 1.4533314397953694,
+      "relative_latency_ci": [
+        1.3094076919807682,
+        1.5320043742143232
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 26,
+      "mean_ms": 0.224294667134375,
+      "mean_ms_by_trial": [
+        0.23750266557083333,
+        0.21572266705416665,
+        0.22579600165833336,
+        0.21815733425416664
+      ],
+      "relative_latency": 1.4119259673770692,
+      "relative_latency_ci": [
+        1.3229588520263134,
+        1.4971445620662476
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 28,
+      "mean_ms": 0.21866333360520834,
+      "mean_ms_by_trial": [
+        0.21887333442916668,
+        0.2187479989,
+        0.22051333387500002,
+        0.21651866721666665
+      ],
+      "relative_latency": 1.3799590949608112,
+      "relative_latency_ci": [
+        1.2447278819964043,
+        1.4751305647447186
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 30,
+      "mean_ms": 0.20991266548437498,
+      "mean_ms_by_trial": [
+        0.20713466527916666,
+        0.21173200009999996,
+        0.20592533112083333,
+        0.21485866543749998
+      ],
+      "relative_latency": 1.3252927160972785,
+      "relative_latency_ci": [
+        1.18917080050604,
+        1.40811138756801
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 32,
+      "mean_ms": 0.15613833332187502,
+      "mean_ms_by_trial": [
+        0.15057599976666666,
+        0.15292666790833334,
+        0.17615866722083337,
+        0.14489199839166667
+      ],
+      "relative_latency": 0.9880705789068016,
+      "relative_latency_ci": [
+        0.8569809565210856,
+        1.1358747636996855
+      ],
+      "preserves_speed": false
+    },
+    {
+      "phase": "backward",
+      "sms": 36,
+      "mean_ms": 0.159719333440625,
+      "mean_ms_by_trial": [
+        0.18499533335833332,
+        0.15508400090625,
+        0.14733599933125,
+        0.15146200016666667
+      ],
+      "relative_latency": 1.0,
+      "relative_latency_ci": [
+        1.0,
+        1.0
+      ],
+      "preserves_speed": true
+    }
+  ]
+}

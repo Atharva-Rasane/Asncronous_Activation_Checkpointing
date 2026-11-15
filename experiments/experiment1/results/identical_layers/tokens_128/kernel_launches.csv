@@ -1,0 +1,6 @@
+phase,kernel_index,kernel,blocks,threads_per_block,launched_threads,registers_per_thread,shared_bytes_per_block,waves
+forward,0,ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_32x6_tn,32,128,4096,142,73728,0.89
+forward,1,"gelu_forward_kernel2(__nv_bfloat16 *, const __nv_bfloat16 *)",64,512,32768,18,0,0.59
+backward,0,"gelu_backward_inplace_kernel(__nv_bfloat16 *, const __nv_bfloat16 *)",256,128,32768,24,0,0.59
+backward,1,ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_32x6_nn,32,128,4096,138,73728,0.89
+backward,2,ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nt,256,128,32768,234,32768,3.56

@@ -1,0 +1,17 @@
+[
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\build\\mixed_precision.exe",
+  "--layers",
+  "24",
+  "--width",
+  "1024",
+  "--tokens",
+  "128",
+  "--lookahead",
+  "2",
+  "--rounds",
+  "24",
+  "--steps",
+  "10",
+  "--output",
+  "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\results\\mixed_precision\\width1024"
+]

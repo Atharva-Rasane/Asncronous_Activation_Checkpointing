@@ -1,0 +1,1 @@
+{"reference":"FP16 GEMM on dequantized FP8 operands; FP32 accumulation","elements":524288,"relative_l2_error":0.0002401693823,"max_abs_error":0.001953125,"relative_l2_limit":0.005}

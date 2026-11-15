@@ -1,0 +1,24 @@
+Multi-GPU support is disabled. Using a single GPU.
+[System]
+Device 0: NVIDIA GeForce RTX 4070 Laptop GPU
+SM partition: recovery 16, backward 20 (device 36)
+Verified physical SM IDs: backward 20, recovery 16, shared 0, recovery-only 16
+64 identical Dense -> GELU layers, tokens=128, width=1024, parameters=67108864
+PASS base input 0: 67108864 exact gradients and 131072 outputs
+PASS sync input 0: 67108864 exact gradients and 131072 outputs
+PASS async input 0: 67108864 exact gradients and 131072 outputs
+PASS base input 1: 67108864 exact gradients and 131072 outputs
+PASS sync input 1: 67108864 exact gradients and 131072 outputs
+PASS async input 1: 67108864 exact gradients and 131072 outputs
+PASS base input 2: 67108864 exact gradients and 131072 outputs
+PASS sync input 2: 67108864 exact gradients and 131072 outputs
+PASS async input 2: 67108864 exact gradients and 131072 outputs
+Round 1/6
+Round 2/6
+Round 3/6
+Round 4/6
+Round 5/6
+Round 6/6
+base: forward 1.653, backward 2.773, wall 4.442 ms
+sync: forward 1.684, backward 3.793, wall 5.494 ms
+async: forward 1.605, backward 4.182, wall 5.802 ms

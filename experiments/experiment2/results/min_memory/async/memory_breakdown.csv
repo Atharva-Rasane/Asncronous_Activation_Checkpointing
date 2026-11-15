@@ -1,0 +1,8 @@
+category,bytes,mib
+weights,248951808,237.418945312
+gradients,248951808,237.418945312
+explicit cuBLASLt workspaces,8388608,8
+block activation pool,6688768,6.37890625
+boundary residuals,2555904,2.4375
+logits and aliased backward buffers,12877824,12.28125
+other fixed buffers,3148292,3.00244522095

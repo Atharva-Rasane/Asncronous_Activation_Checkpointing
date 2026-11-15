@@ -1,0 +1,14 @@
+{
+  "resource_struct_size": 144,
+  "query_code": 0,
+  "query_error": "CUDA_SUCCESS",
+  "sm_count": 36,
+  "split_code": 0,
+  "split_error": "CUDA_SUCCESS",
+  "recovery_sms": 8,
+  "remaining_sms": 28,
+  "descriptor_code": 0,
+  "descriptor_error": "CUDA_SUCCESS",
+  "create_code": 0,
+  "create_error": "CUDA_SUCCESS"
+}

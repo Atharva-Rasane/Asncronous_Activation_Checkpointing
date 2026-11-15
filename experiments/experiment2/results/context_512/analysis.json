@@ -1,0 +1,167 @@
+{
+  "async_speedup_vs_sync_percent": 4.733402466312231,
+  "memory": "Peak live bytes from every explicit native cudaMalloc/cudaFree call; includes weights, gradients, activations and explicit workspaces; excludes context/driver and internal library allocations",
+  "allocation_policy": "Fixed pools preallocated before training; high-water counter reset after warmup; one mode per process; validation baseline destroyed before target measurements",
+  "activation_budget": {
+    "total_slot_limit": 6,
+    "serial_solver_slots": 5,
+    "provisioned_slots": {
+      "base": 12,
+      "sync": 5,
+      "async": 6
+    },
+    "block_memory_reduction_percent": {
+      "sync": 58.33333333333333,
+      "async": 50.0
+    }
+  },
+  "execution": "Experiment 1 CUDA kernels, BF16, batch 1, sequence 512, GPT-2 d12; fixed random weights; no optimizer",
+  "measurement": "240 sequential iterations per mode; ten warmups; loop wall time includes gradient clearing and CSV bookkeeping; individual iteration timing excludes clearing",
+  "backward": "CUDA event interval after forward through backward, recomputation, embedding gradients and loss reduction/transfer; all work joined before timing ends",
+  "limitations": "One sequential run per mode, no statistical significance claim; block-level Checkmate graph with fixed boundary residuals, not full tensor-level optimization",
+  "configuration": {
+    "compact": false,
+    "workspace_mib": 32,
+    "pool_slots": 12,
+    "layers": 12,
+    "sequence_length": 512,
+    "batch_size": 1,
+    "reference_workspace_mib": 32,
+    "parameter_bytes": 248951808
+  },
+  "profiles": {},
+  "weights_and_gradients_floor_mib": 474.837890625,
+  "allocation_breakdown": {
+    "base": [
+      {
+        "category": "weights",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "gradients",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "explicit cuBLASLt workspaces",
+        "bytes": "100663296",
+        "mib": "96"
+      },
+      {
+        "category": "block activation pool",
+        "bytes": "217153536",
+        "mib": "207.09375"
+      },
+      {
+        "category": "boundary residuals",
+        "bytes": "10223616",
+        "mib": "9.75"
+      },
+      {
+        "category": "logits",
+        "bytes": "51511296",
+        "mib": "49.125"
+      },
+      {
+        "category": "other fixed buffers",
+        "bytes": "34613252",
+        "mib": "33.0097694397"
+      }
+    ],
+    "sync": [
+      {
+        "category": "weights",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "gradients",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "explicit cuBLASLt workspaces",
+        "bytes": "100663296",
+        "mib": "96"
+      },
+      {
+        "category": "block activation pool",
+        "bytes": "90480640",
+        "mib": "86.2890625"
+      },
+      {
+        "category": "boundary residuals",
+        "bytes": "10223616",
+        "mib": "9.75"
+      },
+      {
+        "category": "logits",
+        "bytes": "51511296",
+        "mib": "49.125"
+      },
+      {
+        "category": "other fixed buffers",
+        "bytes": "34613252",
+        "mib": "33.0097694397"
+      }
+    ],
+    "async": [
+      {
+        "category": "weights",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "gradients",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "explicit cuBLASLt workspaces",
+        "bytes": "100663296",
+        "mib": "96"
+      },
+      {
+        "category": "block activation pool",
+        "bytes": "108576768",
+        "mib": "103.546875"
+      },
+      {
+        "category": "boundary residuals",
+        "bytes": "10223616",
+        "mib": "9.75"
+      },
+      {
+        "category": "logits",
+        "bytes": "51511296",
+        "mib": "49.125"
+      },
+      {
+        "category": "other fixed buffers",
+        "bytes": "34613252",
+        "mib": "33.0097694397"
+      }
+    ]
+  },
+  "postrun_checks": {
+    "base": {
+      "gradient_elements": 124475904,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 240
+    },
+    "sync": {
+      "gradient_elements": 124475904,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 240
+    },
+    "async": {
+      "gradient_elements": 124475904,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 240
+    }
+  }
+}

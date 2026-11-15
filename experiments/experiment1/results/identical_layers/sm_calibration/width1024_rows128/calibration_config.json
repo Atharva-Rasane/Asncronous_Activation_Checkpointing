@@ -1,0 +1,1 @@
+{"width":1024,"tokens":128,"device_sms":36,"trials":4,"samples_per_partition_per_trial":24,"single_layer":true,"method":"Randomized partition order; full-device controls immediately before and after every target allocation; fixed layer-0 inputs and weights; backward incoming gradient reset outside timing; exact parameter/input gradients and output checks for every allocation"}

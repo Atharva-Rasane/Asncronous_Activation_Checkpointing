@@ -1,0 +1,7 @@
+phase,kernel_index,kernel,blocks,threads_per_block,launched_threads,registers_per_thread,shared_bytes_per_block,waves
+forward,0,"quantize_fp8(const __half *, __nv_fp8_e4m3 *, unsigned long long, float, unsigned long long *, unsigned long long *)",512,256,131072,16,0,2.37
+forward,1,sm89_xmma_gemm_e4m3f16_e4m3f32_f32_tn_n_tilesize64x64x64_stage6_warpsize2x2x1_tensor16x8x32_bias_f16_algo2_execute_kernel__5x_cublas,32,128,4096,132,49152,0.44
+forward,2,"gelu_forward_kernel2(__half *, const __half *)",32,512,16384,18,0,0.3
+backward,0,"gelu_backward_inplace_kernel(__half *, const __half *)",128,128,16384,24,0,0.3
+backward,1,ampere_fp16_s16816gemm_fp16_64x64_ldg8_f2f_stages_64x5_nn,32,128,4096,98,81920,0.89
+backward,2,ampere_fp16_s1688gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt,64,128,8192,234,32768,0.89

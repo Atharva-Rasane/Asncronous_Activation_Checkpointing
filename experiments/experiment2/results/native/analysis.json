@@ -1,0 +1,70 @@
+{
+  "async_speedup_vs_sync_percent": 5.745601219375541,
+  "memory": "Peak live bytes from every explicit native cudaMalloc/cudaFree call; includes weights, gradients, activations and explicit workspaces; excludes context/driver and internal library allocations",
+  "allocation_policy": "Fixed pools preallocated before training; high-water counter reset after warmup; one mode per process; validation baseline destroyed before target measurements",
+  "activation_budget": "50% of baseline block-intermediate pool; fixed residual boundaries and other scratch are outside solver decisions",
+  "execution": "Experiment 1 CUDA kernels, BF16, batch 1, sequence 128, GPT-2 d12; fixed random weights; no optimizer",
+  "measurement": "240 sequential iterations per mode; ten warmups; loop wall time includes gradient clearing and CSV bookkeeping; individual iteration timing excludes clearing",
+  "backward": "CUDA event interval after forward through backward, recomputation, embedding gradients and loss reduction/transfer; all work joined before timing ends",
+  "limitations": "One sequential run per mode, no statistical significance claim; block-level Checkmate graph with fixed boundary residuals, not full tensor-level optimization",
+  "profiles": {
+    "sync": {
+      "source": "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment2\\build\\sync_overlap.sqlite",
+      "kernel_count": 1216,
+      "steps": [
+        {
+          "recovery_active_ms": 0.960171,
+          "backward_active_ms": 4.542836,
+          "physical_overlap_ms": 0.0,
+          "recovery_streams": [
+            13
+          ],
+          "backward_streams": [
+            13
+          ]
+        },
+        {
+          "recovery_active_ms": 0.960526,
+          "backward_active_ms": 4.530998,
+          "physical_overlap_ms": 0.0,
+          "recovery_streams": [
+            13
+          ],
+          "backward_streams": [
+            13
+          ]
+        }
+      ],
+      "method": "CUDA correlation IDs map launches into Recovery/Backward NVTX ranges; unions of actual GPU kernel intervals are intersected"
+    },
+    "async": {
+      "source": "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment2\\build\\async_overlap.sqlite",
+      "kernel_count": 1216,
+      "steps": [
+        {
+          "recovery_active_ms": 1.343921,
+          "backward_active_ms": 4.708282,
+          "physical_overlap_ms": 1.03118,
+          "recovery_streams": [
+            15
+          ],
+          "backward_streams": [
+            13
+          ]
+        },
+        {
+          "recovery_active_ms": 1.347183,
+          "backward_active_ms": 4.723679,
+          "physical_overlap_ms": 1.035789,
+          "recovery_streams": [
+            15
+          ],
+          "backward_streams": [
+            13
+          ]
+        }
+      ],
+      "method": "CUDA correlation IDs map launches into Recovery/Backward NVTX ranges; unions of actual GPU kernel intervals are intersected"
+    }
+  }
+}

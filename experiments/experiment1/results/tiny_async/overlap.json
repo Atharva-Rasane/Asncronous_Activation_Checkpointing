@@ -1,0 +1,434 @@
+{
+  "trace": "C:\\Users\\rrath\\Desktop\\Main_project_assigenment\\experiments\\experiment1\\build\\tiny_async_trace.sqlite",
+  "summary": {
+    "iterations": 30,
+    "iterations_with_physical_overlap": 30,
+    "iterations_with_gemm_overlap": 30,
+    "mean_physical_overlap_us": 49.90040000000001,
+    "mean_fp8_fp16_gemm_overlap_us": 30.526200000000003,
+    "minimum_physical_overlap_us": 32.32
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "kernels": 61,
+      "recovery_kernel_active_us": 56.701,
+      "backward_kernel_active_us": 144.444,
+      "physical_recovery_backward_overlap_us": 49.533,
+      "fp8_fp16_gemm_overlap_us": 30.431,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 2,
+      "kernels": 61,
+      "recovery_kernel_active_us": 56.125,
+      "backward_kernel_active_us": 146.172,
+      "physical_recovery_backward_overlap_us": 49.373,
+      "fp8_fp16_gemm_overlap_us": 30.463,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 3,
+      "kernels": 61,
+      "recovery_kernel_active_us": 57.149,
+      "backward_kernel_active_us": 145.245,
+      "physical_recovery_backward_overlap_us": 50.366,
+      "fp8_fp16_gemm_overlap_us": 29.727,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 4,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.527,
+      "backward_kernel_active_us": 143.836,
+      "physical_recovery_backward_overlap_us": 50.848,
+      "fp8_fp16_gemm_overlap_us": 32.096,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 5,
+      "kernels": 61,
+      "recovery_kernel_active_us": 56.991,
+      "backward_kernel_active_us": 144.924,
+      "physical_recovery_backward_overlap_us": 50.271,
+      "fp8_fp16_gemm_overlap_us": 31.264,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 6,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.399,
+      "backward_kernel_active_us": 146.395,
+      "physical_recovery_backward_overlap_us": 51.423,
+      "fp8_fp16_gemm_overlap_us": 31.04,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 7,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.493,
+      "backward_kernel_active_us": 144.124,
+      "physical_recovery_backward_overlap_us": 51.389,
+      "fp8_fp16_gemm_overlap_us": 32.159,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 8,
+      "kernels": 61,
+      "recovery_kernel_active_us": 56.573,
+      "backward_kernel_active_us": 145.501,
+      "physical_recovery_backward_overlap_us": 49.662,
+      "fp8_fp16_gemm_overlap_us": 29.695,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 9,
+      "kernels": 61,
+      "recovery_kernel_active_us": 57.023,
+      "backward_kernel_active_us": 145.34,
+      "physical_recovery_backward_overlap_us": 50.176,
+      "fp8_fp16_gemm_overlap_us": 30.432,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 10,
+      "kernels": 61,
+      "recovery_kernel_active_us": 56.895,
+      "backward_kernel_active_us": 143.997,
+      "physical_recovery_backward_overlap_us": 50.079,
+      "fp8_fp16_gemm_overlap_us": 30.368,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 11,
+      "kernels": 61,
+      "recovery_kernel_active_us": 51.2,
+      "backward_kernel_active_us": 141.244,
+      "physical_recovery_backward_overlap_us": 32.32,
+      "fp8_fp16_gemm_overlap_us": 20.608,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 12,
+      "kernels": 61,
+      "recovery_kernel_active_us": 57.216,
+      "backward_kernel_active_us": 144.892,
+      "physical_recovery_backward_overlap_us": 50.208,
+      "fp8_fp16_gemm_overlap_us": 29.76,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 13,
+      "kernels": 61,
+      "recovery_kernel_active_us": 56.445,
+      "backward_kernel_active_us": 144.796,
+      "physical_recovery_backward_overlap_us": 49.085,
+      "fp8_fp16_gemm_overlap_us": 30.653,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 14,
+      "kernels": 61,
+      "recovery_kernel_active_us": 55.904,
+      "backward_kernel_active_us": 143.483,
+      "physical_recovery_backward_overlap_us": 49.152,
+      "fp8_fp16_gemm_overlap_us": 27.776,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 15,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.047,
+      "backward_kernel_active_us": 145.181,
+      "physical_recovery_backward_overlap_us": 51.167,
+      "fp8_fp16_gemm_overlap_us": 31.584,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 16,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.589,
+      "backward_kernel_active_us": 145.116,
+      "physical_recovery_backward_overlap_us": 51.453,
+      "fp8_fp16_gemm_overlap_us": 31.71,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 17,
+      "kernels": 61,
+      "recovery_kernel_active_us": 57.6,
+      "backward_kernel_active_us": 144.924,
+      "physical_recovery_backward_overlap_us": 50.752,
+      "fp8_fp16_gemm_overlap_us": 30.368,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 18,
+      "kernels": 61,
+      "recovery_kernel_active_us": 57.342,
+      "backward_kernel_active_us": 144.252,
+      "physical_recovery_backward_overlap_us": 50.59,
+      "fp8_fp16_gemm_overlap_us": 30.654,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 19,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.016,
+      "backward_kernel_active_us": 144.668,
+      "physical_recovery_backward_overlap_us": 51.072,
+      "fp8_fp16_gemm_overlap_us": 32.0,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 20,
+      "kernels": 61,
+      "recovery_kernel_active_us": 56.797,
+      "backward_kernel_active_us": 145.884,
+      "physical_recovery_backward_overlap_us": 50.045,
+      "fp8_fp16_gemm_overlap_us": 30.301,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 21,
+      "kernels": 61,
+      "recovery_kernel_active_us": 57.055,
+      "backward_kernel_active_us": 144.827,
+      "physical_recovery_backward_overlap_us": 50.399,
+      "fp8_fp16_gemm_overlap_us": 30.656,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 22,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.013,
+      "backward_kernel_active_us": 145.148,
+      "physical_recovery_backward_overlap_us": 51.229,
+      "fp8_fp16_gemm_overlap_us": 31.135,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 23,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.045,
+      "backward_kernel_active_us": 144.988,
+      "physical_recovery_backward_overlap_us": 51.389,
+      "fp8_fp16_gemm_overlap_us": 32.03,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 24,
+      "kernels": 61,
+      "recovery_kernel_active_us": 57.055,
+      "backward_kernel_active_us": 144.732,
+      "physical_recovery_backward_overlap_us": 50.304,
+      "fp8_fp16_gemm_overlap_us": 29.408,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 25,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.271,
+      "backward_kernel_active_us": 144.413,
+      "physical_recovery_backward_overlap_us": 51.296,
+      "fp8_fp16_gemm_overlap_us": 31.872,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 26,
+      "kernels": 61,
+      "recovery_kernel_active_us": 57.501,
+      "backward_kernel_active_us": 143.868,
+      "physical_recovery_backward_overlap_us": 50.749,
+      "fp8_fp16_gemm_overlap_us": 31.519,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 27,
+      "kernels": 61,
+      "recovery_kernel_active_us": 59.2,
+      "backward_kernel_active_us": 145.34,
+      "physical_recovery_backward_overlap_us": 52.384,
+      "fp8_fp16_gemm_overlap_us": 32.576,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 28,
+      "kernels": 61,
+      "recovery_kernel_active_us": 56.895,
+      "backward_kernel_active_us": 144.573,
+      "physical_recovery_backward_overlap_us": 49.823,
+      "fp8_fp16_gemm_overlap_us": 31.2,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 29,
+      "kernels": 61,
+      "recovery_kernel_active_us": 58.333,
+      "backward_kernel_active_us": 145.404,
+      "physical_recovery_backward_overlap_us": 51.229,
+      "fp8_fp16_gemm_overlap_us": 32.125,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "iteration": 30,
+      "kernels": 61,
+      "recovery_kernel_active_us": 55.934,
+      "backward_kernel_active_us": 143.9,
+      "physical_recovery_backward_overlap_us": 49.246,
+      "fp8_fp16_gemm_overlap_us": 30.176,
+      "observed_stream_ids": [
+        16,
+        19,
+        20,
+        21
+      ]
+    }
+  ],
+  "method": "Intersection of unions of actual GPU kernel timestamps. Recovery begins after the last initial-forward GELU kernel. Backward includes only GELU derivative and FP16 GEMMs; terminal-gradient initialization is excluded. CUDA graphs are traced at node granularity. These are profiled concurrency measurements, not a speedup estimate."
+}

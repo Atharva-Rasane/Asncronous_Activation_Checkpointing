@@ -1,0 +1,224 @@
+{
+  "async_speedup_vs_sync_percent": 4.721554655178939,
+  "memory": "Peak live bytes from every explicit native cudaMalloc/cudaFree call; includes weights, gradients, activations and explicit workspaces; excludes context/driver and internal library allocations",
+  "allocation_policy": "Fixed pools preallocated before training; high-water counter reset after warmup; one mode per process; validation baseline destroyed before target measurements",
+  "activation_budget": {
+    "total_slot_limit": 2,
+    "serial_solver_slots": 1,
+    "provisioned_slots": {
+      "base": 12,
+      "sync": 1,
+      "async": 2
+    },
+    "block_memory_reduction_percent": {
+      "sync": 91.66666666666666,
+      "async": 83.33333333333334
+    }
+  },
+  "execution": "Experiment 1 CUDA kernels, BF16, batch 1, sequence 128, GPT-2 d12; fixed random weights; no optimizer",
+  "measurement": "240 sequential iterations per mode; ten warmups; loop wall time includes gradient clearing and CSV bookkeeping; individual iteration timing excludes clearing",
+  "backward": "CUDA event interval after forward through backward, recomputation, embedding gradients and loss reduction/transfer; all work joined before timing ends",
+  "limitations": "One sequential run per mode, no statistical significance claim; block-level Checkmate graph with fixed boundary residuals, not full tensor-level optimization",
+  "configuration": {
+    "compact": true,
+    "workspace_mib": 4,
+    "pool_slots": 12,
+    "layers": 12,
+    "reference_workspace_mib": 32,
+    "parameter_bytes": 248951808
+  },
+  "profiles": {
+    "sync": {
+      "source": "experiments\\experiment2\\build\\min_memory\\sync_overlap.sqlite",
+      "kernel_count": 1336,
+      "steps": [
+        {
+          "recovery_active_ms": 4.954776,
+          "backward_active_ms": 13.867921,
+          "physical_overlap_ms": 0.0,
+          "recovery_streams": [
+            13
+          ],
+          "backward_streams": [
+            13
+          ]
+        },
+        {
+          "recovery_active_ms": 4.956155,
+          "backward_active_ms": 13.868966,
+          "physical_overlap_ms": 0.0,
+          "recovery_streams": [
+            13
+          ],
+          "backward_streams": [
+            13
+          ]
+        }
+      ],
+      "method": "CUDA correlation IDs map launches into Recovery/Backward NVTX ranges; unions of actual GPU kernel intervals are intersected"
+    },
+    "async": {
+      "source": "experiments\\experiment2\\build\\min_memory\\async_overlap.sqlite",
+      "kernel_count": 1336,
+      "steps": [
+        {
+          "recovery_active_ms": 6.613966,
+          "backward_active_ms": 13.83722,
+          "physical_overlap_ms": 5.861895,
+          "recovery_streams": [
+            15
+          ],
+          "backward_streams": [
+            13
+          ]
+        },
+        {
+          "recovery_active_ms": 6.608876,
+          "backward_active_ms": 13.838535,
+          "physical_overlap_ms": 5.851238,
+          "recovery_streams": [
+            15
+          ],
+          "backward_streams": [
+            13
+          ]
+        }
+      ],
+      "method": "CUDA correlation IDs map launches into Recovery/Backward NVTX ranges; unions of actual GPU kernel intervals are intersected"
+    }
+  },
+  "weights_and_gradients_floor_mib": 474.837890625,
+  "allocation_breakdown": {
+    "base": [
+      {
+        "category": "weights",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "gradients",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "explicit cuBLASLt workspaces",
+        "bytes": "4194304",
+        "mib": "4"
+      },
+      {
+        "category": "block activation pool",
+        "bytes": "40132608",
+        "mib": "38.2734375"
+      },
+      {
+        "category": "boundary residuals",
+        "bytes": "2555904",
+        "mib": "2.4375"
+      },
+      {
+        "category": "logits and aliased backward buffers",
+        "bytes": "12877824",
+        "mib": "12.28125"
+      },
+      {
+        "category": "other fixed buffers",
+        "bytes": "2361860",
+        "mib": "2.25244522095"
+      }
+    ],
+    "sync": [
+      {
+        "category": "weights",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "gradients",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "explicit cuBLASLt workspaces",
+        "bytes": "4194304",
+        "mib": "4"
+      },
+      {
+        "category": "block activation pool",
+        "bytes": "3344384",
+        "mib": "3.189453125"
+      },
+      {
+        "category": "boundary residuals",
+        "bytes": "2555904",
+        "mib": "2.4375"
+      },
+      {
+        "category": "logits and aliased backward buffers",
+        "bytes": "12877824",
+        "mib": "12.28125"
+      },
+      {
+        "category": "other fixed buffers",
+        "bytes": "2361860",
+        "mib": "2.25244522095"
+      }
+    ],
+    "async": [
+      {
+        "category": "weights",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "gradients",
+        "bytes": "248951808",
+        "mib": "237.418945312"
+      },
+      {
+        "category": "explicit cuBLASLt workspaces",
+        "bytes": "8388608",
+        "mib": "8"
+      },
+      {
+        "category": "block activation pool",
+        "bytes": "6688768",
+        "mib": "6.37890625"
+      },
+      {
+        "category": "boundary residuals",
+        "bytes": "2555904",
+        "mib": "2.4375"
+      },
+      {
+        "category": "logits and aliased backward buffers",
+        "bytes": "12877824",
+        "mib": "12.28125"
+      },
+      {
+        "category": "other fixed buffers",
+        "bytes": "3148292",
+        "mib": "3.00244522095"
+      }
+    ]
+  },
+  "postrun_checks": {
+    "base": {
+      "gradient_elements": 124475904,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 240
+    },
+    "sync": {
+      "gradient_elements": 124475904,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 240
+    },
+    "async": {
+      "gradient_elements": 124475904,
+      "exact_mismatches": 0,
+      "loss_exact": true,
+      "iterations": 240
+    }
+  }
+}

@@ -1,0 +1,41 @@
+Multi-GPU support is disabled. Using a single GPU.
+[System]
+Device 0: NVIDIA GeForce RTX 4070 Laptop GPU
+PASS native FP8 vs dequantized FP16 reference: relative L2 0.000239716112
+24 identical Dense -> GELU layers, tokens=128, width=768, parameters=14155776
+PASS base input 0: 14155776 exact gradients and 98304 outputs
+PASS sync input 0: 14155776 exact gradients and 98304 outputs
+PASS async input 0: 14155776 exact gradients and 98304 outputs
+PASS base input 1: 14155776 exact gradients and 98304 outputs
+PASS sync input 1: 14155776 exact gradients and 98304 outputs
+PASS async input 1: 14155776 exact gradients and 98304 outputs
+PASS base input 2: 14155776 exact gradients and 98304 outputs
+PASS sync input 2: 14155776 exact gradients and 98304 outputs
+PASS async input 2: 14155776 exact gradients and 98304 outputs
+Round 1/24
+Round 2/24
+Round 3/24
+Round 4/24
+Round 5/24
+Round 6/24
+Round 7/24
+Round 8/24
+Round 9/24
+Round 10/24
+Round 11/24
+Round 12/24
+Round 13/24
+Round 14/24
+Round 15/24
+Round 16/24
+Round 17/24
+Round 18/24
+Round 19/24
+Round 20/24
+Round 21/24
+Round 22/24
+Round 23/24
+Round 24/24
+base: forward 0.706, backward 0.904, wall 1.629 ms
+sync: forward 0.685, backward 1.240, wall 1.941 ms
+async: forward 0.675, backward 1.168, wall 1.858 ms

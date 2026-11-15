@@ -1,0 +1,7 @@
+kernel,launches,registers_per_thread_min,registers_per_thread_max,threads_per_block_min,threads_per_block_max,shared_memory_bytes_min,shared_memory_bytes_max,local_memory_bytes_per_thread_min,local_memory_bytes_per_thread_max,average_duration_us
+"gelu_forward_kernel2(float *, const float *)",108,16,16,512,512,0,0,0,0,9.8
+ampere_sgemm_128x64_tn,108,122,122,128,128,12800,12800,0,0,410.19
+"gelu_backward_inplace_kernel(float *, const float *)",72,22,22,128,128,0,0,0,0,26.25
+ampere_sgemm_64x64_nt,72,126,126,64,64,8192,8192,0,0,390.39
+ampere_sgemm_64x64_nn,72,126,126,64,64,8448,8448,0,0,428.61
+"fill_terminal_gradient(float *, unsigned long long)",3,16,16,256,256,0,0,0,0,32.0

@@ -1,0 +1,11 @@
+{
+  "scope": "One nvidia-smi observation during the eager, early-stop paired comparison without stream priority",
+  "temperature_c": 86,
+  "sm_clock_mhz": 2130,
+  "power_w": 86.61,
+  "gpu_utilization_percent": 100,
+  "active_clocks_event_reasons_hex": "0x0000000000000020",
+  "reason": "Software thermal slowdown",
+  "reason_source": "Installed CUDA 12.4 include/nvml.h: nvmlClocksEventReasonSwThermalSlowdown = 0x0000000000000020LL",
+  "limitation": "This is a point observation, not a continuous thermal trace. Both paired runs showed iteration-time drift, so differences between separate runs are not controlled causal estimates."
+}
