@@ -72,7 +72,9 @@ def check_python(path, problems):
         for name in names:
             if name in sys.stdlib_module_names or name in PIP_PACKAGES:
                 continue
-            if not ((path.parent / f"{name}.py").exists() or (path.parent / name).is_dir()):
+            # tests/ import from their parent folder (pytest `pythonpath` in pyproject.toml).
+            search = [path.parent] + ([path.parent.parent] if path.parent.name == "tests" else [])
+            if not any((d / f"{name}.py").exists() or (d / name).is_dir() for d in search):
                 problems.append(f"{path.relative_to(ROOT)}: local import '{name}' not found beside the script")
     # A local file that shadows a stdlib module breaks imports elsewhere (e.g. profile.py vs cProfile).
     if path.stem in sys.stdlib_module_names:
