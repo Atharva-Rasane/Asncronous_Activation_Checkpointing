@@ -10,7 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 EXE = HERE/'build'/'identical_layers.exe'
 
 
@@ -157,8 +157,8 @@ def report(output, screen, confirmations):
               'References: [CUDA 12.4 Green Contexts](https://docs.nvidia.com/cuda/archive/12.4.0/cuda-driver-api/group__CUDA__GREEN__CONTEXTS.html).', '']
     fence = chr(96)*3
     lines += ['Reproduce:', '', fence+'powershell', r'.\experiments\experiment1\build.ps1 -Identical',
-              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/calibrate_identical.py --width 1024 --tokens 128 --layers 64 --output experiments/experiment1/results/identical_layers/sm_calibration/width1024_rows128',
-              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/optimize_identical_sms.py',
+              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/calibrate_identical.py --width 1024 --tokens 128 --layers 64 --output experiments/experiment1/results/identical_layers/sm_calibration/width1024_rows128',
+              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/optimize_identical_sms.py',
               fence]
     (output/'report.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
 

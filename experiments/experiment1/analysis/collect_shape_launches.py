@@ -7,7 +7,7 @@ from pathlib import Path
 
 from measure_occupancy import parse_csv
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 METRICS = ['launch__registers_per_thread', 'launch__shared_mem_per_block_static',
            'launch__shared_mem_per_block_dynamic', 'launch__block_size',
            'launch__grid_size', 'launch__waves_per_multiprocessor',

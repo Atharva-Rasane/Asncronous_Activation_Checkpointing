@@ -12,7 +12,7 @@ import numpy as np
 
 from sweep_shapes import comparison
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 OUT = HERE/'results'/'shape_sweep'
 
 
@@ -211,9 +211,9 @@ def main():
               'and [CUDA Best Practices: occupancy](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy).', '',
               'Reproduce from the repository root:', '', '```powershell',
               r'.\experiments\experiment1\build.ps1',
-              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/sweep_shapes.py',
-              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/collect_shape_launches.py --model d24 --sequence-length 256 --output experiments/experiment1/results/shape_sweep/launches_d24_t256',
-              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analyze_shape_fit.py',
+              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/sweep_shapes.py',
+              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/collect_shape_launches.py --model d24 --sequence-length 256 --output experiments/experiment1/results/shape_sweep/launches_d24_t256',
+              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/analyze_shape_fit.py',
               '```', '', 'The thread CSVs above also include d6/T128 and d6/T256 launch captures. '
               'Use collect_shape_launches.py with those shapes and their recorded output directories to reproduce them.']
     (HERE/'shape_fit.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')

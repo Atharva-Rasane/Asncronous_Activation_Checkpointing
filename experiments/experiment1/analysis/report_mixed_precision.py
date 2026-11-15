@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from analyze_identical import collect
 from optimize_identical_sms import stats
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 
 
 def main():
@@ -125,7 +125,7 @@ def main():
               '## Reproduce', '', fence+'powershell',
               r'.\experiments\experiment1\build.ps1 -MixedPrecision',
               f'.\\experiments\\experiment1\\build\\mixed_precision.exe --layers {data["layers"]} --width {data["width"]} --tokens {data["tokens"]} --lookahead {validation["async_lookahead"]} --rounds 24 --steps 10 --output {relative_output}',
-              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/report_mixed_precision.py'+f' --results {relative_output} --collect-launches',
+              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/report_mixed_precision.py'+f' --results {relative_output} --collect-launches',
               fence, '',
               'Native FP8 type/scaling support: [NVIDIA cuBLAS 12.4 documentation](https://docs.nvidia.com/cuda/archive/12.4.0/cublas/index.html#bit-floating-point-data-types-fp8-usage).']
     (p/'report.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')

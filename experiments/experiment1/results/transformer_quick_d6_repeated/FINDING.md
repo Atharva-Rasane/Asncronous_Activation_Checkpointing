@@ -27,4 +27,4 @@ The other kernels include layer normalization, softmax, GELU, residual, bias-gra
 
 The short **async backward** Nsight capture showed **0 µs of physical kernel overlap** between the recovery stream and backward stream at this shape. The streams' kernels alternated, with long submission gaps. The measured async timing difference therefore cannot be attributed to simultaneous recovery and backward kernel execution in this capture. This check also did not benchmark an all-CUDA-core transformer GEMM path.
 
-Artifacts: [samples](samples.csv), [summary](summary.csv), [validation](validation.json), [forward trace](../../build/transformer_quick_forward.nsys-rep), [backward trace](../../build/transformer_quick_backward.nsys-rep), and [async backward trace](../../build/transformer_quick_async_backward.nsys-rep).
+Artifacts: [samples](samples.csv), [summary](summary.csv), [validation](validation.json), forward trace (`transformer_quick_forward.nsys-rep`; Nsight trace, not in git), backward trace (`transformer_quick_backward.nsys-rep`; Nsight trace, not in git), and async backward trace (`transformer_quick_async_backward.nsys-rep`; Nsight trace, not in git).

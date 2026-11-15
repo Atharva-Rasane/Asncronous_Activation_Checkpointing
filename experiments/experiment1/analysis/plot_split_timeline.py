@@ -6,7 +6,7 @@ from pathlib import Path
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 DATABASE = ROOT / "build/tiny_simt_async_split_metrics.sqlite"
 OUTPUT = ROOT / "results/tiny_simt_async_split_metrics/split_timeline.html"
 

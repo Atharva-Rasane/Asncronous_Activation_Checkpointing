@@ -48,12 +48,12 @@ Backward eligibility is limited to 32 SMs in the hybrid case, so it cannot simul
 
 Both new configurations passed nine full-model correctness comparisons (three input batches times three modes), with zero maximum gradient error across all 774,090,240 parameter elements. Their SM layouts and actual stream-priority values passed runtime checks. The current code retains the original CUDA kernels and launch geometry.
 
-[Comparison graph](results/hybrid_sm/sm_comparison.png) | [Structured comparison](results/hybrid_sm/comparison.json)
+[Comparison graph](../results/hybrid_sm/sm_comparison.png) | [Structured comparison](../results/hybrid_sm/comparison.json)
 
 To regenerate the comparison:
 
 ```powershell
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/plot.py --compare-partitions experiments/experiment1/results/sm_partitioning/shared experiments/experiment1/results/hybrid_sm/priority experiments/experiment1/results/hybrid_sm/hybrid_4 experiments/experiment1/results/sm_partitioning/partition_4 --results experiments/experiment1/results/hybrid_sm
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/plot.py --compare-partitions experiments/experiment1/results/sm_partitioning/shared experiments/experiment1/results/hybrid_sm/priority experiments/experiment1/results/hybrid_sm/hybrid_4 experiments/experiment1/results/sm_partitioning/partition_4 --results experiments/experiment1/results/hybrid_sm
 ```
 
-The comparison graph is [results/hybrid_sm/sm_comparison.png](results/hybrid_sm/sm_comparison.png). The older disjoint-SM report remains a different experiment, not a test of this corrected hybrid policy.
+The comparison graph is [results/hybrid_sm/sm_comparison.png](../results/hybrid_sm/sm_comparison.png). The older disjoint-SM report remains a different experiment, not a test of this corrected hybrid policy.

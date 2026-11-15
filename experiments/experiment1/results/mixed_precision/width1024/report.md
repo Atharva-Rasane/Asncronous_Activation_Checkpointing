@@ -53,7 +53,7 @@ Passing the resource check permits potential co-residency; it does not establish
 ```powershell
 .\experiments\experiment1\build.ps1 -MixedPrecision
 .\experiments\experiment1\build\mixed_precision.exe --layers 24 --width 1024 --tokens 128 --lookahead 2 --rounds 24 --steps 10 --output experiments/experiment1/results/mixed_precision/width1024
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/report_mixed_precision.py --results experiments/experiment1/results/mixed_precision/width1024 --collect-launches
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/report_mixed_precision.py --results experiments/experiment1/results/mixed_precision/width1024 --collect-launches
 ```
 
 Native FP8 type/scaling support: [NVIDIA cuBLAS 12.4 documentation](https://docs.nvidia.com/cuda/archive/12.4.0/cublas/index.html#bit-floating-point-data-types-fp8-usage).

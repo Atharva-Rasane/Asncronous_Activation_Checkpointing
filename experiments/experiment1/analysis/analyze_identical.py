@@ -13,7 +13,7 @@ import numpy as np
 
 from measure_occupancy import parse_csv
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 METRICS = ['launch__grid_size', 'launch__block_size', 'launch__registers_per_thread',
            'launch__shared_mem_per_block_static', 'launch__shared_mem_per_block_dynamic',
            'launch__waves_per_multiprocessor', 'launch__occupancy_limit_registers',
@@ -169,7 +169,7 @@ def main():
     lines += ['Reproduce from the repository root:', '', fence+'powershell',
               r'.\experiments\experiment1\build.ps1 -Identical',
               r'.\experiments\experiment1\build\identical_layers.exe',
-              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analyze_identical.py --collect-launches',
+              r'.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/analyze_identical.py --collect-launches',
               fence, '', 'Use --width, --tokens, --layers and --output to configure this controlled workload. '
               'This initial run does not claim an optimal shape for overlap.']
     (HERE/'identical_layers.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')

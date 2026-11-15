@@ -7,7 +7,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-HERE=Path(__file__).parent
+HERE=Path(__file__).resolve().parents[1]
 PHASE_METRICS=[
     'gpu__time_duration.sum',
     'sm__warps_active.avg.pct_of_peak_sustained_active',

@@ -17,6 +17,6 @@ Validation found zero maximum absolute difference between the separate and fused
 
 Each run used 20 warmup passes and 101 rounds with rotating schedule order. The GPU clocks and timing varied across runs. Fusion beat serial launches, but it did **not** beat the two-stream schedule in any of the four runs. The first three paired differences were small (3.5–5.2 µs); the fourth was much larger. This does not rule out a better-tuned fused kernel.
 
-The [Nsight capture](fused_mlp_probe.nsys-rep) labels `SERIAL separate WMMA`, `TWO STREAMS separate WMMA`, and `FUSED one kernel WMMA`. In its profiled sample, the forward, `dX`, and `dW` kernels took 18.9, 29.9, and 21.6 µs separately; the fused kernel took 85.1 µs. Individual kernel durations cannot be added to predict two-stream wall time because independent kernels may overlap.
+The Nsight capture (`fused_mlp_probe.nsys-rep`; Nsight trace, not in git) labels `SERIAL separate WMMA`, `TWO STREAMS separate WMMA`, and `FUSED one kernel WMMA`. In its profiled sample, the forward, `dX`, and `dW` kernels took 18.9, 29.9, and 21.6 µs separately; the fused kernel took 85.1 µs. Individual kernel durations cannot be added to predict two-stream wall time because independent kernels may overlap.
 
 Reproduce with `./experiments/experiment3/build_fused.ps1`, then `./experiments/experiment3/fused_mlp_probe.exe --warmup 20 --repeats 101 --output experiments/experiment3/results/fused_mlp_run_1.csv`. The four [sample CSVs](fused_mlp_run_1.csv) through `fused_mlp_run_4.csv` contain every round.

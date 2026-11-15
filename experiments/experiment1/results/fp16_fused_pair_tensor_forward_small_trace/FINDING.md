@@ -19,8 +19,8 @@ This proves the small fused approach can keep recovery and backward resident tog
 
 ## Artifacts
 
-- [Tensor Core recovery timeline](fused_pair_timeline.html) and [Nsight report](../../build/fp16_fused_pair_tensor_forward_small_trace.nsys-rep)
-- [SIMT recovery timeline](../fp16_fused_pair_small_trace/fused_pair_timeline.html) and [Nsight report](../../build/fp16_fused_pair_small_trace.nsys-rep)
+- [Tensor Core recovery timeline](fused_pair_timeline.html) and Nsight report (`fp16_fused_pair_tensor_forward_small_trace.nsys-rep`; Nsight trace, not in git)
+- [SIMT recovery timeline](../fp16_fused_pair_small_trace/fused_pair_timeline.html) and Nsight report (`fp16_fused_pair_small_trace.nsys-rep`; Nsight trace, not in git)
 - [Tensor Core 20-round samples](../fp16_fused_pair_tensor_benchmark/comparison.csv) and [SIMT 20-round samples](../fp16_fused_pair_simt_benchmark/comparison.csv)
 - [Per-CTA warp intervals](fused_warp_intervals.csv)
 

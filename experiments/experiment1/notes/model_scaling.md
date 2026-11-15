@@ -2,7 +2,7 @@
 
 Both models were rerun on the RTX 4070 Laptop with the same phase-instrumented executable, BF16 weights/activations/gradients, batch 1, sequence length 128, fixed random weights, no optimizer, ten warmups per mode, and 24 balanced rounds of ten samples per mode. The original 124M results are preserved separately.
 
-[Model comparison graph](results/model_scaling/model_comparison.png)
+[Model comparison graph](../results/model_scaling/model_comparison.png)
 
 | Model | Mode | Forward + loss (ms) | Backward incl. recovery (ms) | Whole-step wall (ms) |
 | --- | --- | ---: | ---: | ---: |
@@ -37,9 +37,9 @@ The new operation-window CSVs are diagnostic event intervals. They are not proof
 .\experiments\experiment1\build.ps1
 .\experiments\experiment1\build\benchmark.exe --model d12 --rounds 24 --steps 10 --output experiments/experiment1/results/model_scaling/d12
 .\experiments\experiment1\build\benchmark.exe --model d36 --rounds 24 --steps 10 --output experiments/experiment1/results/model_scaling/d36
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/plot.py --results experiments/experiment1/results/model_scaling/d12
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/plot.py --results experiments/experiment1/results/model_scaling/d36
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/plot.py --compare experiments/experiment1/results/model_scaling/d12 experiments/experiment1/results/model_scaling/d36 --results experiments/experiment1/results/model_scaling
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/plot.py --results experiments/experiment1/results/model_scaling/d12
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/plot.py --results experiments/experiment1/results/model_scaling/d36
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/plot.py --compare experiments/experiment1/results/model_scaling/d12 experiments/experiment1/results/model_scaling/d36 --results experiments/experiment1/results/model_scaling
 ```
 
 Each model directory contains summary.csv, samples.csv, validation.json, analysis.json, operation_windows.csv, bar_graph.png and phase_graph.png.

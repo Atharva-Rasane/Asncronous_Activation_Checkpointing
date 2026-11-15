@@ -59,6 +59,6 @@ Reproduce:
 
 ```powershell
 .\experiments\experiment1\build.ps1 -Identical
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/calibrate_identical.py --width 1024 --tokens 128 --layers 64 --output experiments/experiment1/results/identical_layers/sm_calibration/width1024_rows128
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/optimize_identical_sms.py
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/calibrate_identical.py --width 1024 --tokens 128 --layers 64 --output experiments/experiment1/results/identical_layers/sm_calibration/width1024_rows128
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/optimize_identical_sms.py
 ```

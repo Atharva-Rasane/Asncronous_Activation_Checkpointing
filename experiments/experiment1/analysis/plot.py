@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parents[1]
 RESULTS = HERE / 'results'
 
 

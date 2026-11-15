@@ -9,7 +9,7 @@ from plotly.subplots import make_subplots
 
 
 def main():
-    root = Path(__file__).parent
+    root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser()
     parser.add_argument("--database", type=Path, default=root / "build/fp16_fused_pair_small_trace.sqlite")
     parser.add_argument("--intervals", type=Path, default=root / "results/fp16_fused_pair_small_trace/fused_warp_intervals.csv")

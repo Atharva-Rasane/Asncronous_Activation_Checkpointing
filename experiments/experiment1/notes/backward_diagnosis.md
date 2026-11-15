@@ -27,13 +27,13 @@ The baseline/sync kernel-time difference also shows that cache, allocation, cloc
 - Aggregates exclude output-head and embedding backward, and exclude serial recoveries or waits between blocks. They are not a complete whole-step timing decomposition.
 - The profile run passed three-batch full-gradient validation. It uses fixed random weights, BF16, batch 1, sequence 128 and no optimizer.
 
-[Plot](results/backward_diagnosis/backward_stretch.png) | [Aggregate measurements](results/backward_diagnosis/analysis.json) | [Every matched kernel](results/backward_diagnosis/matched_kernels.csv) | [Per-step measurements](results/backward_diagnosis/steps.csv)
+[Plot](../results/backward_diagnosis/backward_stretch.png) | [Aggregate measurements](../results/backward_diagnosis/analysis.json) | [Every matched kernel](../results/backward_diagnosis/matched_kernels.csv) | [Per-step measurements](../results/backward_diagnosis/steps.csv)
 
 ## Reproduce
 
 ```powershell
 & 'C:/Program Files/NVIDIA Corporation/Nsight Systems 2026.5.1/target-windows-x64/nsys.exe' profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --force-overwrite=true --export=sqlite --output=experiments/experiment1/build/stretch_774m .\experiments\experiment1\build\benchmark.exe --model d36 --rounds 6 --steps 2 --output experiments/experiment1/build/stretch_774m_run
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analyze_stretch.py experiments/experiment1/build/stretch_774m.sqlite --run experiments/experiment1/build/stretch_774m_run
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/analyze_stretch.py experiments/experiment1/build/stretch_774m.sqlite --run experiments/experiment1/build/stretch_774m_run
 ```
 
 Follow-up: [separate physical SM partitions were implemented and tested](sm_partitioning.md).

@@ -8,11 +8,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not initialize C++ build environment.' }
 foreach ($line in $environmentLines) {
     if ($line -match '^([^=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
 }
-$nativeRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../experiment1'))
+$thirdParty = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../third_party'))
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../build'))
 New-Item -ItemType Directory -Force -Path $buildRoot | Out-Null
 Push-Location $buildRoot
 try {
-    & nvcc -O3 --use_fast_math -std=c++17 --pre-include sys/stat.h -arch=sm_89 -DENABLE_BF16 -I "$nativeRoot/llm.c/dev" -I "$nativeRoot/llm.c" "$PSScriptRoot/benchmark.cu" -lcublas -lcublasLt -lnvml -lcuda -o "$buildRoot/benchmark.exe"
+    & nvcc -O3 --use_fast_math -std=c++17 --pre-include sys/stat.h -arch=sm_89 -DENABLE_BF16 -I "$thirdParty/llm.c/dev" -I "$thirdParty/llm.c" -I "$thirdParty" "$PSScriptRoot/benchmark.cu" -lcublas -lcublasLt -lnvml -lcuda -o "$buildRoot/benchmark.exe"
     if ($LASTEXITCODE -ne 0) { throw 'CUDA compilation failed.' }
 } finally { Pop-Location }

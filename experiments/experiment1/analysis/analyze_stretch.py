@@ -23,7 +23,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('trace',type=Path)
     parser.add_argument('--run',type=Path,required=True)
-    parser.add_argument('--output',type=Path,default=Path(__file__).parent/'results'/'backward_diagnosis')
+    parser.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[1]/'results'/'backward_diagnosis')
     args=parser.parse_args()
     metadata=json.loads((args.run/'validation.json').read_text())
     layers=metadata['layers']

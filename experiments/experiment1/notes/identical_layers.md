@@ -1,6 +1,6 @@
 # Identical-layer checkpoint experiment
 
-Follow-up: [single-layer SM calibration and async partition comparisons](results/identical_layers/sm_optimization/report.md), including two-layer prefetch and the 24-backward/12-forward allocation.
+Follow-up: [single-layer SM calibration and async partition comparisons](../results/identical_layers/sm_optimization/report.md), including two-layer prefetch and the 24-backward/12-forward allocation.
 
 16 repeated Dense -> GELU layers, each mapping 2048 x 2048 to the same shape. Every layer has independent fixed weights of the same shape. All use the same forward function and backward function. There are no embedding, attention, normalization, bias, or output-head operations.
 
@@ -16,7 +16,7 @@ Sync adds 3.347 ms backward time. Async removes 0.198 ms of that observed differ
 
 The comparison uses 24 balanced rounds, 240 samples per mode, and ten warmup steps per mode. For three distinct inputs, all 67,108,864 parameter gradients and 4,194,304 final output elements matched baseline exactly. The objective is mean(final output), its terminal gradient is 1/element_count, and weights remain fixed. These checks validate scheduling against the same native kernels; they are not an independent gradient derivation. CUDA events measure forward and backward; synchronized wall time covers both and CPU submission overhead. Initialization, validation, input upload, and optimizer work are excluded.
 
-[Bar graph](results/identical_layers/bar_graph.png) | [Raw samples](results/identical_layers/samples.csv) | [Analysis and intervals](results/identical_layers/analysis.json)
+[Bar graph](../results/identical_layers/bar_graph.png) | [Raw samples](../results/identical_layers/samples.csv) | [Analysis and intervals](../results/identical_layers/analysis.json)
 
 Launch metadata confirms the same kernel names and configurations repeat across all 16 layers in a separate baseline capture. Forward and backward have different operations; each repeats consistently across layers. No profiler timings are used in the bar graph.
 
@@ -28,14 +28,14 @@ Launch metadata confirms the same kernel names and configurations repeat across 
 | backward / 1 | 256 | 128 | 32,768 | 3.56 |
 | backward / 2 | 512 | 128 | 65,536 | 7.11 |
 
-[Full kernel names and resources](results/identical_layers/kernel_launches.csv). Sums of sequential kernel launch counts are not concurrent occupancy. Use each actual launch to assess wave fitting and overlap.
+[Full kernel names and resources](../results/identical_layers/kernel_launches.csv). Sums of sequential kernel launch counts are not concurrent occupancy. Use each actual launch to assess wave fitting and overlap.
 
 Reproduce from the repository root:
 
 ```powershell
 .\experiments\experiment1\build.ps1 -Identical
 .\experiments\experiment1\build\identical_layers.exe
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analyze_identical.py --collect-launches
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/analyze_identical.py --collect-launches
 ```
 
 Use --width, --tokens, --layers and --output to configure this controlled workload. This initial run does not claim an optimal shape for overlap.

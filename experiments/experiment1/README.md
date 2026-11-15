@@ -1,14 +1,26 @@
-> New: [124M versus 774M model-size comparison and separate backward timings](model_scaling.md). This 124M benchmark was rerun after consolidating the CUDA experiment into `experiments/experiment1`.
+> New: [124M versus 774M model-size comparison and separate backward timings](notes/model_scaling.md). This 124M benchmark was rerun after consolidating the CUDA experiment into `experiments/experiment1`.
 
 # Experiment 1: native CUDA checkpointing
 
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `build.ps1` | Builds every executable (switches select the variant). Output goes to `build/` (git-ignored). |
+| `src/` | CUDA sources. `benchmark.cu` is the GPT-2 base/sync/async driver; `identical_layers.cu` and `tiny_async.cu` are the Dense→GELU variants; `*.cuh`/`*.h` are shared helpers. |
+| `analysis/` | Python scripts for sweeps, Nsight analysis and plotting. They read `results/` and `build/` relative to this experiment folder. |
+| `notes/` | Write-ups of individual findings (model scaling, SM partitioning, backward diagnosis, ...). |
+| `results/` | Measured CSV/JSON/PNG outputs. |
+
+llm.c and cutlass are in [`third_party/`](../../third_party/README.md) at the repository root.
+
 The new [FP8 forward / FP16 backward proof of concept](results/mixed_precision/report.md) uses native SM 8.9 FP8 GEMMs and FP16 backward. [Graph](results/mixed_precision/bar_graph.png). The [1024-wide comparison](results/mixed_precision/width1024/report.md) includes its own graph and validation. Build with build.ps1 -MixedPrecision.
 
-The current simplified experiment uses [identical Dense -> GELU layers](identical_layers.md). The [new bar graph](results/identical_layers/bar_graph.png), validation, timings, and launch counts are in results/identical_layers. Launch configurations were verified to repeat across all 16 layers.
+The current simplified experiment uses [identical Dense -> GELU layers](notes/identical_layers.md). The [new bar graph](results/identical_layers/bar_graph.png), validation, timings, and launch counts are in results/identical_layers. Launch configurations were verified to repeat across all 16 layers.
 
 [Calibrated SM allocations and deeper prefetch](results/identical_layers/sm_optimization/report.md) test the minimum backward SM budget and permit backward slowdown to improve total async time, including 24 backward / 12 forward. Separate confirmations and calibration curves are included.
 
-Follow-up: [actual kernel launch thread counts, wave fitting, and a 350M/256-token comparison](shape_fit.md). Includes a separate 240-sample confirmation with a measurable baseline/sync backward gap.
+Follow-up: [actual kernel launch thread counts, wave fitting, and a 350M/256-token comparison](notes/shape_fit.md). Includes a separate 240-sample confirmation with a measurable baseline/sync backward gap.
 
 The earlier GPT-2 comparison is [results/bar_graph.png](results/bar_graph.png).
 
@@ -32,7 +44,7 @@ python -m venv experiments/experiment1/.venv
 ```powershell
 .\experiments\experiment1\build.ps1
 .\experiments\experiment1\build\benchmark.exe
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/plot.py
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/plot.py
 ```
 
 The native executable needs CUDA and NVIDIA libraries, with no Python or PyTorch runtime. Python is used only to draw the plot and analyze recorded timings. This Windows build targets the installed CUDA 12.4 / Visual Studio 2022 toolchain and RTX 4070 Laptop (SM 8.9). Use `build.ps1 -Upstream` for the upstream trainer, or `build.ps1 -Smoke` for the original upstream smoke check.
@@ -58,12 +70,12 @@ To reproduce the overlap check with Nsight Systems installed, run the profiler a
 
 ```powershell
 & 'C:/Program Files/NVIDIA Corporation/Nsight Systems 2026.5.1/target-windows-x64/nsys.exe' profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --force-overwrite=true --export=sqlite --output=experiments/experiment1/build/native_overlap .\experiments\experiment1\build\benchmark.exe --rounds 1 --steps 2 --output experiments/experiment1/build/profile_check
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/plot.py
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/plot.py
 ```
 
 
-See [the 774M kernel-level backward diagnosis](backward_diagnosis.md): matched backward kernels stretch during async execution even though recovery is ready before use.
+See [the 774M kernel-level backward diagnosis](notes/backward_diagnosis.md): matched backward kernels stretch during async execution even though recovery is ready before use.
 
-[Disjoint-SM experiment](sm_partitioning.md): actual Green Context partitions, physical SM-ID verification, and 774M comparisons for shared, 4/32 and 8/28 SM allocations.
+[Disjoint-SM experiment](notes/sm_partitioning.md): actual Green Context partitions, physical SM-ID verification, and 774M comparisons for shared, 4/32 and 8/28 SM allocations.
 
-[Hybrid SM policy](hybrid_sm.md): 32 shared SMs with backward priority, four recovery-only SMs, and recovery allowed to borrow all 36. This is distinct from the previous disjoint split.
+[Hybrid SM policy](notes/hybrid_sm.md): 32 shared SMs with backward priority, four recovery-only SMs, and recovery allowed to borrow all 36. This is distinct from the previous disjoint split.

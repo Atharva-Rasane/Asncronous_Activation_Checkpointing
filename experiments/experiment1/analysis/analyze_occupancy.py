@@ -8,7 +8,7 @@ import statistics
 from pathlib import Path
 import numpy as np
 
-HERE=Path(__file__).parent
+HERE=Path(__file__).resolve().parents[1]
 
 
 def union(intervals):

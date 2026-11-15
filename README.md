@@ -17,7 +17,8 @@ of later layers, on a second CUDA stream, so that its cost is hidden?
 | [`experiments/experiment2`](experiments/experiment2/Readme.md) | Checkmate ILP chooses which blocks to replay for GPT-2 774M / 1024 tokens; sync vs async execution of that plan | Same as experiment 1, plus Python for `solve.py` |
 | [`experiments/experiment3`](experiments/experiment3/README.md) | PyTorch two-stream overlap of independent forward/backward workloads across 7 model families | NVIDIA GPU, PyTorch |
 | [`docs/REVIEW.md`](docs/REVIEW.md) | Code review of experiments 1–3: verified-correct parts, open issues, methodology notes | — |
-| [`THIRD_PARTY.md`](THIRD_PARTY.md) | Provenance of the vendored llm.c, cutlass and Checkmate, plus our local llm.c patch | — |
+| [`third_party/`](third_party/README.md) | Vendored llm.c, cutlass and Checkmate (shared by experiments 1 and 2), their provenance, and our local llm.c patch | — |
+| [`tools/check_paths.py`](tools/check_paths.py) | Static check that links, `#include`s, build-script paths and Python imports all resolve. Run after moving files | Python 3 only |
 | [`LiteratureSurvey`](LiteratureSurvey/Links.md) | Papers we read, with summaries | — |
 | [`Diary.md`](Diary.md), [`ToDo.md`](ToDo.md) | Project log and task list | — |
 

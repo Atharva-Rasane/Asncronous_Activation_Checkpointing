@@ -29,7 +29,7 @@ Whole-step async speedup over sync: 4.65% (95% interval 4.46–4.83%). 240 sampl
 
 ## Every actual launch
 
-[Thread-count plot](results/shape_sweep/launched_threads.png) | [Every kernel and resource count](results/shape_sweep/kernel_launches.csv) | [Every GEMM pair and the requested thread-wave test](results/shape_sweep/gemm_pair_thread_screen.csv)
+[Thread-count plot](../results/shape_sweep/launched_threads.png) | [Every kernel and resource count](../results/shape_sweep/kernel_launches.csv) | [Every GEMM pair and the requested thread-wave test](../results/shape_sweep/gemm_pair_thread_screen.csv)
 
 Launch counts come from one forward and one backward block per shape, filtered with NVTX and CUDA profiler boundaries. Nsight Compute collected launch metadata only; these captures were not used for timings. Its reported waves include kernel-specific occupancy limits. The CSV also gives raw thread-only waves so the two can be compared. The same-SM exclusion column checks one block each against physical register/shared-memory/thread ceilings. It is an optimistic necessary check: passing does not guarantee residency; failing excludes that pair on a single SM. Separate SMs and partial waves can still permit overlap.
 
@@ -53,7 +53,7 @@ For example, in d6/T128 both the forward QKV GEMM and one backward weight GEMM l
 
 Each screen used 36 samples/mode in six balanced rounds. These are exploratory estimates. The d6/T128 confirmation had a whole-step interval including zero; its small timing gain is inconclusive. d24/T64 failed its first async gradient comparison; a later run passed. It remains excluded until the intermittent failure is understood. The recorded failure is in validation_failures.json. No validation tolerance was relaxed.
 
-[Timing comparison](results/shape_sweep/shape_comparison.png) | [Confirmation data and intervals](results/shape_sweep/measurable_confirmation.json)
+[Timing comparison](../results/shape_sweep/shape_comparison.png) | [Confirmation data and intervals](../results/shape_sweep/measurable_confirmation.json)
 
 CUDA residency references: [NVIDIA occupancy API](https://developer.nvidia.com/blog/cuda-pro-tip-occupancy-api-simplifies-launch-configuration/) and [CUDA Best Practices: occupancy](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy).
 
@@ -61,9 +61,9 @@ Reproduce from the repository root:
 
 ```powershell
 .\experiments\experiment1\build.ps1
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/sweep_shapes.py
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/collect_shape_launches.py --model d24 --sequence-length 256 --output experiments/experiment1/results/shape_sweep/launches_d24_t256
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analyze_shape_fit.py
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/sweep_shapes.py
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/collect_shape_launches.py --model d24 --sequence-length 256 --output experiments/experiment1/results/shape_sweep/launches_d24_t256
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/analyze_shape_fit.py
 ```
 
 The thread CSVs above also include d6/T128 and d6/T256 launch captures. Use collect_shape_launches.py with those shapes and their recorded output directories to reproduce them.

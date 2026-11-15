@@ -23,7 +23,7 @@ def intersection(a, b):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('trace', type=Path)
-    parser.add_argument('--results', type=Path, default=Path(__file__).parent/'results'/'tiny_async')
+    parser.add_argument('--results', type=Path, default=Path(__file__).resolve().parents[1]/'results'/'tiny_async')
     args = parser.parse_args()
     config = json.loads((args.results/'validation.json').read_text())
     db = sqlite3.connect(f'file:{args.trace.resolve().as_posix()}?mode=ro', uri=True)

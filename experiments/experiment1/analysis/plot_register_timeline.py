@@ -10,7 +10,7 @@ from plotly.subplots import make_subplots
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    root = Path(__file__).parent
+    root = Path(__file__).resolve().parents[1]
     parser.add_argument("--sqlite", type=Path, default=root / "build/tiny_fp32_async_measured_occupancy.sqlite")
     parser.add_argument("--output", type=Path, default=root / "results/fp32_async_register_focus_nodes/register_timeline.html")
     args = parser.parse_args()

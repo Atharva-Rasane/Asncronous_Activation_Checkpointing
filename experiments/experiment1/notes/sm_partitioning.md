@@ -39,12 +39,12 @@ The suggestion is implemented successfully: the workloads really use disjoint SM
 
 These tests retain the original kernel launch geometry and cuBLAS heuristic settings. They are not an exhaustive search of partition sizes or partition-aware kernel tuning. The results do not prove that no other split or tuned implementation could improve on shared execution. They do show that placing recovery on separate SMs alone does not make its cost disappear.
 
-[Comparison graph](results/sm_partitioning/sm_comparison.png) | [Structured comparison](results/sm_partitioning/comparison.json)
+[Comparison graph](../results/sm_partitioning/sm_comparison.png) | [Structured comparison](../results/sm_partitioning/comparison.json)
 
 Plot each result with `plot.py --results experiments/experiment1/results/sm_partitioning/partition_4` (or `shared` / `partition_8`). The comparison is generated with:
 
 ```powershell
-.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/plot.py --compare-partitions experiments/experiment1/results/sm_partitioning/shared experiments/experiment1/results/sm_partitioning/partition_4 experiments/experiment1/results/sm_partitioning/partition_8 --results experiments/experiment1/results/sm_partitioning
+.\experiments\experiment1\.venv\Scripts\python.exe experiments/experiment1/analysis/plot.py --compare-partitions experiments/experiment1/results/sm_partitioning/shared experiments/experiment1/results/sm_partitioning/partition_4 experiments/experiment1/results/sm_partitioning/partition_8 --results experiments/experiment1/results/sm_partitioning
 ```
 
 The corrected user-requested [hybrid policy with borrowing and backward priority](hybrid_sm.md) is implemented and measured separately.
