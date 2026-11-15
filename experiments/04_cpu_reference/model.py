@@ -63,7 +63,7 @@ def block_backward(dout: torch.Tensor, x: torch.Tensor, u: torch.Tensor, h: torc
                    w1: torch.Tensor, w2: torch.Tensor, dw1: torch.Tensor, dw2: torch.Tensor) -> None:
     """Write dW1, dW2 (overwriting, not accumulating) and replace `dout` in place with dx."""
     torch.matmul(dout.t(), h, out=dw2)
-    du = (dout @ w2) * gelu_grad(u)
+    du = torch.ops.aten.gelu_backward(dout @ w2, u)  # = (dout @ W2) * gelu_grad(u), one fused kernel
     torch.matmul(du.t(), x, out=dw1)
     dout.add_(du @ w1)  # dx = dout + du @ W1, written into the same buffer
 

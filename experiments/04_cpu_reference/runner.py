@@ -18,8 +18,9 @@ from dataclasses import dataclass
 
 import torch
 
+import streams as cpu_streams
 from model import block_backward, block_output, block_state, loss_and_grad
-from streams import Event, Stream, Tracer
+from streams import Tracer
 
 MODES = ("base", "sync", "async")
 
@@ -33,18 +34,22 @@ class StepResult:
 class Runner:
     def __init__(self, mode: str, params, tokens: int, checkpoint: str | Sequence[int] = "even", slots: int | None = None,
                  tracer: Tracer | None = None, jitter_s: float = 0.0, seed: int = 0,
-                 unsafe_skip_consumed_wait: bool = False) -> None:
+                 unsafe_skip_consumed_wait: bool = False, backend=cpu_streams) -> None:
         """
         checkpoint: "even" (blocks 0, 2, 4, ... like the CUDA experiment) or an explicit list of block ids.
         slots:      recovery buffers. Default: 1 for sync, 2 for async (one extra for lookahead).
         unsafe_skip_consumed_wait: deliberately break the protocol (for the negative-control test).
+        backend:    anything with `Event(name)` and `Stream(name, tracer, jitter_s, seed)` classes:
+                    `streams` (CPU threads, default) or 07_gpu_bench's `cuda_streams` (real CUDA streams).
+                    Buffers are allocated on the parameters' device.
         """
         assert mode in MODES, mode
         self.mode, self.params = mode, params
         self.L = len(params)
         self.C = params[0][0].shape[1]
         self.T = tokens
-        dtype = params[0][0].dtype
+        dtype, device = params[0][0].dtype, params[0][0].device
+        Event, Stream = backend.Event, backend.Stream
         self.unsafe_skip_consumed_wait = unsafe_skip_consumed_wait
 
         if mode == "base":
@@ -61,7 +66,7 @@ class Runner:
         assert mode == "base" or self.slots_n >= 1
 
         T, C = self.T, self.C
-        new = lambda *shape: torch.empty(*shape, dtype=dtype)
+        new = lambda *shape: torch.empty(*shape, dtype=dtype, device=device)
         # Activation storage: the part checkpointing changes.
         self.retained = {l: (new(T, 4 * C), new(T, 4 * C)) for l in range(self.L) if l not in self.ckpt_index}
         self.slots = [(new(T, 4 * C), new(T, 4 * C)) for _ in range(self.slots_n)]
@@ -74,6 +79,8 @@ class Runner:
         self.ready = [Event(f"ready{s}") for s in range(self.slots_n)]
         self.consumed = [Event(f"consumed{s}") for s in range(self.slots_n)]
         self.forward_ready = Event("forward_ready")
+        # Timing marks on the compute stream: step start, forward done (= forward_ready), step end.
+        self.step_start, self.step_end = Event("step_start"), Event("step_end")
         self.tracer = tracer
         self.compute = Stream("compute", tracer, jitter_s, seed)
         # sync and base recompute on the compute stream itself: same queue, so order is automatic.
@@ -105,6 +112,7 @@ class Runner:
 
     def step(self, inp: torch.Tensor) -> StepResult:
         c, L = self.compute, self.L
+        c.record(self.step_start)
         c.launch(lambda: self.x[0].copy_(inp), "in")
         for s in range(self.slots_n):  # every slot starts out free
             c.record(self.consumed[s])
@@ -141,10 +149,15 @@ class Runner:
                 if nxt < len(self.ckpt_order):
                     self.recover(self.ckpt_order[nxt])
 
+        c.record(self.step_end)  # every recovery was waited on via ready[], so this ends the step
         c.synchronize()
         if self.recovery is not c:
             self.recovery.synchronize()
         return StepResult(float(self.loss_buf), self.grads)
+
+    def phase_ms(self) -> tuple[float, float]:
+        """(forward, backward) milliseconds of the last step, measured by events on the compute stream."""
+        return (self.step_start.elapsed_ms(self.forward_ready), self.forward_ready.elapsed_ms(self.step_end))
 
     def close(self) -> None:
         self.compute.close()

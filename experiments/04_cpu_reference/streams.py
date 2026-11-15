@@ -35,6 +35,7 @@ class Event:
         self._cv = threading.Condition()
         self._recorded = 0   # records enqueued so far (host side)
         self._completed = 0  # highest record the stream has actually reached
+        self._time = None    # host clock when the latest record completed (for elapsed_ms)
 
     def _new_record(self) -> int:
         with self._cv:
@@ -44,11 +45,16 @@ class Event:
     def _complete(self, ticket: int) -> None:
         with self._cv:
             self._completed = max(self._completed, ticket)
+            self._time = time.perf_counter()
             self._cv.notify_all()
 
     def _latest_record(self) -> int:
         with self._cv:
             return self._recorded
+
+    def elapsed_ms(self, end: "Event") -> float:
+        """Like torch.cuda.Event.elapsed_time: milliseconds from this event's completion to `end`'s."""
+        return (end._time - self._time) * 1e3
 
     def _block_until(self, ticket: int, timeout: float) -> None:
         with self._cv:

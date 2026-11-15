@@ -27,3 +27,7 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# --- Benchmark run outputs (copy summaries you want to keep into a results/ folder) ---
+experiments/07_checkpoint_bench/runs/*
+!experiments/07_checkpoint_bench/runs/.gitkeep

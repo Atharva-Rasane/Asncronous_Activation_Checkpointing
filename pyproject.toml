@@ -15,12 +15,24 @@ dev = ["pytest>=8"]
 # This is a collection of experiments, not an installable library.
 package = false
 
+# GPU machines (Linux clusters such as NCSA Delta, and Windows) get PyTorch built against CUDA 12.6 from
+# PyTorch's own index: PyPI's Linux wheels target the newest CUDA (needs a very new driver) and PyPI's
+# Windows wheels are CPU-only. CUDA 12.6 runs on any driver >= 525 (CUDA minor-version compatibility).
+# macOS keeps the regular PyPI build (CPU / Apple GPU).
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-extraPaths = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator", "experiments/06_zero_cpu"]
+extraPaths = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator", "experiments/06_zero_cpu", "experiments/07_checkpoint_bench"]
 
 [tool.pytest.ini_options]
-testpaths = ["experiments/04_cpu_reference/tests", "experiments/05_gpu_simulator/tests", "experiments/06_zero_cpu/tests"]
-pythonpath = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator", "experiments/06_zero_cpu"]
+testpaths = ["experiments/04_cpu_reference/tests", "experiments/05_gpu_simulator/tests", "experiments/06_zero_cpu/tests", "experiments/07_checkpoint_bench/tests"]
+pythonpath = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator", "experiments/06_zero_cpu", "experiments/07_checkpoint_bench"]
 addopts = "-q"
