@@ -1,12 +1,12 @@
 # Code review: experiments 1–3 (2026-11-14)
 
 This review was done by reading the code. Nothing was compiled or run, because no CUDA device was
-available. Line numbers refer to commit `5002cc2`. The status column is updated as fixes land on
+available. Line numbers refer to commit `5002cc2` (file paths are given in the current layout). The status column is updated as fixes land on
 `nirajan-dev`; every fix still needs a GPU run to confirm it.
 
 ## Summary
 
-- The core async schedule in `experiment1/benchmark.cu` (GPT-2) is correct. I traced it
+- The core async schedule in `01_native_cuda_checkpointing/src/benchmark.cu` (GPT-2) is correct. I traced it
   buffer by buffer: the `ready`/`consumed` events give a proper double-buffered
   producer/consumer pipeline, each stream has its own cuBLASLt handle, workspace and scratch,
   and the recovery count is asserted.
@@ -60,5 +60,5 @@ The Nsight `.nsys-rep`/`.sqlite` files are no longer tracked, but they remain in
 
 ```bash
 # Writes the files to disk without re-adding them to git (run from the repo root)
-git archive 5002cc2 experiments/experiment3/results | tar -x
+git archive 5002cc2:experiments/experiment3/results | tar -x -C experiments/03_pytorch_stream_overlap/results
 ```

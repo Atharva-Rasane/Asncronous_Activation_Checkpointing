@@ -16,7 +16,7 @@ build/
 
 # --- Profiler traces (large; regenerate with nsys / ncu, keep extracted CSV/JSON instead) ---
 # Restore the historical traces (repo root) with:
-#   git archive 5002cc2 experiments/experiment3/results | tar -x
+#   git archive 5002cc2:experiments/experiment3/results | tar -x -C experiments/03_pytorch_stream_overlap/results
 *.nsys-rep
 *.qdrep
 *.ncu-rep
