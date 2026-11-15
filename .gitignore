@@ -1,0 +1,29 @@
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Build outputs (Windows MSVC / nvcc) ---
+build/
+*.exe
+*.lib
+*.exp
+*.obj
+*.pdb
+*.ilk
+
+# --- Profiler traces (large; regenerate with nsys / ncu, keep extracted CSV/JSON instead) ---
+# Restore the historical traces (repo root) with:
+#   git archive 5002cc2 experiments/experiment3/results | tar -x
+*.nsys-rep
+*.qdrep
+*.ncu-rep
+*.sqlite
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

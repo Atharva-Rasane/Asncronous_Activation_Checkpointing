@@ -1,9 +1,41 @@
 # Asynchronous Activation Checkpointing
 
+**Question:** activation checkpointing saves memory by discarding activations in the forward pass
+and recomputing them during backward. Can that recomputation run *concurrently* with the backward
+of later layers, on a second CUDA stream, so that its cost is hidden?
+
 ## Contributors
 
 - Atharva Rasane
 - Nirajan Paudel
+
+## Repository map
+
+| Path | What it is | Needs |
+| --- | --- | --- |
+| [`experiments/experiment1`](experiments/experiment1/README.md) | Native CUDA (llm.c GPT-2 kernels): no checkpointing vs sync vs async replay. Also overlap profiling, model scaling, SM partitioning, and identical-layer / tiny-model variants | NVIDIA GPU, CUDA 12.4, MSVC (Windows build scripts) |
+| [`experiments/experiment2`](experiments/experiment2/Readme.md) | Checkmate ILP chooses which blocks to replay for GPT-2 774M / 1024 tokens; sync vs async execution of that plan | Same as experiment 1, plus Python for `solve.py` |
+| [`experiments/experiment3`](experiments/experiment3/README.md) | PyTorch two-stream overlap of independent forward/backward workloads across 7 model families | NVIDIA GPU, PyTorch |
+| [`docs/REVIEW.md`](docs/REVIEW.md) | Code review of experiments 1–3: verified-correct parts, open issues, methodology notes | — |
+| [`THIRD_PARTY.md`](THIRD_PARTY.md) | Provenance of the vendored llm.c, cutlass and Checkmate, plus our local llm.c patch | — |
+| [`LiteratureSurvey`](LiteratureSurvey/Links.md) | Papers we read, with summaries | — |
+| [`Diary.md`](Diary.md), [`ToDo.md`](ToDo.md) | Project log and task list | — |
+
+## Headline results so far
+
+| Setting | Async vs sync | Async vs no checkpointing |
+| --- | --- | --- |
+| GPT-2 124M, T=128, every other block replayed (exp. 1) | 5.4% faster (95% CI 2.6–8.1%) | still slower |
+| GPT-2 774M, T=1024, Checkmate plan (exp. 2) | 1.5% faster (95% CI 1.0–1.9%) | still slower |
+
+Recovery and backward compete for the same SMs, so overlap only pays off when backward leaves
+SMs idle. See `docs/REVIEW.md` for the caveats.
+
+## Large files
+
+Nsight profiler traces (`*.nsys-rep`, `*.sqlite`) and build outputs are git-ignored. Extracted
+measurements are committed as CSV/JSON next to each experiment. The historical traces can be
+restored from commit `5002cc2` (see `docs/REVIEW.md`).
 
 ## Literature Survey
 

@@ -1,0 +1,35 @@
+diff -ru a/llmc/attention.cuh b/llmc/attention.cuh
+--- a/llmc/attention.cuh
++++ b/llmc/attention.cuh
+@@ -263,7 +263,7 @@
+     matmul_cublaslt(dv, scratch, att, nullptr, HS, T, T, stream, false, true, B * NH, T * HS, T * T, T * HS);
+     const float scale = 1.0f / sqrtf((float)HS);
+     // backward into preatt. this is an in-place operation; datt turns into dpreatt here
+-    softmax_autoregressive_backward_inplace_kernel<<<dim3(T / 4, B * NH), 256>>>(datt, att, B, T, C, scale);
++    softmax_autoregressive_backward_inplace_kernel<<<dim3(T / 4, B * NH), 256, 0, stream>>>(datt, att, B, T, C, scale);
+     const floatX* dpreatt = datt;
+     // backward into q
+     matmul_cublaslt(dq, k, dpreatt, nullptr, HS, T, T, stream, false, false, B * NH, T * HS, T * T, T * HS);
+diff -ru a/llmc/matmul.cuh b/llmc/matmul.cuh
+--- a/llmc/matmul.cuh
++++ b/llmc/matmul.cuh
+@@ -109,7 +109,8 @@
+ void matmul_cublaslt(floatX* d, const floatX* a, const floatX* b, const floatX* bias,
+                      int m, int n, int k, cudaStream_t stream=0, bool transA=true, bool transB=false,
+                      int batch_count=0, size_t strideA=0, size_t strideB=0, size_t strideOut=0,
+-                     bool accumulate=false, floatX* pre_gelu=NULL, bool backward=false)
++                     bool accumulate=false, floatX* pre_gelu=NULL, bool backward=false,
++                     bool force_fp32_compute=false)
+ {
+     NVTX_RANGE_FN();
+     bool has_bias = (bias != NULL);
+@@ -123,7 +124,8 @@
+ 
+     // create the operation descriptor
+     cublasLtMatmulDesc_t operationDesc;
+-    cublasCheck(cublasLtMatmulDescCreate(&operationDesc, cublas_compute, CUDA_R_32F));
++    cublasCheck(cublasLtMatmulDescCreate(&operationDesc,
++                force_fp32_compute ? CUBLAS_COMPUTE_32F : cublas_compute, CUDA_R_32F));
+ 
+     int returnedResults = 0;
+     cublasLtMatmulPreference_t preference;
