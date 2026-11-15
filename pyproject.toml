@@ -1,0 +1,26 @@
+[project]
+name = "async-activation-checkpointing"
+version = "0.1.0"
+description = "Research code: asynchronous activation checkpointing (CPU reference, simulator, analysis)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.5",
+    "numpy>=2.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+# This is a collection of experiments, not an installable library.
+package = false
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["experiments/04_cpu_reference"]
+
+[tool.pytest.ini_options]
+testpaths = ["experiments/04_cpu_reference/tests"]
+pythonpath = ["experiments/04_cpu_reference"]
+addopts = "-q"
