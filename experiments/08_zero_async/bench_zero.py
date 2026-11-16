@@ -6,11 +6,14 @@
     # one node with 4 GPUs (what slurm/delta_zero.sbatch runs)
     uv run torchrun --standalone --nproc-per-node 4 experiments/08_zero_async/bench_zero.py --preset medium
 
-For each stage it:
+    # stage 3 with and without weight prefetch (1 and 2 blocks ahead)
+    uv run python experiments/08_zero_async/bench_zero.py --nproc 4 --stages 3 --prefetch 0,1,2
+
+For each variant (a stage, plus a prefetch depth for stage 3) it:
   1. checks correctness on a small copy of the model: after 2 Adam steps, every rank's weights must
      equal single-process training on the whole global batch (fp32, per-tensor comparison);
   2. builds the real-size model, measures memory, runs --warmup + --rounds timed steps;
-  3. reports per-step time split into forward / backward / optimizer, time spent in collectives,
+  3. reports per-step time split into forward / backward / optimizer, exposed communication time,
      peak memory per GPU, and bytes communicated.
 
 Output directory (same scheme as experiment 07):
@@ -61,6 +64,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--preset", choices=PRESETS, default="smoke")
     p.add_argument("--stages", default="0,1,2,3", help="comma list of ZeRO stages")
+    p.add_argument("--prefetch", default="0", help="stage 3: comma list of prefetch depths (0 = gather on demand)")
     p.add_argument("--layers", type=int)
     p.add_argument("--width", type=int)
     p.add_argument("--tokens", type=int, help="tokens per rank per step")
@@ -88,6 +92,14 @@ def parse_args(argv=None) -> argparse.Namespace:
         p.error("--stages must be a comma list of integers")
     if not args.stages or any(s not in (0, 1, 2, 3) for s in args.stages):
         p.error("--stages must come from 0,1,2,3")
+    try:
+        args.prefetch = sorted({int(k) for k in args.prefetch.split(",")})
+    except ValueError:
+        p.error("--prefetch must be a comma list of integers")
+    if any(k < 0 for k in args.prefetch):
+        p.error("--prefetch depths must be >= 0")
+    # Prefetch only exists in stage 3; other stages run once.
+    args.variants = [(s, k) for s in args.stages for k in (args.prefetch if s == 3 else [0])]
     if args.rounds < 1 or args.warmup < 0 or args.nproc < 1:
         p.error("--rounds and --nproc must be >= 1, --warmup >= 0")
     if args.device == "auto":
@@ -215,7 +227,7 @@ def global_batch(steps: int, world: int, tokens: int, width: int, seed: int) -> 
     return [torch.randn(world * tokens, width, generator=g) for _ in range(steps)]
 
 
-def check_stage(stage: int, args, rank: int, world: int, device) -> dict:
+def check_stage(stage: int, prefetch: int, args, rank: int, world: int, device) -> dict:
     """Small fp32 copy of the model: 2 steps on N ranks vs 1 process on the whole batch."""
     L, C, T = min(args.layers, 4), min(args.width, 128), min(args.tokens, 64)
     tf32 = torch.backends.cuda.matmul.allow_tf32
@@ -223,7 +235,7 @@ def check_stage(stage: int, args, rank: int, world: int, device) -> dict:
     try:
         data = global_batch(2, world, T, C, args.seed)
         kw = dict(device=device, dtype=torch.float32, seed=args.seed, lr=args.lr)
-        trainer = ZeroTrainer(stage, L, C, T, **kw)
+        trainer = ZeroTrainer(stage, L, C, T, prefetch=prefetch, **kw)
         reference = ZeroTrainer(0, L, C, world * T, distributed=False, **kw)  # every rank computes it locally
         losses, ref_losses = [], []
         for x in data:
@@ -241,20 +253,20 @@ def check_stage(stage: int, args, rank: int, world: int, device) -> dict:
     worst_rank = max(results, key=lambda r: r["err"])
     all_ok = all(r["ok"] for r in results)
     (log.info if all_ok else log.error)(
-        "  check stage %d (L%d C%d T%d x %d ranks, fp32, 2 steps): worst weight rel err %.1e (rank %d block %d), "
-        "loss rel err %.1e, limit %.0e -> %s", stage, L, C, T, world, worst_rank["err"], worst_rank["rank"],
+        "  check %s (L%d C%d T%d x %d ranks, fp32, 2 steps): worst weight rel err %.1e (rank %d block %d), "
+        "loss rel err %.1e, limit %.0e -> %s", variant_name(stage, prefetch), L, C, T, world, worst_rank["err"], worst_rank["rank"],
         worst_rank["block"], max(r["loss_err"] for r in results), CHECK_TOL, "PASS" if all_ok else "FAIL")
     return dict(ok=all_ok, worst_rel_err=worst_rank["err"], ranks=results)
 
 
-def time_stage(stage: int, args, rank: int, world: int, device, samples_file) -> dict:
+def time_stage(stage: int, prefetch: int, args, rank: int, world: int, device, samples_file) -> dict:
     dtype = DTYPES[args.dtype]
     cuda = device.type == "cuda"
     if cuda:
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats(device)
     trainer = ZeroTrainer(stage, args.layers, args.width, args.tokens, device=device, dtype=dtype,
-                          seed=args.seed, lr=args.lr)
+                          seed=args.seed, lr=args.lr, prefetch=prefetch)
     x = global_batch(1, world, args.tokens, args.width, args.seed)[0][rank * args.tokens:(rank + 1) * args.tokens]
     x = x.to(dtype).to(device)
     gt = world * args.tokens
@@ -265,14 +277,15 @@ def time_stage(stage: int, args, rank: int, world: int, device, samples_file) ->
     for r in range(args.rounds):
         s = trainer.step(x, gt)
         stats.append(s)
-        log.debug("  stage %d step %2d: %.3f ms = fwd %.3f + bwd %.3f + opt %.3f (comm %.3f)",
-                  stage, r, s.step_ms, s.forward_ms, s.backward_ms, s.optimizer_ms, s.comm_ms)
+        log.debug("  %s step %2d: %.3f ms = fwd %.3f + bwd %.3f + opt %.3f (exposed comm %.3f)",
+                  variant_name(stage, prefetch), r, s.step_ms, s.forward_ms, s.backward_ms, s.optimizer_ms, s.comm_ms)
     mine = dict(
         rank=rank, steps=[s.__dict__ | {"step_ms": s.step_ms} for s in stats],
         persistent=trainer.persistent_bytes(),
         peak_mib=torch.cuda.max_memory_allocated(device) / 2**20 if cuda else None,
         comm_per_step={k: (v - comm_before.get(k, 0)) / args.rounds for k, v in trainer.comm_bytes.items()},
         loss=stats[-1].loss,
+        max_inflight=trainer.max_inflight,
     )
     del trainer
     per_rank = gather_objects(mine, world)
@@ -280,7 +293,8 @@ def time_stage(stage: int, args, rank: int, world: int, device, samples_file) ->
         return {}
     for pr in per_rank:
         for i, s in enumerate(pr["steps"]):
-            samples_file.write(json.dumps(dict(stage=stage, rank=pr["rank"], round=i, **s)) + "\n")
+            samples_file.write(json.dumps(dict(variant=variant_name(stage, prefetch), stage=stage, prefetch=prefetch,
+                                               rank=pr["rank"], round=i, **s)) + "\n")
     samples_file.flush()
     # A data-parallel step is as slow as its slowest rank: take the max over ranks, per round.
     step = [max(pr["steps"][i]["step_ms"] for pr in per_rank) for i in range(args.rounds)]
@@ -288,7 +302,9 @@ def time_stage(stage: int, args, rank: int, world: int, device, samples_file) ->
     P = args.layers * 8 * args.width ** 2
     pers = per_rank[0]["persistent"]
     return dict(
-        stage=stage, status="ok", step_ms=statistics.median(step), step_p10=min(step), step_p90=max(step),
+        variant=variant_name(stage, prefetch), stage=stage, prefetch=prefetch,
+        gathered_buffers_max=per_rank[0]["max_inflight"], status="ok",
+        step_ms=statistics.median(step), step_p10=min(step), step_p90=max(step),
         forward_ms=med("forward_ms"), backward_ms=med("backward_ms"), optimizer_ms=med("optimizer_ms"),
         comm_ms=med("comm_ms"),
         peak_mib=max(pr["peak_mib"] for pr in per_rank) if cuda else None,
@@ -298,6 +314,10 @@ def time_stage(stage: int, args, rank: int, world: int, device, samples_file) ->
                       for k, v in per_rank[0]["comm_per_step"].items()},
         loss=per_rank[0]["loss"],
     )
+
+
+def variant_name(stage: int, prefetch: int) -> str:
+    return f"zero{stage}" + (f"+prefetch{prefetch}" if prefetch else "")
 
 
 def agree_failed(failed: bool, world: int, device) -> bool:
@@ -310,17 +330,17 @@ def agree_failed(failed: bool, world: int, device) -> bool:
 
 
 def markdown(summaries: list[dict], args, world: int) -> str:
-    rows = [f"| stage | step ms | fwd | bwd | opt | in collectives | peak MiB/GPU | state B/param (W+G+Adam) | "
+    rows = [f"| variant | step ms | fwd | bwd | opt | exposed comm | peak MiB/GPU | state B/param (W+G+Adam) | "
             f"comm per step (x model) | status |", "|---|---:|---:|---:|---:|---:|---:|---|---|---|"]
     for s in summaries:
         if s["status"] != "ok":
-            rows.append(f"| {s['stage']} | - | - | - | - | - | - | - | - | {s['status']} |")
+            rows.append(f"| {s['variant']} | - | - | - | - | - | - | - | - | {s['status']} |")
             continue
         bpp = s["bytes_per_param"]
         state = f"{bpp['params']:.2f} + {bpp['grads']:.2f} + {bpp['optimizer']:.2f} = {sum(bpp.values()):.2f}"
         comm = ", ".join(f"{k} {v:.2f}" for k, v in s["comm_x_model"].items()) or "-"
         peak = "-" if s["peak_mib"] is None else f"{s['peak_mib']:.0f}"
-        rows.append(f"| {s['stage']} | {s['step_ms']:.2f} | {s['forward_ms']:.2f} | {s['backward_ms']:.2f} | "
+        rows.append(f"| {s['variant']} | {s['step_ms']:.2f} | {s['forward_ms']:.2f} | {s['backward_ms']:.2f} | "
                     f"{s['optimizer_ms']:.2f} | {s['comm_ms']:.2f} | {peak} | {state} | {comm} | ok |")
     return "\n".join(rows)
 
@@ -344,20 +364,21 @@ def run(args) -> int:
                      r0.get("gpu", "cpu"), env["torch"], env["torch_cuda"], env["nccl"], env["git_commit"][:10],
                      " (dirty)" if env["git_dirty"] else "", env["git_branch"], env["slurm"].get("SLURM_JOB_ID", "-"))
             P = args.layers * 8 * args.width ** 2
-            log.info("model L%d C%d: %s parameters; %d tokens per rank (%d global); dtype %s; stages %s; "
+            log.info("model L%d C%d: %s parameters; %d tokens per rank (%d global); dtype %s; variants %s; "
                      "warmup %d, rounds %d", args.layers, args.width, f"{P:,}", args.tokens, world * args.tokens,
-                     args.dtype, args.stages, args.warmup, args.rounds)
+                     args.dtype, ", ".join(variant_name(*v) for v in args.variants), args.warmup, args.rounds)
             if "gpu_topology" in env:
                 log.debug("GPU topology:\n%s", env["gpu_topology"])
 
         summaries, failed_any = [], False
         samples_file = open(run_dir / "samples.jsonl", "w") if rank == 0 else None  # noqa: SIM115
-        for stage in args.stages:
+        for stage, prefetch in args.variants:
+            name = variant_name(stage, prefetch)
             arm_watchdog(args.watchdog_min)
-            log.info("=== ZeRO stage %d", stage)
+            log.info("=== %s", name)
             status, error = "ok", None
             try:
-                check = None if args.no_check else check_stage(stage, args, rank, world, device)
+                check = None if args.no_check else check_stage(stage, prefetch, args, rank, world, device)
                 if check is not None and not check["ok"]:
                     status = "check failed"
             except Exception as e:  # noqa: BLE001 - reported below, after all ranks agree
@@ -367,26 +388,27 @@ def run(args) -> int:
             summary = None
             if status == "ok":
                 try:
-                    summary = time_stage(stage, args, rank, world, device, samples_file)
+                    summary = time_stage(stage, prefetch, args, rank, world, device, samples_file)
                 except Exception as e:  # noqa: BLE001
                     status, error = ("oom" if "out of memory" in str(e).lower() else "failed"), e
                 if agree_failed(status != "ok", world, device) and status == "ok":
                     status = "failed on another rank"
             if error is not None:
-                log.error("stage %d %s: %s", stage, status, error, exc_info=error)
+                log.error("%s %s: %s", name, status, error, exc_info=error)
                 if device.type == "cuda":
                     torch.cuda.empty_cache()
             if status != "ok":
                 failed_any = True
-                summary = dict(stage=stage, status=status, error=str(error)[:500] if error else None)
+                summary = dict(variant=name, stage=stage, prefetch=prefetch, status=status, error=str(error)[:500] if error else None)
             elif rank == 0:
                 summary["check"] = check
-                log.info("  step %.2f ms (p10 %.2f, p90 %.2f) = fwd %.2f + bwd %.2f + opt %.2f; in collectives %.2f ms",
+                log.info("  step %.2f ms (p10 %.2f, p90 %.2f) = fwd %.2f + bwd %.2f + opt %.2f; exposed comm %.2f ms",
                          summary["step_ms"], summary["step_p10"], summary["step_p90"], summary["forward_ms"],
                          summary["backward_ms"], summary["optimizer_ms"], summary["comm_ms"])
                 peak = f"peak {summary['peak_mib']:.0f} MiB/GPU, " if summary["peak_mib"] is not None else ""
-                log.info("  memory: %sstate %.2f B/param, activations %.1f MiB", peak,
-                         sum(summary["bytes_per_param"].values()), summary["activations_mib"])
+                log.info("  memory: %sstate %.2f B/param, activations %.1f MiB, up to %d gathered block(s) at once",
+                         peak, sum(summary["bytes_per_param"].values()), summary["activations_mib"],
+                         summary["gathered_buffers_max"])
             if rank == 0:
                 summaries.append(summary)
                 (run_dir / "summary.json").write_text(json.dumps(summaries, indent=2))

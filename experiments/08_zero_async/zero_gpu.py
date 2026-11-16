@@ -17,8 +17,17 @@ Data parallel layout (P = parameters, N = world size), per rank:
     2      P        P / N    P / N                                  reduce_scatter(G) + all_gather(W)
     3      P / N    P / N    P / N                                  all_gather(W) x2 + reduce_scatter(G)
 
-Collectives are called with async_op=False here: the compute stream waits for each one. That is the
-"no overlap" baseline the prefetch experiments compare against.
+Stage 3 prefetch (`prefetch=k`): blocks are visited in a fixed order (forward 0..L-1, then backward
+L-1..0). Before using visit i, the all-gathers for visits i..i+k are already issued with async_op=True;
+only visit i's is waited for. With k = 0 every gather is issued and immediately waited for: the
+"no overlap" baseline. Prefetch costs up to k extra gathered-block buffers.
+
+Gathers run on their own process group. NCCL runs all collectives of one group in order on one
+internal stream, so with a single group a prefetched all-gather would queue behind the backward pass's
+reduce-scatters (and vice versa). A second group gives the gathers their own stream, as FSDP does.
+
+Timing: `comm_ms` is *exposed* communication: how long the compute stream (or, on CPU, the host) sat
+waiting for a collective to finish. Communication that overlapped with compute is not counted.
 """
 from __future__ import annotations
 
@@ -69,7 +78,7 @@ class StepStats:
     forward_ms: float
     backward_ms: float
     optimizer_ms: float
-    comm_ms: float  # time the compute stream spent inside collectives (all phases)
+    comm_ms: float  # exposed communication: time compute waited for collectives (all phases)
 
     @property
     def step_ms(self) -> float:
@@ -97,12 +106,26 @@ class Layout:
         return flat[: self.n1].view(4 * C, C), flat[self.n1: self.numel].view(C, 4 * C)
 
 
+_GATHER_GROUP = None
+
+
+def gather_group():
+    """A second process group, used only for weight all-gathers (created once, by every rank)."""
+    global _GATHER_GROUP
+    if _GATHER_GROUP is None:
+        _GATHER_GROUP = dist.new_group(list(range(dist.get_world_size())))
+    return _GATHER_GROUP
+
+
 # ----------------------------------------------------------------------------------------------
 class ZeroTrainer:
     def __init__(self, stage: int, layers: int, width: int, tokens: int, *, device: torch.device,
-                 dtype: torch.dtype, distributed: bool = True, seed: int = 0, lr: float = 1e-3) -> None:
-        """tokens: this rank's micro-batch. distributed=False builds a single-process reference."""
+                 dtype: torch.dtype, distributed: bool = True, seed: int = 0, lr: float = 1e-3,
+                 prefetch: int = 0) -> None:
+        """tokens: this rank's micro-batch. distributed=False builds a single-process reference.
+        prefetch: stage 3 only, how many block visits ahead to keep all-gathers in flight."""
         assert stage in (0, 1, 2, 3), stage
+        assert prefetch >= 0 and (prefetch == 0 or stage == 3), "prefetch applies to stage 3 only"
         self.stage, self.L, self.C, self.T = stage, layers, width, tokens
         self.device, self.dtype, self.lr = device, dtype, lr
         self.comm_on = distributed and dist.is_initialized() and dist.get_world_size() > 1
@@ -113,6 +136,12 @@ class ZeroTrainer:
         self.clock = Clock(device)
         self.comm_bytes: dict[str, int] = {}
         self._comm_spans: list = []
+        # Stage 3 visit order and the gathers currently in flight: visit -> (buffer, work handle).
+        self.prefetch = prefetch
+        self._order = [*range(layers), *reversed(range(layers))]
+        self._inflight: dict[int, tuple[torch.Tensor, object]] = {}
+        self.max_inflight = 0
+        self._ag_group = gather_group() if (stage == 3 and self.comm_on) else None
 
         def flat(w1, w2):
             f = torch.zeros(lay.padded, dtype=dtype, device=device)
@@ -167,18 +196,35 @@ class ZeroTrainer:
         self.comm_bytes[op] = self.comm_bytes.get(op, 0) + nbytes
 
     # -- communication -------------------------------------------------------------------------
-    def _gather_block(self, l: int) -> torch.Tensor:
-        """Stage 3: full flat weights of block l from every rank's shard."""
+    def _issue_gather(self, visit: int) -> None:
+        """Stage 3: start gathering the block of `visit` (no waiting). No-op past the end of the step."""
+        if visit >= len(self._order) or visit in self._inflight:
+            return
+        l = self._order[visit]
         full = torch.empty(self.lay.padded, dtype=self.dtype, device=self.device)
+        work = None
         if self.comm_on:
-            self._timed_comm("all_gather", full.nbytes, lambda: dist.all_gather_into_tensor(full, self.params[l]))
+            # async_op=True returns a handle immediately; the data is valid only after handle.wait().
+            work = dist.all_gather_into_tensor(full, self.params[l], group=self._ag_group, async_op=True)
+            self.comm_bytes["all_gather"] = self.comm_bytes.get("all_gather", 0) + full.nbytes
         else:
             full.copy_(self.params[l])
-        return full
+        self._inflight[visit] = (full, work)
+        self.max_inflight = max(self.max_inflight, len(self._inflight))
 
-    def _weights(self, l: int):
-        flat = self._gather_block(l) if self.stage == 3 else self.params[l]
-        return self.lay.views(flat)  # stage 3: the views keep the gathered buffer alive until dropped
+    def _weights(self, l: int, visit: int):
+        """(W1, W2) of block l for this visit. Stage 3: wait for its gather, after queueing the next ones."""
+        if self.stage != 3:
+            return self.lay.views(self.params[l])
+        for v in range(visit, visit + self.prefetch + 1):
+            self._issue_gather(v)
+        full, work = self._inflight.pop(visit)
+        assert self._order[visit] == l
+        if work is not None:
+            a = self.clock.mark()
+            work.wait()  # NCCL: the compute stream waits (host does not). gloo: the host blocks.
+            self._comm_spans.append((a, self.clock.mark()))
+        return self.lay.views(full)  # the views keep the gathered buffer alive until dropped
 
     def _reduce_grad(self, l: int, full_grad: torch.Tensor) -> None:
         if self.stage == 0:
@@ -216,8 +262,9 @@ class ZeroTrainer:
         self._comm_spans = []
         t0 = clk.mark()
         self.x[0].copy_(x_local)
+        assert not self._inflight
         for l in range(L):
-            w1, w2 = self._weights(l)
+            w1, w2 = self._weights(l, visit=l)
             block_state(self.x[l], w1, self.u[l], self.h[l])
             block_output(self.x[l], self.h[l], w2, self.x[l + 1])
             del w1, w2  # stage 3: frees the gathered block
@@ -227,7 +274,7 @@ class ZeroTrainer:
         self.dres.copy_(y).mul_(scale)
         t1 = clk.mark()
         for l in reversed(range(L)):
-            w1, w2 = self._weights(l)  # stage 3 gathers again
+            w1, w2 = self._weights(l, visit=2 * L - 1 - l)  # stage 3 gathers again
             full_grad = torch.empty(self.lay.padded, dtype=self.dtype, device=self.device)
             full_grad[self.lay.numel:].zero_()  # padding
             dw1, dw2 = self.lay.views(full_grad)

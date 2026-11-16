@@ -62,3 +62,22 @@ def test_bad_arguments_exit_2(bad):
     with pytest.raises(SystemExit) as e:
         bench_zero.parse_args(bad)
     assert e.value.code == 2
+
+
+def test_stage3_prefetch_is_exact_and_costs_k_extra_buffers(tmp_path):
+    code, run_dir = run(tmp_path, 3, "--stages", "3", "--prefetch", "0,1,2", "--layers", "3", "--width", "20")
+    assert code == 0
+    summaries = json.loads((run_dir / "summary.json").read_text())
+    assert [s["variant"] for s in summaries] == ["zero3", "zero3+prefetch1", "zero3+prefetch2"]
+    assert all(s["status"] == "ok" and s["check"]["worst_rel_err"] < 1e-5 for s in summaries)
+    # Prefetch changes WHEN gathers happen, never what is computed or how much is sent.
+    assert len({round(s["loss"], 9) for s in summaries}) == 1
+    assert all(s["comm_x_model"] == summaries[0]["comm_x_model"] for s in summaries)
+    assert [s["gathered_buffers_max"] for s in summaries] == [1, 2, 3]
+
+
+def test_prefetch_only_runs_for_stage3():
+    args = bench_zero.parse_args(["--stages", "0,3", "--prefetch", "0,2"])
+    assert args.variants == [(0, 0), (3, 0), (3, 2)]
+    with pytest.raises(AssertionError):
+        ZeroTrainer(2, 2, 16, 8, device=torch.device("cpu"), dtype=torch.float32, distributed=False, prefetch=1)
