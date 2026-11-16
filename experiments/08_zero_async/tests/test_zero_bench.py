@@ -1,0 +1,64 @@
+"""ZeRO benchmark end to end on CPU processes (gloo). The GPU path differs only in backend and device."""
+import json
+
+import pytest
+import torch
+
+import bench_zero
+from zero_gpu import ZeroTrainer
+
+
+def run(tmp_path, nproc, *extra):
+    code = bench_zero.main(["--nproc", str(nproc), "--preset", "smoke", "--rounds", "2", "--watchdog-min", "0",
+                            "--out", str(tmp_path), *extra])
+    (run_dir,) = tmp_path.iterdir()
+    return code, run_dir
+
+
+@pytest.mark.parametrize("world", [2, 3])  # 3 does not divide the block size: padded shards
+def test_all_stages_pass_and_follow_zero_formulas(tmp_path, world):
+    code, run_dir = run(tmp_path, world, "--layers", "3", "--width", "20")
+    assert code == 0
+    summaries = json.loads((run_dir / "summary.json").read_text())
+    assert [s["stage"] for s in summaries] == [0, 1, 2, 3]
+    assert all(s["status"] == "ok" and s["check"]["ok"] for s in summaries)
+    assert all(s["check"]["worst_rel_err"] < 1e-5 for s in summaries)
+    pad = -(-8 * 20 * 20 // world) * world / (8 * 20 * 20)  # padded / real parameter count
+    total = lambda s: sum(s["bytes_per_param"].values())
+    # fp32: W 4 + G 4 + Adam 8 = 16 bytes/param, divided by N for whatever the stage shards.
+    expected = {0: 16, 1: 8 + 8 / world, 2: 4 + 12 / world, 3: 16 / world}
+    for s in summaries:
+        assert total(s) == pytest.approx(expected[s["stage"]] * pad), s["stage"]
+    comm = {s["stage"]: s["comm_x_model"] for s in summaries}
+    assert comm[0] == pytest.approx({"all_reduce": pad})
+    assert comm[1] == comm[2] == pytest.approx({"reduce_scatter": pad, "all_gather": pad})
+    assert comm[3] == pytest.approx({"all_gather": 2 * pad, "reduce_scatter": pad})
+    # every stage trains the same model on the same data -> the same loss
+    assert len({round(s["loss"], 9) for s in summaries}) == 1
+    assert (run_dir / "rank1.log").exists() and "-> PASS" in (run_dir / "bench.log").read_text()
+    samples = (run_dir / "samples.jsonl").read_text().splitlines()
+    assert len(samples) == 4 * world * 2  # stages x ranks x rounds
+
+
+def test_stage_subset_and_single_process(tmp_path):
+    code, run_dir = run(tmp_path, 1, "--stages", "3")
+    (s,) = json.loads((run_dir / "summary.json").read_text())
+    assert code == 0 and s["stage"] == 3 and s["status"] == "ok"
+    assert s["comm_x_model"] == {}  # one process: nothing to communicate
+
+
+def test_bf16_uses_fp32_master_weights_and_adam():
+    t = ZeroTrainer(0, 2, 16, 8, device=torch.device("cpu"), dtype=torch.bfloat16, distributed=False)
+    pers = t.persistent_bytes()
+    P = 2 * 8 * 16 * 16
+    assert pers["params"] == 2 * P and pers["grads"] == 2 * P and pers["optimizer"] == 12 * P  # m, v, master
+    x = torch.randn(8, 16).to(torch.bfloat16)
+    losses = [t.step(x, 8).loss for _ in range(5)]
+    assert losses[-1] < losses[0]  # it trains
+
+
+@pytest.mark.parametrize("bad", [["--stages", "4"], ["--stages", "a"], ["--rounds", "0"]])
+def test_bad_arguments_exit_2(bad):
+    with pytest.raises(SystemExit) as e:
+        bench_zero.parse_args(bad)
+    assert e.value.code == 2

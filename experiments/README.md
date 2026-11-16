@@ -7,4 +7,5 @@
 Experiments 04–07 are Python and run with `uv` from the repository root (see the root README):
 [CPU reference](04_cpu_reference/README.md), [GPU simulator](05_gpu_simulator/README.md),
 [ZeRO on CPU](06_zero_cpu/README.md), and the [checkpointing benchmark](07_checkpoint_bench/README.md)
-for real GPUs and the Delta cluster.
+for real GPUs and the Delta cluster. [ZeRO on GPUs](08_zero_async/README.md) extends 06 to
+multi-GPU nodes and is where ZeRO-3 prefetch and async recompute will be combined.
