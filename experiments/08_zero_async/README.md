@@ -7,8 +7,8 @@ both try to hide behind the backward pass**, on a node with 4 GPUs. This folder 
 | --- | --- | --- |
 | **8a** | ZeRO stages 0–3 on GPUs (NCCL) or CPU processes (gloo); correctness check, timing, memory, logs, Delta script | **done** |
 | **8b** | ZeRO-3 weight prefetch: `--prefetch k` keeps the next k blocks' all-gathers in flight (`async_op=True`) | **done** |
-| 8c | Combine with checkpointing: `--recompute base/sync/async` × `--prefetch 0/1/2` | |
-| 8d | Delta sweeps and analysis | |
+| **8c** | Combined with activation checkpointing: `--recompute base,sync,async` × `--prefetch 0,1,2` × stages | **done** |
+| 8d | Delta sweeps and analysis | needs GPU hours |
 
 The math is the same as [`06_zero_cpu`](../06_zero_cpu/README.md), which is the small, readable version
 tested to 1e-14. This version is built for measurement on GPUs: bf16 compute with fp32 master weights and
@@ -20,12 +20,16 @@ fp32 Adam (like real mixed-precision training), buffers allocated up front, ever
 # laptop: 4 CPU processes play 4 GPUs (~2 s)
 uv run python experiments/08_zero_async/bench_zero.py --nproc 4 --preset smoke
 uv run python experiments/08_zero_async/bench_zero.py --nproc 4 --stages 3 --prefetch 0,1,2 --layers 8 --width 256 --tokens 256
-uv run pytest experiments/08_zero_async                   # 9 tests, incl. world size 3 (padded shards)
+uv run python experiments/08_zero_async/bench_zero.py --nproc 4 --stages 3 --prefetch 0,1 --recompute base,sync,async --layers 8 --width 256 --tokens 256
+uv run pytest experiments/08_zero_async                   # 12 tests, incl. world size 3 (padded shards)
 
 # NCSA Delta: one node, 4 x A100 (setup once with experiments/07_checkpoint_bench/slurm/setup_delta.sh)
 sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium
 sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset large --tag large
 sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium --stages 3 --prefetch 0,1,2 --tag prefetch
+# the main experiment: ZeRO-3 x prefetch x recompute, 9 variants in one job
+sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium --stages 3 \
+       --prefetch 0,1,2 --recompute base,sync,async --tag combo
 ```
 
 | Preset | Model | Parameters | Tokens per GPU | What to expect on 4 × A100-40GB |
@@ -35,7 +39,9 @@ sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatc
 | medium | L24 C2048 | 805M | 8,192 | all stages fit; compare speed |
 | large | L32 C3072 | 2.4B | 4,096 | **stage 0 runs out of memory** (16 B/param = 39 GB); stages 1–3 fit |
 
-Flags: `--stages 0,3`, `--prefetch 0,1,2` (stage 3 only; each depth is a separate variant), `--layers/--width/--tokens`, `--dtype fp32|bf16`, `--tf32`, `--warmup`, `--rounds`,
+Flags: `--stages 0,3`, `--prefetch 0,1,2` (stage 3 only), `--recompute base,sync,async`, `--checkpoint even|all`,
+`--slots N` (async buffers), `--recovery-priority equal|high`. Every combination of the comma lists is a
+separate, separately checked variant, named like `zero3+prefetch1+async`. Also: `--layers/--width/--tokens`, `--dtype fp32|bf16`, `--tf32`, `--warmup`, `--rounds`,
 `--tag`, `-v` (log every step). `--help` lists everything.
 
 ## What one run reports, per stage
@@ -46,9 +52,11 @@ Flags: `--stages 0,3`, `--prefetch 0,1,2` (stage 3 only; each depth is a separat
 2. **Time per step**, split into forward / backward / optimizer, plus **exposed communication**: how long
    compute sat waiting for a collective. Communication hidden behind compute does not count, so this is
    the number prefetch should shrink. A step counts as long as its slowest rank.
-3. **Memory**: peak per GPU (measured), persistent state in bytes/param (exact), and the most gathered
-   stage-3 blocks alive at once (k + 1 with prefetch k).
-4. **Communication** per step, in multiples of the model size.
+3. **Exposed recompute**: in sync mode the recompute time; in async mode how long compute waited for a
+   recompute to be `ready`. (GPU-only meaning: on CPU, async recompute runs inline and lands in "bwd".)
+4. **Memory**: peak per GPU (measured), activation buffers, persistent state in bytes/param (exact), and
+   the most gathered stage-3 blocks alive at once.
+5. **Communication** per step, in multiples of the model size.
 
 On the laptop with 4 processes and fp32 (`--preset smoke`):
 
@@ -117,3 +125,43 @@ On 4 CPU processes (L8 C256, 256 tokens/rank; CPU timings only show the mechanis
 | zero3 | 56.3 | 39.3 | 1 |
 | zero3 + prefetch 1 | 40.5 | 22.5 | 2 |
 | zero3 + prefetch 2 | 39.0 | 21.7 | 3 |
+
+## ZeRO-3 + async recompute (8c)
+
+Backward of a checkpointed block c needs three things in order: **c's weights** (all-gather, stage 3),
+**c's activations** (recompute, which also needs c's weights), and then **the backward kernels**. With
+`--recompute async` the recovery stream runs the first two ahead of time:
+
+```
+compute stream :  ... backward(c+1) ...... wait ready[s] -> backward(c) -> record consumed[s]
+recovery stream:  wait consumed[s] -> wait all-gather(c) -> recompute(c) -> record ready[s]
+gather group   :  all-gather(c) issued in visit order (by a prefetch or by the recompute, whichever asks first)
+```
+
+- The recovery stream **waits for c's gather itself**, then hands the gathered buffer to the compute
+  stream through `ready[s]`; backward does not gather c again. So async recompute is also a weight
+  prefetch for checkpointed blocks, and holds extra gathered blocks in memory.
+- Cross-stream memory: the gathered buffer is allocated on the compute stream but read on the recovery
+  stream, so it is marked with `tensor.record_stream(recovery)`. Without that, PyTorch's caching
+  allocator could hand the memory to a new tensor while recompute is still reading it.
+- All gathers are issued in visit order regardless of who asks, so every rank issues the same
+  collectives in the same order (a mismatch would hang NCCL).
+
+| `--recompute` | Activation memory | Where the recompute time goes |
+| --- | --- | --- |
+| base | every block keeps (u, h) | none |
+| sync | non-checkpointed blocks + 1 slot | on the compute stream, right before each checkpointed backward |
+| async | non-checkpointed blocks + `--slots` slots | on the recovery stream, overlapping earlier backward |
+
+On 4 CPU processes (L8 C256, 256 tokens/rank) all variants match single-process training; activations are
+18.5 / 12.5 / 14.5 MiB for base / sync / async. A planted bug (recomputing into the wrong slot) fails the
+check with error 2e-2.
+
+**What the CPU cannot test.** CPU has one thread, so "async" runs in host order and a *missing event
+wait* would not show up there (experiment 04 tests that protocol with real threads). On GPU, the
+correctness check runs with real streams, so a race shows up there as a FAIL.
+
+**What to look for on Delta** (`--tag combo` job): does `zero3+prefetch1+async` approach `zero3+prefetch1`
+(no checkpointing) in step time while using the memory of `+sync`? Do exposed comm and exposed recompute
+both shrink, or does one grow when the other is hidden (they compete for the GPU and for memory bandwidth)?
+

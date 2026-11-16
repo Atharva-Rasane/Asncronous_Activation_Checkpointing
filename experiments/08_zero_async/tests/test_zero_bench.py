@@ -78,6 +78,36 @@ def test_stage3_prefetch_is_exact_and_costs_k_extra_buffers(tmp_path):
 
 def test_prefetch_only_runs_for_stage3():
     args = bench_zero.parse_args(["--stages", "0,3", "--prefetch", "0,2"])
-    assert args.variants == [(0, 0), (3, 0), (3, 2)]
+    assert args.variants == [(0, 0, "base"), (3, 0, "base"), (3, 2, "base")]
     with pytest.raises(AssertionError):
         ZeroTrainer(2, 2, 16, 8, device=torch.device("cpu"), dtype=torch.float32, distributed=False, prefetch=1)
+
+
+@pytest.mark.parametrize("extra", [[], ["--checkpoint", "all", "--slots", "1"]], ids=["even-2slots", "all-1slot"])
+def test_recompute_modes_are_exact_in_every_stage(tmp_path, extra):
+    # 6 layers: even checkpoints are 0, 2, 4 -> 3 checkpoints share 2 slots, so slots are recycled.
+    code, run_dir = run(tmp_path, 2, "--stages", "0,2,3", "--prefetch", "0,1", "--recompute", "base,sync,async",
+                        "--layers", "6", "--width", "16", "--tokens", "8", *extra)
+    assert code == 0
+    summaries = json.loads((run_dir / "summary.json").read_text())
+    assert len(summaries) == (1 + 1 + 2) * 3  # (zero0, zero2, zero3 x 2 prefetch) x 3 recompute modes
+    assert all(s["status"] == "ok" and s["check"]["worst_rel_err"] < 1e-5 for s in summaries)
+    assert len({round(s["loss"], 9) for s in summaries}) == 1  # identical training in every variant
+    by = {s["variant"]: s for s in summaries}
+    for v in ("zero0", "zero2", "zero3", "zero3+prefetch1"):
+        # recompute changes activation memory, never the communication
+        assert by[v + "+sync"]["comm_x_model"] == by[v + "+async"]["comm_x_model"] == by[v]["comm_x_model"]
+        act = [by[v + m]["activations_mib"] for m in ("", "+sync", "+async")]
+        assert act[1] < act[0] and act[1] <= act[2] <= act[0]
+
+
+def test_activation_memory_matches_the_checkpoint_plan():
+    T, C, L = 8, 16, 6
+    kw = dict(device=torch.device("cpu"), dtype=torch.float32, distributed=False)
+    act = lambda **k: ZeroTrainer(0, L, C, T, **kw, **k).persistent_bytes()["activations"]
+    uh = 2 * T * 4 * C * 4      # one block's (u, h) in fp32
+    fixed = (L + 2) * T * C * 4  # x_0..x_L and the gradient buffer
+    assert act() == fixed + L * uh                                   # base: every block keeps (u, h)
+    assert act(recompute="sync") == fixed + 3 * uh + 1 * uh          # 3 kept, 1 slot
+    assert act(recompute="async") == fixed + 3 * uh + 2 * uh         # 3 kept, 2 slots
+    assert act(recompute="async", checkpoint="all", slots=1) == fixed + uh
