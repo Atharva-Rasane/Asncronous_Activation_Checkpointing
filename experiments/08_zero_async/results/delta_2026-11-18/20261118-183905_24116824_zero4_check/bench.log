@@ -1,0 +1,56 @@
+2026-11-18 18:39:06.583 INFO  [gpua062 r0] run directory /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261118-183905_24116824_zero4_check
+2026-11-18 18:39:06.583 INFO  [gpua062 r0] 4 ranks on gpua062 | NVIDIA A100-SXM4-40GB | torch 2.14.1+cu126 (CUDA 12.6, NCCL 2.29.3) | git 2fbc926456 on zero-async | SLURM job 24116824
+2026-11-18 18:39:06.583 INFO  [gpua062 r0] model L12 C1024: 100,663,296 parameters; 4096 tokens per rank (16384 global); dtype bf16; checkpoint even; slots 2; recovery priority equal; warmup 3, rounds 3
+2026-11-18 18:39:06.583 INFO  [gpua062 r0] 4 variants: zero0, zero1, zero2, zero3
+2026-11-18 18:39:06.583 DEBUG [gpua062 r0] GPU topology:
+[4mGPU0	GPU1	GPU2	GPU3	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV4	NV4	NV4	48-51	3		N/A
+GPU1	NV4	 X 	NV4	NV4	32-35	2		N/A
+GPU2	NV4	NV4	 X 	NV4	16-19	1		N/A
+GPU3	NV4	NV4	NV4	 X 	0-3	0		N/A
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+2026-11-18 18:39:06.585 INFO  [gpua062 r0] === zero0
+2026-11-18 18:39:06.833 INFO  [gpua062 r0]   check zero0 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.2e-07 (rank 0 block 4), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-18 18:39:09.724 DEBUG [gpua062 r0]   zero0 step  0: 30.765 ms = fwd 7.002 + bwd 15.637 + opt 8.126 (exposed comm 2.569, recompute 0.000)
+2026-11-18 18:39:09.755 DEBUG [gpua062 r0]   zero0 step  1: 30.789 ms = fwd 7.005 + bwd 15.642 + opt 8.143 (exposed comm 2.584, recompute 0.000)
+2026-11-18 18:39:09.786 DEBUG [gpua062 r0]   zero0 step  2: 30.715 ms = fwd 7.000 + bwd 15.652 + opt 8.062 (exposed comm 2.578, recompute 0.000)
+2026-11-18 18:39:09.788 INFO  [gpua062 r0]   step 30.76 ms (p10 30.71, p90 30.79) = fwd 5.73 + bwd 16.88 + opt 7.98; exposed comm 6.45 ms, exposed recompute 0.00 ms
+2026-11-18 18:39:09.788 INFO  [gpua062 r0]   memory: peak 2544 MiB/GPU, state 16.00 B/param, activations 880.0 MiB, up to 0 gathered block(s) at once
+2026-11-18 18:39:09.792 INFO  [gpua062 r0] === zero1
+2026-11-18 18:39:09.853 INFO  [gpua062 r0]   check zero1 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-18 18:39:12.648 DEBUG [gpua062 r0]   zero1 step  0: 20.336 ms = fwd 5.713 + bwd 11.679 + opt 2.943 (exposed comm 2.971, recompute 0.000)
+2026-11-18 18:39:12.669 DEBUG [gpua062 r0]   zero1 step  1: 20.577 ms = fwd 5.718 + bwd 11.954 + opt 2.905 (exposed comm 3.254, recompute 0.000)
+2026-11-18 18:39:12.689 DEBUG [gpua062 r0]   zero1 step  2: 20.294 ms = fwd 5.719 + bwd 11.633 + opt 2.942 (exposed comm 2.971, recompute 0.000)
+2026-11-18 18:39:12.692 INFO  [gpua062 r0]   step 20.34 ms (p10 20.30, p90 20.58) = fwd 5.72 + bwd 11.67 + opt 2.94; exposed comm 2.96 ms, exposed recompute 0.00 ms
+2026-11-18 18:39:12.692 INFO  [gpua062 r0]   memory: peak 1648 MiB/GPU, state 7.00 B/param, activations 880.0 MiB, up to 0 gathered block(s) at once
+2026-11-18 18:39:12.696 INFO  [gpua062 r0] === zero2
+2026-11-18 18:39:12.753 INFO  [gpua062 r0]   check zero2 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-18 18:39:15.498 DEBUG [gpua062 r0]   zero2 step  0: 20.204 ms = fwd 5.716 + bwd 11.601 + opt 2.888 (exposed comm 2.892, recompute 0.000)
+2026-11-18 18:39:15.519 DEBUG [gpua062 r0]   zero2 step  1: 20.366 ms = fwd 5.720 + bwd 11.705 + opt 2.940 (exposed comm 3.047, recompute 0.000)
+2026-11-18 18:39:15.540 DEBUG [gpua062 r0]   zero2 step  2: 20.198 ms = fwd 5.719 + bwd 11.588 + opt 2.891 (exposed comm 2.882, recompute 0.000)
+2026-11-18 18:39:15.542 INFO  [gpua062 r0]   step 20.23 ms (p10 20.21, p90 20.48) = fwd 5.72 + bwd 11.61 + opt 2.89; exposed comm 2.90 ms, exposed recompute 0.00 ms
+2026-11-18 18:39:15.542 INFO  [gpua062 r0]   memory: peak 1504 MiB/GPU, state 5.50 B/param, activations 880.0 MiB, up to 0 gathered block(s) at once
+2026-11-18 18:39:15.546 INFO  [gpua062 r0] === zero3
+2026-11-18 18:39:16.133 INFO  [gpua062 r0]   check zero3 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-18 18:39:18.815 DEBUG [gpua062 r0]   zero3 step  0: 26.335 ms = fwd 8.688 + bwd 16.026 + opt 1.621 (exposed comm 4.715, recompute 0.000)
+2026-11-18 18:39:18.839 DEBUG [gpua062 r0]   zero3 step  1: 24.008 ms = fwd 8.731 + bwd 13.899 + opt 1.379 (exposed comm 4.546, recompute 0.000)
+2026-11-18 18:39:18.861 DEBUG [gpua062 r0]   zero3 step  2: 21.841 ms = fwd 7.354 + bwd 13.107 + opt 1.380 (exposed comm 4.383, recompute 0.000)
+2026-11-18 18:39:18.863 INFO  [gpua062 r0]   step 24.03 ms (p10 21.84, p90 26.33) = fwd 8.57 + bwd 14.02 + opt 1.38; exposed comm 6.46 ms, exposed recompute 0.00 ms
+2026-11-18 18:39:18.864 INFO  [gpua062 r0]   memory: peak 1376 MiB/GPU, state 4.00 B/param, activations 880.0 MiB, up to 1 gathered block(s) at once
+2026-11-18 18:39:18.872 INFO  [gpua062 r0] summary (4 ranks, L12 C1024, 4096 tokens/rank, bf16):
+| variant | step ms | fwd | bwd | opt | exposed comm | exposed recompute | activations MiB | peak MiB/GPU | state B/param (W+G+Adam) | comm per step (x model) | status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| zero0 | 30.76 | 5.73 | 16.88 | 7.98 | 6.45 | 0.00 | 880.0 | 2544 | 2.00 + 2.00 + 12.00 = 16.00 | all_reduce 1.00 | ok |
+| zero1 | 20.34 | 5.72 | 11.67 | 2.94 | 2.96 | 0.00 | 880.0 | 1648 | 2.00 + 2.00 + 3.00 = 7.00 | reduce_scatter 1.00, all_gather 1.00 | ok |
+| zero2 | 20.23 | 5.72 | 11.61 | 2.89 | 2.90 | 0.00 | 880.0 | 1504 | 2.00 + 0.50 + 3.00 = 5.50 | reduce_scatter 1.00, all_gather 1.00 | ok |
+| zero3 | 24.03 | 8.57 | 14.02 | 1.38 | 6.46 | 0.00 | 880.0 | 1376 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+2026-11-18 18:39:18.872 INFO  [gpua062 r0] results in /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261118-183905_24116824_zero4_check

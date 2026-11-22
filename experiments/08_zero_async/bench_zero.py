@@ -29,6 +29,7 @@ import logging
 import math
 import os
 import platform
+import random
 import signal
 import socket
 import statistics
@@ -87,6 +88,9 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--out", type=Path, default=HERE / "runs")
     p.add_argument("--tag", default="")
     p.add_argument("--watchdog-min", type=float, default=30, help="per stage; dump stacks and exit if exceeded")
+    p.add_argument("--shuffle", type=int, default=None, metavar="SEED",
+                   help="run the variants in a random order (same on every rank); use a different SEED per repeat "
+                        "job so that order and drift effects average out across repeats")
     p.add_argument("-v", "--verbose", action="store_true")
     args = p.parse_args(argv)
     preset = PRESETS[args.preset]
@@ -118,6 +122,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     # Prefetch only exists in stage 3; other stages run once per recompute mode.
     args.variants = [(s, k, m) for s in args.stages for k in (args.prefetch if s == 3 else [0])
                      for m in args.recompute]
+    if args.shuffle is not None:
+        random.Random(args.shuffle).shuffle(args.variants)
     if args.rounds < 1 or args.warmup < 0 or args.nproc < 1:
         p.error("--rounds and --nproc must be >= 1, --warmup >= 0")
     if args.device == "auto":

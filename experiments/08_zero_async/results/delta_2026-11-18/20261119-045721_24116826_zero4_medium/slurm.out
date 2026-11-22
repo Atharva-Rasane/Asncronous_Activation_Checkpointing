@@ -1,0 +1,51 @@
+job 24116826 on gpua084.delta.ncsa.illinois.edu | partition gpuA100x4 | 4 GPUs (0,1,2,3) | 2026-11-19T04:57:06-06:00
+git 2fbc926 on zero-async
+0, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+1, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+2, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+3, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+2026-11-19 04:57:22.140 INFO  [gpua084 r0] run directory /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261119-045721_24116826_zero4_medium
+2026-11-19 04:57:22.140 INFO  [gpua084 r0] 4 ranks on gpua084 | NVIDIA A100-SXM4-40GB | torch 2.14.1+cu126 (CUDA 12.6, NCCL 2.29.3) | git 2fbc926456 on zero-async | SLURM job 24116826
+2026-11-19 04:57:22.141 INFO  [gpua084 r0] model L24 C2048: 805,306,368 parameters; 8192 tokens per rank (32768 global); dtype bf16; checkpoint even; slots 2; recovery priority equal; warmup 3, rounds 20
+2026-11-19 04:57:22.141 INFO  [gpua084 r0] 4 variants: zero0, zero1, zero2, zero3
+2026-11-19 04:57:22.143 INFO  [gpua084 r0] === zero0
+2026-11-19 04:57:22.406 INFO  [gpua084 r0]   check zero0 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.2e-07 (rank 0 block 4), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-19 04:57:48.088 INFO  [gpua084 r0]   step 242.96 ms (p10 242.22, p90 243.45) = fwd 59.06 + bwd 123.17 + opt 60.69; exposed comm 14.67 ms, exposed recompute 0.00 ms
+2026-11-19 04:57:48.089 INFO  [gpua084 r0]   memory: peak 19752 MiB/GPU, state 16.00 B/param, activations 6976.0 MiB, up to 0 gathered block(s) at once
+2026-11-19 04:57:48.094 INFO  [gpua084 r0] === zero1
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+2026-11-19 04:57:48.156 INFO  [gpua084 r0]   check zero1 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-19 04:58:13.235 INFO  [gpua084 r0]   step 200.35 ms (p10 199.54, p90 201.70) = fwd 59.40 + bwd 116.06 + opt 24.87; exposed comm 17.77 ms, exposed recompute 0.00 ms
+2026-11-19 04:58:13.236 INFO  [gpua084 r0]   memory: peak 12712 MiB/GPU, state 7.00 B/param, activations 6976.0 MiB, up to 0 gathered block(s) at once
+2026-11-19 04:58:13.241 INFO  [gpua084 r0] === zero2
+2026-11-19 04:58:13.299 INFO  [gpua084 r0]   check zero2 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-19 04:58:38.130 INFO  [gpua084 r0]   step 200.41 ms (p10 199.86, p90 202.76) = fwd 59.53 + bwd 115.96 + opt 24.86; exposed comm 17.61 ms, exposed recompute 0.00 ms
+2026-11-19 04:58:38.130 INFO  [gpua084 r0]   memory: peak 11560 MiB/GPU, state 5.50 B/param, activations 6976.0 MiB, up to 0 gathered block(s) at once
+2026-11-19 04:58:38.135 INFO  [gpua084 r0] === zero3
+2026-11-19 04:58:38.649 INFO  [gpua084 r0]   check zero3 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-19 04:59:03.599 INFO  [gpua084 r0]   step 206.82 ms (p10 205.86, p90 207.22) = fwd 67.86 + bwd 122.75 + opt 16.05; exposed comm 24.98 ms, exposed recompute 0.00 ms
+2026-11-19 04:59:03.599 INFO  [gpua084 r0]   memory: peak 10472 MiB/GPU, state 4.00 B/param, activations 6976.0 MiB, up to 1 gathered block(s) at once
+2026-11-19 04:59:03.610 INFO  [gpua084 r0] summary (4 ranks, L24 C2048, 8192 tokens/rank, bf16):
+| variant | step ms | fwd | bwd | opt | exposed comm | exposed recompute | activations MiB | peak MiB/GPU | state B/param (W+G+Adam) | comm per step (x model) | status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| zero0 | 242.96 | 59.06 | 123.17 | 60.69 | 14.67 | 0.00 | 6976.0 | 19752 | 2.00 + 2.00 + 12.00 = 16.00 | all_reduce 1.00 | ok |
+| zero1 | 200.35 | 59.40 | 116.06 | 24.87 | 17.77 | 0.00 | 6976.0 | 12712 | 2.00 + 2.00 + 3.00 = 7.00 | reduce_scatter 1.00, all_gather 1.00 | ok |
+| zero2 | 200.41 | 59.53 | 115.96 | 24.86 | 17.61 | 0.00 | 6976.0 | 11560 | 2.00 + 0.50 + 3.00 = 5.50 | reduce_scatter 1.00, all_gather 1.00 | ok |
+| zero3 | 206.82 | 67.86 | 122.75 | 16.05 | 24.98 | 0.00 | 6976.0 | 10472 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+2026-11-19 04:59:03.610 INFO  [gpua084 r0] results in /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261119-045721_24116826_zero4_medium
+bench_zero.py exited with status 0 at 2026-11-19T04:59:06-06:00

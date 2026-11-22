@@ -44,6 +44,16 @@ Flags: `--stages 0,3`, `--prefetch 0,1,2` (stage 3 only), `--recompute base,sync
 separate, separately checked variant, named like `zero3+prefetch1+async`. Also: `--layers/--width/--tokens`, `--dtype fp32|bf16`, `--tf32`, `--warmup`, `--rounds`,
 `--tag`, `-v` (log every step). `--help` lists everything.
 
+## Repeats and results
+
+- `--shuffle SEED` runs the variants in a random order (identical on all ranks). Give each repeat job its own
+  seed so order and drift effects average out.
+- `aggregate.py <run dirs> --baseline zero3+sync` combines repeat jobs: mean of each job's median ± 95% CI
+  over jobs, and paired per-job differences against the baseline.
+- The default learning rate is `0.25 / width`: `1e-3` diverged to inf at width 2048 in the first Delta batch.
+  A variant whose loss becomes non-finite is reported as `diverged`, not timed.
+- Delta results and what they mean: [`results/FINDINGS.md`](results/FINDINGS.md).
+
 ## What one run reports, per stage
 
 1. **Correctness.** On a small fp32 copy of the model, 2 Adam steps on N ranks must give the same weights

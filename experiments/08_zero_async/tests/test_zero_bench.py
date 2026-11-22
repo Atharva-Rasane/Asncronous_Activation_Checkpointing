@@ -131,3 +131,19 @@ def test_trained_loss_goes_down(tmp_path):
     code, run_dir = run(tmp_path, 2, "--stages", "0,3", "--rounds", "5")
     for s in json.loads((run_dir / "summary.json").read_text()):
         assert s["loss"] < s["loss_first"], s["variant"]
+
+
+def test_shuffle_and_aggregate_repeats(tmp_path):
+    import aggregate
+    dirs = []
+    for seed in (1, 2):
+        out = tmp_path / f"r{seed}"
+        assert bench_zero.main(["--nproc", "2", "--preset", "smoke", "--rounds", "2", "--watchdog-min", "0",
+                                "--stages", "3", "--recompute", "base,sync,async", "--shuffle", str(seed),
+                                "--out", str(out)]) == 0
+        (d,) = out.iterdir()
+        dirs.append(d)
+    orders = [[s["variant"] for s in json.loads((d / "summary.json").read_text())] for d in dirs]
+    assert sorted(orders[0]) == sorted(orders[1]) == ["zero3", "zero3+async", "zero3+sync"]
+    text = aggregate.report(aggregate.load(dirs), "zero3+sync", ["step_ms"])
+    assert "| zero3+async | 2 |" in text and "Paired difference" in text

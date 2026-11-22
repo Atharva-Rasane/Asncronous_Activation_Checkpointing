@@ -1,0 +1,173 @@
+job 24116827 on gpua090.delta.ncsa.illinois.edu | partition gpuA100x4 | 4 GPUs (0,1,2,3) | 2026-11-19T07:26:59-06:00
+git 2fbc926 on zero-async
+0, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+1, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+2, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+3, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+2026-11-19 07:27:14.279 INFO  [gpua090 r0] run directory /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261119-072713_24116827_zero4_large
+2026-11-19 07:27:14.280 INFO  [gpua090 r0] 4 ranks on gpua090 | NVIDIA A100-SXM4-40GB | torch 2.14.1+cu126 (CUDA 12.6, NCCL 2.29.3) | git 2fbc926456 on zero-async | SLURM job 24116827
+2026-11-19 07:27:14.280 INFO  [gpua090 r0] model L32 C3072: 2,415,919,104 parameters; 4096 tokens per rank (16384 global); dtype bf16; checkpoint even; slots 2; recovery priority equal; warmup 2, rounds 10
+2026-11-19 07:27:14.280 INFO  [gpua090 r0] 4 variants: zero0, zero1, zero2, zero3
+2026-11-19 07:27:14.282 INFO  [gpua090 r0] === zero0
+2026-11-19 07:27:14.533 INFO  [gpua090 r0]   check zero0 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.2e-07 (rank 0 block 4), loss rel err 0.0e+00, limit 1e-05 -> PASS
+[rank2]:[W1119 07:28:12.550614819 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 100663296 bytes (free: 18087936, total: 42405855232).
+[rank2]:[W1119 07:28:12.551221955 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 2 while trying to allocate 100663296 bytes (free: 18087936, total: 42405855232).
+[rank1]:[W1119 07:28:12.560039429 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 100663296 bytes (free: 18087936, total: 42405855232).
+[rank1]:[W1119 07:28:12.560198326 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 100663296 bytes (free: 18087936, total: 42405855232).
+[rank0]:[W1119 07:28:13.757756904 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 100663296 bytes (free: 18087936, total: 42405855232).
+[rank0]:[W1119 07:28:13.757909900 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 100663296 bytes (free: 18087936, total: 42405855232).
+[rank3]:[W1119 07:28:13.813814727 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 100663296 bytes (free: 18087936, total: 42405855232).
+[rank3]:[W1119 07:28:13.813967162 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 3 while trying to allocate 100663296 bytes (free: 18087936, total: 42405855232).
+2026-11-19 07:28:13.073 ERROR [gpua090 r1] zero0 oom: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 1 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 415, in run
+    summary = time_stage(stage, prefetch, recompute, args, rank, world, device, samples_file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 287, in time_stage
+    trainer = ZeroTrainer(stage, args.layers, args.width, args.tokens, device=device, dtype=dtype,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 261, in __init__
+    self.kept = {l: (new(T, 4 * C), new(T, 4 * C)) for l in range(layers) if l not in self.ckpt_index}
+                                    ^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 259, in <lambda>
+    new = lambda *shape: torch.empty(*shape, dtype=dtype, device=device)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 1 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-19 07:28:13.073 ERROR [gpua090 r0] zero0 oom: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 415, in run
+    summary = time_stage(stage, prefetch, recompute, args, rank, world, device, samples_file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 287, in time_stage
+    trainer = ZeroTrainer(stage, args.layers, args.width, args.tokens, device=device, dtype=dtype,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 261, in __init__
+    self.kept = {l: (new(T, 4 * C), new(T, 4 * C)) for l in range(layers) if l not in self.ckpt_index}
+                                    ^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 259, in <lambda>
+    new = lambda *shape: torch.empty(*shape, dtype=dtype, device=device)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-19 07:28:13.073 ERROR [gpua090 r2] zero0 oom: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 2 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 415, in run
+    summary = time_stage(stage, prefetch, recompute, args, rank, world, device, samples_file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 287, in time_stage
+    trainer = ZeroTrainer(stage, args.layers, args.width, args.tokens, device=device, dtype=dtype,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 261, in __init__
+    self.kept = {l: (new(T, 4 * C), new(T, 4 * C)) for l in range(layers) if l not in self.ckpt_index}
+                                    ^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 259, in <lambda>
+    new = lambda *shape: torch.empty(*shape, dtype=dtype, device=device)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 2 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-19 07:28:13.074 ERROR [gpua090 r3] zero0 oom: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 3 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 415, in run
+    summary = time_stage(stage, prefetch, recompute, args, rank, world, device, samples_file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 287, in time_stage
+    trainer = ZeroTrainer(stage, args.layers, args.width, args.tokens, device=device, dtype=dtype,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 261, in __init__
+    self.kept = {l: (new(T, 4 * C), new(T, 4 * C)) for l in range(layers) if l not in self.ckpt_index}
+                                    ^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 259, in <lambda>
+    new = lambda *shape: torch.empty(*shape, dtype=dtype, device=device)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 3 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-19 07:28:13.092 INFO  [gpua090 r0] === zero1
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+2026-11-19 07:28:13.167 INFO  [gpua090 r0]   check zero1 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-19 07:29:16.342 INFO  [gpua090 r0]   step 328.32 ms (p10 327.73, p90 328.46) = fwd 84.65 + bwd 173.79 + opt 69.71; exposed comm 43.98 ms, exposed recompute 0.00 ms
+2026-11-19 07:29:16.343 INFO  [gpua090 r0]   memory: peak 23480 MiB/GPU, state 7.00 B/param, activations 6960.0 MiB, up to 0 gathered block(s) at once
+2026-11-19 07:29:16.349 INFO  [gpua090 r0] === zero2
+2026-11-19 07:29:16.408 INFO  [gpua090 r0]   check zero2 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-19 07:30:19.353 INFO  [gpua090 r0]   step 328.25 ms (p10 328.03, p90 328.43) = fwd 84.64 + bwd 173.82 + opt 69.68; exposed comm 43.93 ms, exposed recompute 0.00 ms
+2026-11-19 07:30:19.353 INFO  [gpua090 r0]   memory: peak 20024 MiB/GPU, state 5.50 B/param, activations 6960.0 MiB, up to 0 gathered block(s) at once
+2026-11-19 07:30:19.358 INFO  [gpua090 r0] === zero3
+2026-11-19 07:30:19.821 INFO  [gpua090 r0]   check zero3 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-19 07:31:22.974 INFO  [gpua090 r0]   step 347.50 ms (p10 347.42, p90 348.00) = fwd 106.35 + bwd 194.80 + opt 46.33; exposed comm 63.03 ms, exposed recompute 0.00 ms
+2026-11-19 07:31:22.974 INFO  [gpua090 r0]   memory: peak 16688 MiB/GPU, state 4.00 B/param, activations 6960.0 MiB, up to 1 gathered block(s) at once
+2026-11-19 07:31:22.985 INFO  [gpua090 r0] summary (4 ranks, L32 C3072, 4096 tokens/rank, bf16):
+| variant | step ms | fwd | bwd | opt | exposed comm | exposed recompute | activations MiB | peak MiB/GPU | state B/param (W+G+Adam) | comm per step (x model) | status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| zero0 | - | - | - | - | - | - | - | - | - | - | oom |
+| zero1 | 328.32 | 84.65 | 173.79 | 69.71 | 43.98 | 0.00 | 6960.0 | 23480 | 2.00 + 2.00 + 3.00 = 7.00 | reduce_scatter 1.00, all_gather 1.00 | ok |
+| zero2 | 328.25 | 84.64 | 173.82 | 69.68 | 43.93 | 0.00 | 6960.0 | 20024 | 2.00 + 0.50 + 3.00 = 5.50 | reduce_scatter 1.00, all_gather 1.00 | ok |
+| zero3 | 347.50 | 106.35 | 194.80 | 46.33 | 63.03 | 0.00 | 6960.0 | 16688 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+2026-11-19 07:31:22.985 INFO  [gpua090 r0] results in /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261119-072713_24116827_zero4_large
+W1119 07:31:25.548000 3984370 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 3984519 closing signal SIGTERM
+W1119 07:31:25.551000 3984370 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 3984520 closing signal SIGTERM
+W1119 07:31:25.551000 3984370 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 3984522 closing signal SIGTERM
+E1119 07:31:25.816000 3984370 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 2 (pid: 3984521) of binary: /u/npaudel1/Asncronous_Activation_Checkpointing/.venv/bin/python
+Traceback (most recent call last):
+  File "/u/npaudel1/aac-zero-async/.venv/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+experiments/08_zero_async/bench_zero.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-19_07:31:25
+  host      : gpua090.delta.ncsa.illinois.edu
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 3984519) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-11-19_07:31:25
+  host      : gpua090.delta.ncsa.illinois.edu
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 3984520) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-11-19_07:31:25
+  host      : gpua090.delta.ncsa.illinois.edu
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 3984522) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-19_07:31:25
+  host      : gpua090.delta.ncsa.illinois.edu
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 3984521) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+bench_zero.py exited with status 1 at 2026-11-19T07:31:26-06:00
