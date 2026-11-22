@@ -26,6 +26,7 @@ import argparse
 import faulthandler
 import json
 import logging
+import math
 import os
 import platform
 import signal
@@ -78,7 +79,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--dtype", default="auto", choices=["auto", *DTYPES], help="auto: bf16 on GPU, fp32 on CPU")
     p.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"])
     p.add_argument("--tf32", action="store_true", help="allow TF32 matmuls (fp32 runs on Ampere+)")
-    p.add_argument("--lr", type=float, default=1e-3)
+    p.add_argument("--lr", type=float, default=None,
+                   help="Adam learning rate (default: 0.25 / width, e.g. 1.2e-4 at width 2048; see README)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--no-check", action="store_true", help="skip the correctness check")
     p.add_argument("--nproc", type=int, default=1, help="without torchrun: spawn this many local processes")
@@ -91,6 +93,11 @@ def parse_args(argv=None) -> argparse.Namespace:
     for i, key in enumerate(("layers", "width", "tokens", "warmup", "rounds")):
         if getattr(args, key) is None:
             setattr(args, key, preset[i])
+    if args.lr is None:
+        # Adam moves every weight by ~lr per step, and a layer's output sums `width` inputs, so the same lr
+        # shakes wider layers harder. lr=1e-3 made width 2048 diverge to inf in bf16 (first Delta batch);
+        # 1/width scaling (as in muP) keeps every preset stable: ~1e-3 at width 256.
+        args.lr = 0.25 / args.width
     try:
         args.stages = sorted({int(s) for s in args.stages.split(",")})
     except ValueError:
@@ -253,7 +260,8 @@ def check_stage(stage: int, prefetch: int, recompute: str, args, rank: int, worl
     torch.backends.cuda.matmul.allow_tf32 = False  # TF32 rounding would differ between batch splits
     try:
         data = global_batch(2, world, T, C, args.seed)
-        kw = dict(device=device, dtype=torch.float32, seed=args.seed, lr=args.lr)
+        # Fixed lr=1e-3 (stable at width <= 128): a larger update makes a wrong update easier to detect.
+        kw = dict(device=device, dtype=torch.float32, seed=args.seed, lr=1e-3)
         trainer = ZeroTrainer(stage, L, C, T, prefetch=prefetch, **trainer_kwargs(recompute, args), **kw)
         reference = ZeroTrainer(0, L, C, world * T, distributed=False, **kw)  # every rank computes it locally
         losses, ref_losses = [], []
@@ -304,10 +312,15 @@ def time_stage(stage: int, prefetch: int, recompute: str, args, rank: int, world
         persistent=trainer.persistent_bytes(),
         peak_mib=torch.cuda.max_memory_allocated(device) / 2**20 if cuda else None,
         comm_per_step={k: (v - comm_before.get(k, 0)) / args.rounds for k, v in trainer.comm_bytes.items()},
-        loss=stats[-1].loss,
+        loss=stats[-1].loss, loss_first=stats[0].loss,
         max_inflight=trainer.max_inflight,
     )
     del trainer
+    # The loss is all-reduced, so every rank sees the same values and raises together (no hung collective).
+    bad = [i for i, s in enumerate(stats) if not math.isfinite(s.loss)]
+    if bad:
+        raise RuntimeError(f"diverged: loss non-finite from timed step {bad[0]} (first {stats[0].loss:.4g}, "
+                           f"last {stats[-1].loss:.4g}); lower --lr (now {args.lr:g})")
     per_rank = gather_objects(mine, world)
     if rank != 0:
         return {}
@@ -333,7 +346,7 @@ def time_stage(stage: int, prefetch: int, recompute: str, args, rank: int, world
         activations_mib=pers["activations"] / 2**20,
         comm_x_model={k: v / (P * torch.empty((), dtype=dtype).element_size())
                       for k, v in per_rank[0]["comm_per_step"].items()},
-        loss=per_rank[0]["loss"],
+        loss=per_rank[0]["loss"], loss_first=per_rank[0]["loss_first"], lr=args.lr,
     )
 
 
@@ -414,7 +427,9 @@ def run(args) -> int:
                 try:
                     summary = time_stage(stage, prefetch, recompute, args, rank, world, device, samples_file)
                 except Exception as e:  # noqa: BLE001
-                    status, error = ("oom" if "out of memory" in str(e).lower() else "failed"), e
+                    msg = str(e).lower()
+                    status = "oom" if "out of memory" in msg else "diverged" if msg.startswith("diverged") else "failed"
+                    error = e
                 if agree_failed(status != "ok", world, device) and status == "ok":
                     status = "failed on another rank"
             if error is not None:
@@ -427,9 +442,10 @@ def run(args) -> int:
             elif rank == 0:
                 summary["check"] = check
                 log.info("  step %.2f ms (p10 %.2f, p90 %.2f) = fwd %.2f + bwd %.2f + opt %.2f; "
-                         "exposed comm %.2f ms, exposed recompute %.2f ms",
+                         "exposed comm %.2f ms, exposed recompute %.2f ms; loss %.4g -> %.4g",
                          summary["step_ms"], summary["step_p10"], summary["step_p90"], summary["forward_ms"],
-                         summary["backward_ms"], summary["optimizer_ms"], summary["comm_ms"], summary["recompute_ms"])
+                         summary["backward_ms"], summary["optimizer_ms"], summary["comm_ms"], summary["recompute_ms"],
+                         summary["loss_first"], summary["loss"])
                 peak = f"peak {summary['peak_mib']:.0f} MiB/GPU, " if summary["peak_mib"] is not None else ""
                 log.info("  memory: %sstate %.2f B/param, activations %.1f MiB, up to %d gathered block(s) at once",
                          peak, sum(summary["bytes_per_param"].values()), summary["activations_mib"],

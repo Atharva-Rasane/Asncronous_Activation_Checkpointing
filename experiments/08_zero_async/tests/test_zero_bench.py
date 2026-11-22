@@ -111,3 +111,23 @@ def test_activation_memory_matches_the_checkpoint_plan():
     assert act(recompute="sync") == fixed + 3 * uh + 1 * uh          # 3 kept, 1 slot
     assert act(recompute="async") == fixed + 3 * uh + 2 * uh         # 3 kept, 2 slots
     assert act(recompute="async", checkpoint="all", slots=1) == fixed + uh
+
+
+def test_default_lr_scales_with_width():
+    assert bench_zero.parse_args(["--width", "256"]).lr == pytest.approx(0.25 / 256)  # ~1e-3
+    assert bench_zero.parse_args(["--width", "2048"]).lr == pytest.approx(0.25 / 2048)
+    assert bench_zero.parse_args(["--width", "2048", "--lr", "3e-4"]).lr == 3e-4
+
+
+def test_divergence_is_reported_not_timed(tmp_path):
+    # An absurd learning rate blows the loss up: the variant must be marked, not silently timed on inf/NaN.
+    code, run_dir = run(tmp_path, 2, "--stages", "0", "--lr", "1e6", "--rounds", "4", "--no-check")
+    (s,) = json.loads((run_dir / "summary.json").read_text())
+    assert code == 1 and s["status"] == "diverged"
+    assert "lower --lr" in s["error"]
+
+
+def test_trained_loss_goes_down(tmp_path):
+    code, run_dir = run(tmp_path, 2, "--stages", "0,3", "--rounds", "5")
+    for s in json.loads((run_dir / "summary.json").read_text()):
+        assert s["loss"] < s["loss_first"], s["variant"]
