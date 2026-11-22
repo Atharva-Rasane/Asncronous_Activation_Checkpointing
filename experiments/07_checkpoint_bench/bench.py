@@ -28,6 +28,7 @@ import faulthandler
 import itertools
 import json
 import logging
+import math
 import os
 import platform
 import random
@@ -330,8 +331,8 @@ def time_modes(runners: dict, inp: torch.Tensor, args, cfg: Config, samples_file
             samples[m].append(s)
             samples_file.write(json.dumps(s) + "\n")
             line.append(f"{m} {fwd + bwd:8.3f}")
-            if not res.loss == res.loss:
-                raise ConfigFailed(f"loss is NaN in mode {m}, round {r}")
+            if not math.isfinite(res.loss):
+                raise ConfigFailed(f"loss is {res.loss} in mode {m}, round {r}")
         samples_file.flush()
         log.debug("  round %3d/%d  %s ms", r + 1, args.rounds, "  ".join(line))
     return samples
