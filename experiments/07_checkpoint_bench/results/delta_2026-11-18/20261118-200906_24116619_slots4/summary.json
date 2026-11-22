@@ -1,0 +1,90 @@
+[
+  {
+    "config": "L24_C1024_T8192",
+    "layers": 24,
+    "width": 1024,
+    "tokens": 8192,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 4,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.005453839778628823,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 54.170846939086914,
+        "p10_ms": 53.86274642944336,
+        "p90_ms": 54.30475120544433,
+        "forward_ms": 19.63851261138916,
+        "backward_ms": 34.536495208740234,
+        "wall_ms": 54.211021633818746,
+        "activation_mib": 3072.0,
+        "step_transient_peak_mib": 128.0
+      },
+      "sync": {
+        "median_ms": 59.63822555541992,
+        "p10_ms": 59.37510719299316,
+        "p90_ms": 59.897878074645995,
+        "forward_ms": 19.62118434906006,
+        "backward_ms": 40.01535987854004,
+        "wall_ms": 59.679003432393074,
+        "activation_mib": 1664.0,
+        "step_transient_peak_mib": 128.0
+      },
+      "async": {
+        "median_ms": 58.284159660339355,
+        "p10_ms": 58.12462959289551,
+        "p90_ms": 58.48423557281494,
+        "forward_ms": 19.658623695373535,
+        "backward_ms": 38.617841720581055,
+        "wall_ms": 58.33064916078001,
+        "activation_mib": 2048.0,
+        "step_transient_peak_mib": 128.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.02256395687339299,
+      "ci95": [
+        0.020500823663094567,
+        0.02393523934774886
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.1033825782567572,
+      "ci95": [
+        0.09972455037116566,
+        0.10441208666317273
+      ]
+    },
+    "hidden_fraction": 0.247662726527753
+  }
+]

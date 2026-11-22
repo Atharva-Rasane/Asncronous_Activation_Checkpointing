@@ -1,0 +1,821 @@
+[
+  {
+    "config": "L24_C768_T2048",
+    "layers": 24,
+    "width": 768,
+    "tokens": 2048,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.007607099921936993,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 8.867120146751404,
+        "p10_ms": 8.847945475578308,
+        "p90_ms": 8.94552321434021,
+        "forward_ms": 3.0975199937820435,
+        "backward_ms": 5.770352125167847,
+        "wall_ms": 8.905756054446101,
+        "activation_mib": 576.0,
+        "step_transient_peak_mib": 24.0
+      },
+      "sync": {
+        "median_ms": 9.776847958564758,
+        "p10_ms": 9.764224171638489,
+        "p90_ms": 9.869030451774597,
+        "forward_ms": 3.0959519147872925,
+        "backward_ms": 6.679664134979248,
+        "wall_ms": 9.816628531552851,
+        "activation_mib": 312.0,
+        "step_transient_peak_mib": 24.0
+      },
+      "async": {
+        "median_ms": 9.396751880645752,
+        "p10_ms": 9.385305666923523,
+        "p90_ms": 9.496819067001343,
+        "forward_ms": 3.0941439867019653,
+        "backward_ms": 6.303103923797607,
+        "wall_ms": 9.437422500923276,
+        "activation_mib": 336.0,
+        "step_transient_peak_mib": 24.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.038792929334735084,
+      "ci95": [
+        0.037944394540164475,
+        0.039431577317428426
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.10233894027740609,
+      "ci95": [
+        0.10172419460283405,
+        0.10359678137434164
+      ]
+    },
+    "hidden_fraction": 0.4178129688718248
+  },
+  {
+    "config": "L24_C768_T8192",
+    "layers": 24,
+    "width": 768,
+    "tokens": 8192,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.0050523430408045905,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 31.564208507537842,
+        "p10_ms": 31.34829387664795,
+        "p90_ms": 31.701145553588866,
+        "forward_ms": 12.290512084960938,
+        "backward_ms": 19.258416175842285,
+        "wall_ms": 31.604234012775123,
+        "activation_mib": 2304.0,
+        "step_transient_peak_mib": 96.0
+      },
+      "sync": {
+        "median_ms": 35.50531244277954,
+        "p10_ms": 35.29314918518067,
+        "p90_ms": 35.6184250831604,
+        "forward_ms": 12.300960063934326,
+        "backward_ms": 23.17576026916504,
+        "wall_ms": 35.54552752757445,
+        "activation_mib": 1248.0,
+        "step_transient_peak_mib": 96.0
+      },
+      "async": {
+        "median_ms": 34.6375675201416,
+        "p10_ms": 34.57528314590454,
+        "p90_ms": 34.892294597625735,
+        "forward_ms": 12.284463882446289,
+        "backward_ms": 22.377840042114258,
+        "wall_ms": 34.68095697462559,
+        "activation_mib": 1344.0,
+        "step_transient_peak_mib": 96.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.02322305949629285,
+      "ci95": [
+        0.021056261245427386,
+        0.02501608397537517
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.12496726395128323,
+      "ci95": [
+        0.12299514110277299,
+        0.12579624384568572
+      ]
+    },
+    "hidden_fraction": 0.22017813711495599
+  },
+  {
+    "config": "L24_C768_T16384",
+    "layers": 24,
+    "width": 768,
+    "tokens": 16384,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.003986379982940531,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 60.99393558502197,
+        "p10_ms": 60.86097316741943,
+        "p90_ms": 61.17675132751465,
+        "forward_ms": 23.99611186981201,
+        "backward_ms": 36.9884147644043,
+        "wall_ms": 61.03502301266417,
+        "activation_mib": 4608.0,
+        "step_transient_peak_mib": 192.0
+      },
+      "sync": {
+        "median_ms": 68.81857585906982,
+        "p10_ms": 68.63013153076172,
+        "p90_ms": 69.10281524658203,
+        "forward_ms": 24.162192344665527,
+        "backward_ms": 44.63857650756836,
+        "wall_ms": 68.85978701757267,
+        "activation_mib": 2496.0,
+        "step_transient_peak_mib": 192.0
+      },
+      "async": {
+        "median_ms": 67.96672058105469,
+        "p10_ms": 67.77053031921386,
+        "p90_ms": 68.18789730072021,
+        "forward_ms": 24.140543937683105,
+        "backward_ms": 43.81108856201172,
+        "wall_ms": 68.01912048831582,
+        "activation_mib": 2688.0,
+        "step_transient_peak_mib": 192.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.012802066852684821,
+      "ci95": [
+        0.01119539696654329,
+        0.01465631657088333
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.12825555472209,
+      "ci95": [
+        0.12746649081037376,
+        0.1293856213430848
+      ]
+    },
+    "hidden_fraction": 0.10886829913964262
+  },
+  {
+    "config": "L24_C1024_T2048",
+    "layers": 24,
+    "width": 1024,
+    "tokens": 2048,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.008126601013047508,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 16.092111825942993,
+        "p10_ms": 16.08144345283508,
+        "p90_ms": 16.1218364238739,
+        "forward_ms": 5.836623907089233,
+        "backward_ms": 10.25441598892212,
+        "wall_ms": 16.13010955043137,
+        "activation_mib": 768.0,
+        "step_transient_peak_mib": 32.0
+      },
+      "sync": {
+        "median_ms": 17.648608207702637,
+        "p10_ms": 17.64433546066284,
+        "p90_ms": 17.6612961769104,
+        "forward_ms": 5.852992057800293,
+        "backward_ms": 11.797312259674072,
+        "wall_ms": 17.687554005533457,
+        "activation_mib": 416.0,
+        "step_transient_peak_mib": 32.0
+      },
+      "async": {
+        "median_ms": 16.992640256881714,
+        "p10_ms": 16.929110097885133,
+        "p90_ms": 17.04825954437256,
+        "forward_ms": 5.841760158538818,
+        "backward_ms": 11.151119709014893,
+        "wall_ms": 17.034234013408422,
+        "activation_mib": 448.0,
+        "step_transient_peak_mib": 32.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.03704984446696154,
+      "ci95": [
+        0.03603479709473914,
+        0.03915128213058699
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.09698690048582209,
+      "ci95": [
+        0.09608607588159476,
+        0.09721276348823644
+      ]
+    },
+    "hidden_fraction": 0.4214387893914285
+  },
+  {
+    "config": "L24_C1024_T8192",
+    "layers": 24,
+    "width": 1024,
+    "tokens": 8192,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.005453839778628823,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 54.660194396972656,
+        "p10_ms": 54.13933506011963,
+        "p90_ms": 54.883675765991214,
+        "forward_ms": 19.776127815246582,
+        "backward_ms": 34.87736129760742,
+        "wall_ms": 54.6994605101645,
+        "activation_mib": 3072.0,
+        "step_transient_peak_mib": 128.0
+      },
+      "sync": {
+        "median_ms": 60.258432388305664,
+        "p10_ms": 59.88150634765625,
+        "p90_ms": 60.682755088806154,
+        "forward_ms": 19.784271240234375,
+        "backward_ms": 40.47001647949219,
+        "wall_ms": 60.297850519418716,
+        "activation_mib": 1664.0,
+        "step_transient_peak_mib": 128.0
+      },
+      "async": {
+        "median_ms": 59.0787353515625,
+        "p10_ms": 58.849304389953616,
+        "p90_ms": 59.15721893310547,
+        "forward_ms": 19.913328170776367,
+        "backward_ms": 39.15747261047363,
+        "wall_ms": 59.12266252562404,
+        "activation_mib": 1792.0,
+        "step_transient_peak_mib": 128.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.01960906636672783,
+      "ci95": [
+        0.018127296822436103,
+        0.022211628656851744
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.10452184104158584,
+      "ci95": [
+        0.10072160348127586,
+        0.10703262170880726
+      ]
+    },
+    "hidden_fraction": 0.21072648904343275
+  },
+  {
+    "config": "L24_C1024_T16384",
+    "layers": 24,
+    "width": 1024,
+    "tokens": 16384,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.004583944671818573,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.765625
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 100.01521492004395,
+        "p10_ms": 99.45108604431152,
+        "p90_ms": 100.67243614196778,
+        "forward_ms": 37.329999923706055,
+        "backward_ms": 62.67452812194824,
+        "wall_ms": 100.0560104730539,
+        "activation_mib": 6144.0,
+        "step_transient_peak_mib": 256.0
+      },
+      "sync": {
+        "median_ms": 111.64044570922852,
+        "p10_ms": 111.25687637329102,
+        "p90_ms": 111.94934196472168,
+        "forward_ms": 37.51134490966797,
+        "backward_ms": 74.08023834228516,
+        "wall_ms": 111.68328847270459,
+        "activation_mib": 3328.0,
+        "step_transient_peak_mib": 256.0
+      },
+      "async": {
+        "median_ms": 110.42841720581055,
+        "p10_ms": 109.9529182434082,
+        "p90_ms": 110.90040893554688,
+        "forward_ms": 37.25488090515137,
+        "backward_ms": 73.07041931152344,
+        "wall_ms": 110.4750229860656,
+        "activation_mib": 3584.0,
+        "step_transient_peak_mib": 256.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.011360698895339513,
+      "ci95": [
+        0.008521892324812387,
+        0.013717007629982295
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.11638185618643636,
+      "ci95": [
+        0.11209605429958375,
+        0.11903669316313592
+      ]
+    },
+    "hidden_fraction": 0.10425844659751346
+  },
+  {
+    "config": "L24_C1600_T2048",
+    "layers": 24,
+    "width": 1600,
+    "tokens": 2048,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.008899169956936143,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.76953125
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.76953125
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.76953125
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 29.927279472351074,
+        "p10_ms": 29.878704071044922,
+        "p90_ms": 30.27916851043701,
+        "forward_ms": 10.597439765930176,
+        "backward_ms": 19.30847930908203,
+        "wall_ms": 29.96725053526461,
+        "activation_mib": 1200.0,
+        "step_transient_peak_mib": 52.0
+      },
+      "sync": {
+        "median_ms": 33.117167949676514,
+        "p10_ms": 33.06502132415771,
+        "p90_ms": 33.37339181900025,
+        "forward_ms": 10.621855735778809,
+        "backward_ms": 22.482288360595703,
+        "wall_ms": 33.15747546730563,
+        "activation_mib": 650.0,
+        "step_transient_peak_mib": 52.0
+      },
+      "async": {
+        "median_ms": 32.27086305618286,
+        "p10_ms": 32.26419219970703,
+        "p90_ms": 32.55232563018799,
+        "forward_ms": 10.604159832000732,
+        "backward_ms": 21.66932773590088,
+        "wall_ms": 32.314816024154425,
+        "activation_mib": 700.0,
+        "step_transient_peak_mib": 52.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.024383755153875954,
+      "ci95": [
+        0.024183448766623643,
+        0.02467548596529484
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.10661889775502902,
+      "ci95": [
+        0.1052058726748517,
+        0.1070890027638147
+      ]
+    },
+    "hidden_fraction": 0.26530861486519314
+  },
+  {
+    "config": "L24_C1600_T8192",
+    "layers": 24,
+    "width": 1600,
+    "tokens": 8192,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.006358943426555063,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.76953125
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.76953125
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.76953125
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 116.62931060791016,
+        "p10_ms": 116.26118087768555,
+        "p90_ms": 117.37235107421876,
+        "forward_ms": 40.97684669494629,
+        "backward_ms": 75.64339447021484,
+        "wall_ms": 116.6711330297403,
+        "activation_mib": 4800.0,
+        "step_transient_peak_mib": 200.0
+      },
+      "sync": {
+        "median_ms": 128.6211700439453,
+        "p10_ms": 128.2716915130615,
+        "p90_ms": 129.21104698181153,
+        "forward_ms": 40.87508773803711,
+        "backward_ms": 87.76051330566406,
+        "wall_ms": 128.66296950960532,
+        "activation_mib": 2600.0,
+        "step_transient_peak_mib": 200.0
+      },
+      "async": {
+        "median_ms": 126.89873695373535,
+        "p10_ms": 126.45995788574218,
+        "p90_ms": 127.15558815002441,
+        "forward_ms": 40.836463928222656,
+        "backward_ms": 85.99051284790039,
+        "wall_ms": 126.94399652536958,
+        "activation_mib": 2800.0,
+        "step_transient_peak_mib": 200.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.012975143064033063,
+      "ci95": [
+        0.011603761778685853,
+        0.016760106891824406
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.1031518100901441,
+      "ci95": [
+        0.09969972961220458,
+        0.1054108057301928
+      ]
+    },
+    "hidden_fraction": 0.14363352901169807
+  },
+  {
+    "config": "L24_C1600_T16384",
+    "layers": 24,
+    "width": 1600,
+    "tokens": 16384,
+    "dtype": "bf16",
+    "status": "oom",
+    "error": "CUDA out of memory. Tried to allocate 400.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 383.25 MiB is free. Including non-PyTorch memory, this process has 39.11 GiB memory in use. Of the allocated memory 38.19 GiB is allocated by PyTorch, and 405.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.or"
+  },
+  {
+    "config": "L24_C2048_T2048",
+    "layers": 24,
+    "width": 2048,
+    "tokens": 2048,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.011149453747146147,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.76953125
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.76953125
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.76953125
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 47.941792488098145,
+        "p10_ms": 47.93020477294922,
+        "p90_ms": 47.952693176269534,
+        "forward_ms": 17.516976356506348,
+        "backward_ms": 30.421040534973145,
+        "wall_ms": 47.98251751344651,
+        "activation_mib": 1536.0,
+        "step_transient_peak_mib": 64.0
+      },
+      "sync": {
+        "median_ms": 52.57735824584961,
+        "p10_ms": 52.56918201446533,
+        "p90_ms": 52.60058441162109,
+        "forward_ms": 17.518624305725098,
+        "backward_ms": 35.058319091796875,
+        "wall_ms": 52.61789198266342,
+        "activation_mib": 832.0,
+        "step_transient_peak_mib": 64.0
+      },
+      "async": {
+        "median_ms": 52.02049732208252,
+        "p10_ms": 52.00989933013916,
+        "p90_ms": 52.04672336578369,
+        "forward_ms": 17.55678367614746,
+        "backward_ms": 34.46396827697754,
+        "wall_ms": 52.06487054238096,
+        "activation_mib": 896.0,
+        "step_transient_peak_mib": 64.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.010556180567676276,
+      "ci95": [
+        0.010461881937023436,
+        0.010632326477335226
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.09681190788956075,
+      "ci95": [
+        0.09664616296963319,
+        0.09687988567833697
+      ]
+    },
+    "hidden_fraction": 0.1201279310590994
+  },
+  {
+    "config": "L24_C2048_T8192",
+    "layers": 24,
+    "width": 2048,
+    "tokens": 8192,
+    "dtype": "bf16",
+    "status": "oom",
+    "error": "CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 77.25 MiB is free. Including non-PyTorch memory, this process has 39.41 GiB memory in use. Of the allocated memory 38.49 GiB is allocated by PyTorch, and 405.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org"
+  },
+  {
+    "config": "L24_C2048_T16384",
+    "layers": 24,
+    "width": 2048,
+    "tokens": 16384,
+    "dtype": "bf16",
+    "status": "oom",
+    "error": "CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 45.25 MiB is free. Including non-PyTorch memory, this process has 39.44 GiB memory in use. Of the allocated memory 38.52 GiB is allocated by PyTorch, and 405.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/"
+  }
+]
