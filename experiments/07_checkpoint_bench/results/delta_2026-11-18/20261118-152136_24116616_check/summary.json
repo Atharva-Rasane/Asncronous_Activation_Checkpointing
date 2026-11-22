@@ -1,0 +1,90 @@
+[
+  {
+    "config": "L12_C768_T4096",
+    "layers": 12,
+    "width": 768,
+    "tokens": 4096,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "vs": "autograd",
+        "worst_rel_err": 0.0049066522652999765,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.1,
+        "bitwise_equal": false,
+        "ok": true,
+        "loss": 0.76171875
+      },
+      "sync": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.76171875
+      },
+      "async": {
+        "vs": "base",
+        "worst_rel_err": 0.0,
+        "worst_tensor": "block0.dW1",
+        "limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "loss": 0.76171875
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 8.40112018585205,
+        "p10_ms": 8.396352195739746,
+        "p90_ms": 8.406041574478149,
+        "forward_ms": 3.2374720573425293,
+        "backward_ms": 5.162271976470947,
+        "wall_ms": 8.43959697522223,
+        "activation_mib": 576.0,
+        "step_transient_peak_mib": 48.0
+      },
+      "sync": {
+        "median_ms": 9.435872077941895,
+        "p10_ms": 9.42504949569702,
+        "p90_ms": 9.528512096405029,
+        "forward_ms": 3.240959882736206,
+        "backward_ms": 6.196703910827637,
+        "wall_ms": 9.476362029090524,
+        "activation_mib": 336.0,
+        "step_transient_peak_mib": 48.0
+      },
+      "async": {
+        "median_ms": 9.131776094436646,
+        "p10_ms": 9.131014251708985,
+        "p90_ms": 9.135705518722535,
+        "forward_ms": 3.2474238872528076,
+        "backward_ms": 5.88431978225708,
+        "wall_ms": 9.172752033919096,
+        "activation_mib": 384.0,
+        "step_transient_peak_mib": 48.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.032227650077636165,
+      "ci95": [
+        0.029941908907773266,
+        0.045581982951559914
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.12357490685141971,
+      "ci95": [
+        0.12205064508933909,
+        0.13819926721032566
+      ]
+    },
+    "hidden_fraction": 0.2938829934305116
+  }
+]

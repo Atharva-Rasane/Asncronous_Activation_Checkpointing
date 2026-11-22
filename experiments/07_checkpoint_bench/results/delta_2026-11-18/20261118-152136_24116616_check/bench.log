@@ -1,0 +1,51 @@
+2026-11-18 15:21:36.392 INFO  [gpua022] run directory /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261118-152136_24116616_check
+2026-11-18 15:21:37.110 INFO  [gpua022] host gpua022.delta.ncsa.illinois.edu | torch 2.14.1+cu126 (CUDA 12.6) | git c4e326c2ee on nirajan-dev | SLURM job 24116616
+2026-11-18 15:21:37.110 INFO  [gpua022] device NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, 39.5 GiB)
+2026-11-18 15:21:37.110 INFO  [gpua022] 1 config(s); modes base,sync,async; checkpoint even; slots 2; priority equal; warmup 3; rounds 5
+2026-11-18 15:21:37.110 DEBUG [gpua022] nvidia-smi at start:
+Wed Nov 18 15:21:36 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:46:00.0 Off |                    0 |
+| N/A   33C    P0             67W /  400W |       5MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2026-11-18 15:21:37.112 INFO  [gpua022] [1/1]
+2026-11-18 15:21:37.112 INFO  [gpua022] === config L12_C768_T4096  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 15:21:38.856 INFO  [gpua022]   56,623,104 parameters, base activations 576.0 MiB
+2026-11-18 15:21:39.667 INFO  [gpua022]   check base  vs autograd worst rel err 4.91e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 15:21:39.731 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 15:21:39.736 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 15:21:39.764 INFO  [gpua022]   memory base  activations     576.0 MiB, step transient peak 48.0 MiB
+2026-11-18 15:21:39.764 INFO  [gpua022]   memory sync  activations     336.0 MiB, step transient peak 48.0 MiB
+2026-11-18 15:21:39.764 INFO  [gpua022]   memory async activations     384.0 MiB, step transient peak 48.0 MiB
+2026-11-18 15:21:39.845 DEBUG [gpua022]   warmup done (3 steps per mode)
+2026-11-18 15:21:39.872 DEBUG [gpua022]   round   1/5  base    8.405  sync    9.567  async    9.131 ms
+2026-11-18 15:21:39.900 DEBUG [gpua022]   round   2/5  sync    9.436  async    9.132  base    8.398 ms
+2026-11-18 15:21:39.927 DEBUG [gpua022]   round   3/5  async    9.138  base    8.395  sync    9.420 ms
+2026-11-18 15:21:39.954 DEBUG [gpua022]   round   4/5  base    8.407  sync    9.433  async    9.133 ms
+2026-11-18 15:21:39.981 DEBUG [gpua022]   round   5/5  sync    9.471  async    9.132  base    8.401 ms
+2026-11-18 15:21:39.982 INFO  [gpua022]   timed 5 rounds x 3 modes in 0.2 s
+2026-11-18 15:21:39.986 INFO  [gpua022]   base  median    8.401 ms (p10    8.396, p90    8.406) = forward    3.237 + backward    5.162
+2026-11-18 15:21:39.986 INFO  [gpua022]   sync  median    9.436 ms (p10    9.425, p90    9.529) = forward    3.241 + backward    6.197
+2026-11-18 15:21:39.986 INFO  [gpua022]   async median    9.132 ms (p10    9.131, p90    9.136) = forward    3.247 + backward    5.884
+2026-11-18 15:21:39.986 INFO  [gpua022]   async vs sync: +3.22% time saved (95% CI +2.99% .. +4.56%)
+2026-11-18 15:21:39.986 INFO  [gpua022]   recompute hidden by async: 29% of the sync-over-base cost
+2026-11-18 15:21:40.012 INFO  [gpua022] summary (1 ok, 0 failed):
+| config | dtype | base ms | sync ms | async ms | async saves vs sync (95% CI) | recompute hidden | act MiB base / sync / async | status |
+|---|---|---:|---:|---:|---|---:|---|---|
+| L12_C768_T4096 | bf16 | 8.40 | 9.44 | 9.13 | +3.22% (+2.99 .. +4.56) | 29% | 576.00 / 336.00 / 384.00 | ok |
+2026-11-18 15:21:40.012 INFO  [gpua022] results in /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261118-152136_24116616_check

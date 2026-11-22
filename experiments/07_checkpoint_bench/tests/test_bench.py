@@ -35,6 +35,7 @@ def test_smoke_run_writes_every_output(tmp_path):
     assert s["status"] == "ok" and set(s["modes"]) == {"base", "sync", "async"}
     assert all(c["ok"] for c in s["check"].values())
     assert s["check"]["sync"]["bitwise_equal"] and s["check"]["async"]["bitwise_equal"]
+    assert {c["vs_autograd_tokens"] for c in s["check"].values()} == {16}  # T=16 < CHECK_TOKENS: full size
     samples = [json.loads(l) for l in (run_dir / "samples.jsonl").read_text().splitlines()]
     assert len(samples) == 3 * 3  # rounds x modes
     assert {s["position"] for s in samples if s["mode"] == "async"} == {0, 1, 2}  # order rotates
@@ -58,7 +59,8 @@ def test_mode_subset(tmp_path):
     code, run_dir = run(tmp_path, "--modes", "sync,async")
     (s,) = json.loads((run_dir / "summary.json").read_text())
     assert code == 0 and set(s["modes"]) == {"sync", "async"}
-    assert s["check"]["sync"]["vs"] == "autograd"  # no base mode, so autograd is the reference
+    assert "vs_base_rel_err" not in s["check"]["sync"]  # no base mode: only the autograd comparison
+    assert s["check"]["sync"]["vs_autograd_rel_err"] < 1e-5
     assert "async_saving_vs_sync" in s and "hidden_fraction" not in s
 
 
@@ -88,3 +90,13 @@ def test_gpu_smoke(tmp_path):
     code = bench.main(["--device", "cuda", "--layers", "4", "--width", "256", "--tokens", "512", "--warmup", "1",
                        "--rounds", "3", "--out", str(tmp_path)])
     assert code == 0
+
+
+def test_autograd_check_runs_on_a_small_copy(tmp_path, monkeypatch):
+    # Big configs: the fp32 autograd reference runs on CHECK_TOKENS tokens, the race check at full size.
+    monkeypatch.setattr(bench, "CHECK_TOKENS", 8)
+    code, run_dir = run(tmp_path)
+    (s,) = json.loads((run_dir / "summary.json").read_text())
+    assert code == 0
+    assert {c["vs_autograd_tokens"] for c in s["check"].values()} == {8}
+    assert s["check"]["async"]["bitwise_equal"]  # full-size comparison with base still ran

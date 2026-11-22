@@ -57,7 +57,9 @@ PRESETS = {
     "smoke": ("4", "64", "64", 1, 3),         # seconds on a laptop CPU
     "small": ("12", "768", "4096", 3, 20),     # GPT-2 small width, 4 x 1024 tokens
     "medium": ("24", "1024", "8192", 3, 20),
-    "large": ("48", "1600", "16384", 3, 20),   # GPT-2 XL width; ~22 GB of activations in base, bf16
+    # GPT-2 XL width and depth. All three modes' buffers live at once (modes interleave every round):
+    # base 10 GB + sync 5 GB + async 5.5 GB of activations in bf16. T=16384 would need ~42 GB.
+    "large": ("48", "1600", "8192", 3, 20),
 }
 DTYPES = {"fp32": torch.float32, "bf16": torch.bfloat16, "fp16": torch.float16}
 # Gradient check tolerance (relative L2 error of EACH tensor vs base mode, never pooled).
@@ -251,33 +253,58 @@ def rel_err(a: torch.Tensor, b: torch.Tensor) -> float:
     return float((a - b).norm() / b.norm().clamp_min(1e-30))
 
 
-def check_gradients(runners: dict, inp: torch.Tensor, params, dtype) -> dict:
-    """One step per mode; every gradient tensor must match base mode (or autograd if base is absent).
+CHECK_TOKENS = 512  # token count of the small copy that is compared with plain autograd
 
-    Each tensor is compared on its own, so one wrong layer cannot hide inside a pooled average.
+
+def _compare(grads, target, limit):
+    errs = [(l, k, rel_err(g, t)) for l, (pair, tpair) in enumerate(zip(grads, target))
+            for k, g, t in zip(("dW1", "dW2"), pair, tpair)]
+    worst = max(errs, key=lambda e: e[2])
+    ok = worst[2] <= limit and all(e[2] == e[2] for e in errs)  # e == e is False for NaN
+    return worst, ok
+
+
+def check_gradients(runners: dict, inp: torch.Tensor, params, dtype, cfg: Config, args) -> dict:
+    """Every gradient tensor is compared on its own, so one wrong layer cannot hide in a pooled average.
+
+    1. Full size: sync and async must reproduce base (same dtype, same kernels). This is the check that
+       catches stream races, so it runs on the real configuration.
+    2. Small copy (first CHECK_TOKENS tokens, same weights): every mode against plain fp32 torch.autograd.
+       This catches math bugs. It runs small because an fp32 autograd graph of a big config needs more
+       memory than the benchmark itself (that is what ran out of memory in the first Delta sweep).
     """
+    tol = TOLERANCE[dtype]
+    loose = tol if dtype == torch.float32 else 5 * tol  # bf16/fp16 vs fp32 autograd differ by rounding
     results = {m: r.step(inp) for m, r in runners.items()}
-    # Independent reference: the same network written with ordinary torch ops, fp32, torch.autograd.
-    auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in params], inp.float())[1]
-    if "base" in results:  # sync/async must reproduce base (same dtype, same kernels) almost exactly
-        ref_name, ref = "base", [tuple(g.clone() for g in pair) for pair in results["base"].grads]
-    else:
-        ref_name, ref = "autograd", auto
-    report, tol = {}, TOLERANCE[dtype]
-    for mode, res in results.items():
-        target, against = (auto, "autograd") if mode == "base" else (ref, ref_name)
-        # bf16/fp16 vs fp32 autograd differ by rounding; allow a looser bound for that one comparison.
-        limit = tol if against != "autograd" or dtype == torch.float32 else 5 * tol
-        errs = [(l, k, rel_err(g, t)) for l, (pair, tpair) in enumerate(zip(res.grads, target))
-                for k, g, t in zip(("dW1", "dW2"), pair, tpair)]
-        worst = max(errs, key=lambda e: e[2])
-        bitwise = mode != "base" and all(torch.equal(g, t) for pair, tpair in zip(res.grads, ref) for g, t in zip(pair, tpair))
-        ok = worst[2] <= limit and all(e[2] == e[2] for e in errs)  # e == e is False for NaN
-        report[mode] = dict(vs=against, worst_rel_err=worst[2], worst_tensor=f"block{worst[0]}.{worst[1]}",
-                            limit=limit, bitwise_equal=bitwise, ok=ok, loss=res.loss)
+    report = {m: dict(loss=res.loss) for m, res in results.items()}
+    if "base" in results:
+        ref = results["base"].grads
+        for m, res in results.items():
+            if m == "base":
+                continue
+            worst, ok = _compare(res.grads, ref, tol)
+            bitwise = all(torch.equal(g, t) for pair, tpair in zip(res.grads, ref) for g, t in zip(pair, tpair))
+            report[m].update(vs_base_rel_err=worst[2], vs_base_worst=f"block{worst[0]}.{worst[1]}",
+                             vs_base_limit=tol, bitwise_equal=bitwise, ok=ok)
+            (log.info if ok else log.error)(
+                "  check %-5s vs base     (full size)  worst rel err %.2e at block%d.%s (limit %.0e)%s -> %s",
+                m, worst[2], worst[0], worst[1], tol, ", bitwise identical" if bitwise else "", "PASS" if ok else "FAIL")
+
+    small = Config(cfg.layers, cfg.width, min(cfg.tokens, CHECK_TOKENS))
+    x_small = inp[: small.tokens].contiguous()
+    auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in params], x_small.float())[1]
+    for m in runners:
+        r = build_runner(m, params, small, args)
+        try:
+            worst, ok = _compare(r.step(x_small).grads, auto, loose)
+        finally:
+            r.close()
+        report[m].update(vs_autograd_rel_err=worst[2], vs_autograd_worst=f"block{worst[0]}.{worst[1]}",
+                         vs_autograd_limit=loose, vs_autograd_tokens=small.tokens, ok=report[m].get("ok", True) and ok)
         (log.info if ok else log.error)(
-            "  check %-5s vs %-8s worst rel err %.2e at %s (limit %.0e)%s -> %s", mode, against, worst[2],
-            f"block{worst[0]}.{worst[1]}", limit, ", bitwise identical" if bitwise else "", "PASS" if ok else "FAIL")
+            "  check %-5s vs autograd (T=%-5d)    worst rel err %.2e at block%d.%s (limit %.0e) -> %s",
+            m, small.tokens, worst[2], worst[0], worst[1], loose, "PASS" if ok else "FAIL")
+    del auto
     return report
 
 
@@ -378,7 +405,7 @@ def run_config(cfg: Config, args, samples_file) -> dict:
              cfg.layers * 2 * cfg.tokens * 4 * cfg.width * inp.element_size() / 2**20)
     runners = {m: build_runner(m, params, cfg, args) for m in args.modes}
     try:
-        check = {} if args.no_check else check_gradients(runners, inp, params, dtype)
+        check = {} if args.no_check else check_gradients(runners, inp, params, dtype, cfg, args)
         if any(not c["ok"] for c in check.values()):
             raise ConfigFailed("gradient check failed: " + ", ".join(m for m, c in check.items() if not c["ok"]))
         memory = measure_memory(runners, inp, device)

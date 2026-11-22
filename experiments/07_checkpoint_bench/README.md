@@ -46,10 +46,12 @@ build of PyTorch there (see `[tool.uv.sources]` in `pyproject.toml`).
 
 For each config:
 
-1. **Correctness gate.** One step per mode. Every gradient tensor (dW1 and dW2 of every block, each
-   compared on its own, never pooled) must match base mode, and base must match plain PyTorch autograd.
-   If not, the config is marked `failed` and **no timing is reported**. On CPU fp32, sync and async are
-   bitwise identical to base.
+1. **Correctness gate.** Every gradient tensor (dW1 and dW2 of every block) is compared on its own,
+   never pooled. (a) At full size, sync and async must match base: this catches stream races. On CPU fp32
+   they are bitwise identical. (b) On a small copy (first 512 tokens, same weights), every mode must match
+   plain fp32 PyTorch autograd: this catches math bugs. It runs small because an fp32 autograd graph of a
+   big config needs more memory than the benchmark (the first Delta sweep ran out of memory there).
+   If any check fails, the config is marked `failed` and **no timing is reported**.
 2. **Memory.** Activation buffers per mode (exact), plus on CUDA the extra peak during a step.
 3. **Timing.** Warmup, then `--rounds` rounds. Each round runs every mode once and rotates the order
    (base-sync-async, sync-async-base, ...) so clock and thermal drift affects all modes equally. Time is

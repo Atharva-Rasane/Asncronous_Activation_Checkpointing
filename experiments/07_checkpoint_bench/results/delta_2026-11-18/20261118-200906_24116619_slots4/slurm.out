@@ -1,0 +1,28 @@
+job 24116619 on gpua032.delta.ncsa.illinois.edu | partition gpuA100x4 | gpus 0 | 2026-11-18T20:08:58-06:00
+git c4e326c on nirajan-dev
+NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB, 1410 MHz
+2026-11-18 20:09:06.776 INFO  [gpua032] run directory /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261118-200906_24116619_slots4
+2026-11-18 20:09:07.809 INFO  [gpua032] host gpua032.delta.ncsa.illinois.edu | torch 2.14.1+cu126 (CUDA 12.6) | git c4e326c2ee on nirajan-dev | SLURM job 24116619
+2026-11-18 20:09:07.809 INFO  [gpua032] device NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, 39.5 GiB)
+2026-11-18 20:09:07.809 INFO  [gpua032] 1 config(s); modes base,sync,async; checkpoint even; slots 4; priority equal; warmup 3; rounds 20
+2026-11-18 20:09:07.812 INFO  [gpua032] [1/1]
+2026-11-18 20:09:07.812 INFO  [gpua032] === config L24_C1024_T8192  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:09:13.278 INFO  [gpua032]   201,326,592 parameters, base activations 3072.0 MiB
+2026-11-18 20:09:14.644 INFO  [gpua032]   check base  vs autograd worst rel err 5.45e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:09:14.719 INFO  [gpua032]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:14.734 INFO  [gpua032]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:14.905 INFO  [gpua032]   memory base  activations    3072.0 MiB, step transient peak 128.0 MiB
+2026-11-18 20:09:14.905 INFO  [gpua032]   memory sync  activations    1664.0 MiB, step transient peak 128.0 MiB
+2026-11-18 20:09:14.905 INFO  [gpua032]   memory async activations    2048.0 MiB, step transient peak 128.0 MiB
+2026-11-18 20:09:18.868 INFO  [gpua032]   timed 20 rounds x 3 modes in 4.0 s
+2026-11-18 20:09:18.880 INFO  [gpua032]   base  median   54.171 ms (p10   53.863, p90   54.305) = forward   19.639 + backward   34.536
+2026-11-18 20:09:18.880 INFO  [gpua032]   sync  median   59.638 ms (p10   59.375, p90   59.898) = forward   19.621 + backward   40.015
+2026-11-18 20:09:18.880 INFO  [gpua032]   async median   58.284 ms (p10   58.125, p90   58.484) = forward   19.659 + backward   38.618
+2026-11-18 20:09:18.880 INFO  [gpua032]   async vs sync: +2.26% time saved (95% CI +2.05% .. +2.39%)
+2026-11-18 20:09:18.880 INFO  [gpua032]   recompute hidden by async: 25% of the sync-over-base cost
+2026-11-18 20:09:18.973 INFO  [gpua032] summary (1 ok, 0 failed):
+| config | dtype | base ms | sync ms | async ms | async saves vs sync (95% CI) | recompute hidden | act MiB base / sync / async | status |
+|---|---|---:|---:|---:|---|---:|---|---|
+| L24_C1024_T8192 | bf16 | 54.17 | 59.64 | 58.28 | +2.26% (+2.05 .. +2.39) | 25% | 3072.00 / 1664.00 / 2048.00 | ok |
+2026-11-18 20:09:18.973 INFO  [gpua032] results in /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261118-200906_24116619_slots4
+bench.py exited with status 0 at 2026-11-18T20:09:20-06:00

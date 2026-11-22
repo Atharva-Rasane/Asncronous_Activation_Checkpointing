@@ -1,0 +1,312 @@
+job 24116617 on gpua022.delta.ncsa.illinois.edu | partition gpuA100x4 | gpus 0 | 2026-11-18T20:08:58-06:00
+git c4e326c on nirajan-dev
+NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB, 1410 MHz
+2026-11-18 20:09:01.971 INFO  [gpua022] run directory /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261118-200901_24116617_a100-sweep
+2026-11-18 20:09:02.502 INFO  [gpua022] host gpua022.delta.ncsa.illinois.edu | torch 2.14.1+cu126 (CUDA 12.6) | git c4e326c2ee on nirajan-dev | SLURM job 24116617
+2026-11-18 20:09:02.503 INFO  [gpua022] device NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, 39.5 GiB)
+2026-11-18 20:09:02.503 INFO  [gpua022] 12 config(s); modes base,sync,async; checkpoint even; slots 2; priority equal; warmup 3; rounds 20
+2026-11-18 20:09:02.504 INFO  [gpua022] [1/12]
+2026-11-18 20:09:02.504 INFO  [gpua022] === config L24_C768_T2048  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:09:05.380 INFO  [gpua022]   113,246,208 parameters, base activations 576.0 MiB
+2026-11-18 20:09:05.689 INFO  [gpua022]   check base  vs autograd worst rel err 7.61e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:09:05.707 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:05.716 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:05.746 INFO  [gpua022]   memory base  activations     576.0 MiB, step transient peak 24.0 MiB
+2026-11-18 20:09:05.746 INFO  [gpua022]   memory sync  activations     312.0 MiB, step transient peak 24.0 MiB
+2026-11-18 20:09:05.746 INFO  [gpua022]   memory async activations     336.0 MiB, step transient peak 24.0 MiB
+2026-11-18 20:09:06.399 INFO  [gpua022]   timed 20 rounds x 3 modes in 0.7 s
+2026-11-18 20:09:06.409 INFO  [gpua022]   base  median    8.867 ms (p10    8.848, p90    8.946) = forward    3.098 + backward    5.770
+2026-11-18 20:09:06.409 INFO  [gpua022]   sync  median    9.777 ms (p10    9.764, p90    9.869) = forward    3.096 + backward    6.680
+2026-11-18 20:09:06.409 INFO  [gpua022]   async median    9.397 ms (p10    9.385, p90    9.497) = forward    3.094 + backward    6.303
+2026-11-18 20:09:06.409 INFO  [gpua022]   async vs sync: +3.88% time saved (95% CI +3.79% .. +3.94%)
+2026-11-18 20:09:06.409 INFO  [gpua022]   recompute hidden by async: 42% of the sync-over-base cost
+2026-11-18 20:09:06.444 INFO  [gpua022] [2/12]
+2026-11-18 20:09:06.444 INFO  [gpua022] === config L24_C768_T8192  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:09:09.234 INFO  [gpua022]   113,246,208 parameters, base activations 2304.0 MiB
+2026-11-18 20:09:09.705 INFO  [gpua022]   check base  vs autograd worst rel err 5.05e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:09:09.715 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:09.724 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:09.825 INFO  [gpua022]   memory base  activations    2304.0 MiB, step transient peak 96.0 MiB
+2026-11-18 20:09:09.825 INFO  [gpua022]   memory sync  activations    1248.0 MiB, step transient peak 96.0 MiB
+2026-11-18 20:09:09.825 INFO  [gpua022]   memory async activations    1344.0 MiB, step transient peak 96.0 MiB
+2026-11-18 20:09:12.170 INFO  [gpua022]   timed 20 rounds x 3 modes in 2.3 s
+2026-11-18 20:09:12.181 INFO  [gpua022]   base  median   31.564 ms (p10   31.348, p90   31.701) = forward   12.291 + backward   19.258
+2026-11-18 20:09:12.181 INFO  [gpua022]   sync  median   35.505 ms (p10   35.293, p90   35.618) = forward   12.301 + backward   23.176
+2026-11-18 20:09:12.181 INFO  [gpua022]   async median   34.638 ms (p10   34.575, p90   34.892) = forward   12.284 + backward   22.378
+2026-11-18 20:09:12.181 INFO  [gpua022]   async vs sync: +2.32% time saved (95% CI +2.11% .. +2.50%)
+2026-11-18 20:09:12.181 INFO  [gpua022]   recompute hidden by async: 22% of the sync-over-base cost
+2026-11-18 20:09:12.237 INFO  [gpua022] [3/12]
+2026-11-18 20:09:12.237 INFO  [gpua022] === config L24_C768_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:09:15.152 INFO  [gpua022]   113,246,208 parameters, base activations 4608.0 MiB
+2026-11-18 20:09:16.128 INFO  [gpua022]   check base  vs autograd worst rel err 3.99e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:09:16.138 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:16.148 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:16.343 INFO  [gpua022]   memory base  activations    4608.0 MiB, step transient peak 192.0 MiB
+2026-11-18 20:09:16.343 INFO  [gpua022]   memory sync  activations    2496.0 MiB, step transient peak 192.0 MiB
+2026-11-18 20:09:16.343 INFO  [gpua022]   memory async activations    2688.0 MiB, step transient peak 192.0 MiB
+2026-11-18 20:09:20.899 INFO  [gpua022]   timed 20 rounds x 3 modes in 4.6 s
+2026-11-18 20:09:20.910 INFO  [gpua022]   base  median   60.994 ms (p10   60.861, p90   61.177) = forward   23.996 + backward   36.988
+2026-11-18 20:09:20.910 INFO  [gpua022]   sync  median   68.819 ms (p10   68.630, p90   69.103) = forward   24.162 + backward   44.639
+2026-11-18 20:09:20.910 INFO  [gpua022]   async median   67.967 ms (p10   67.771, p90   68.188) = forward   24.141 + backward   43.811
+2026-11-18 20:09:20.910 INFO  [gpua022]   async vs sync: +1.28% time saved (95% CI +1.12% .. +1.47%)
+2026-11-18 20:09:20.910 INFO  [gpua022]   recompute hidden by async: 11% of the sync-over-base cost
+2026-11-18 20:09:20.968 INFO  [gpua022] [4/12]
+2026-11-18 20:09:20.968 INFO  [gpua022] === config L24_C1024_T2048  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:09:25.813 INFO  [gpua022]   201,326,592 parameters, base activations 768.0 MiB
+2026-11-18 20:09:26.127 INFO  [gpua022]   check base  vs autograd worst rel err 8.13e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:09:26.142 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:26.157 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:26.209 INFO  [gpua022]   memory base  activations     768.0 MiB, step transient peak 32.0 MiB
+2026-11-18 20:09:26.209 INFO  [gpua022]   memory sync  activations     416.0 MiB, step transient peak 32.0 MiB
+2026-11-18 20:09:26.209 INFO  [gpua022]   memory async activations     448.0 MiB, step transient peak 32.0 MiB
+2026-11-18 20:09:27.383 INFO  [gpua022]   timed 20 rounds x 3 modes in 1.2 s
+2026-11-18 20:09:27.393 INFO  [gpua022]   base  median   16.092 ms (p10   16.081, p90   16.122) = forward    5.837 + backward   10.254
+2026-11-18 20:09:27.393 INFO  [gpua022]   sync  median   17.649 ms (p10   17.644, p90   17.661) = forward    5.853 + backward   11.797
+2026-11-18 20:09:27.393 INFO  [gpua022]   async median   16.993 ms (p10   16.929, p90   17.048) = forward    5.842 + backward   11.151
+2026-11-18 20:09:27.393 INFO  [gpua022]   async vs sync: +3.70% time saved (95% CI +3.60% .. +3.92%)
+2026-11-18 20:09:27.394 INFO  [gpua022]   recompute hidden by async: 42% of the sync-over-base cost
+2026-11-18 20:09:27.481 INFO  [gpua022] [5/12]
+2026-11-18 20:09:27.481 INFO  [gpua022] === config L24_C1024_T8192  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:09:32.474 INFO  [gpua022]   201,326,592 parameters, base activations 3072.0 MiB
+2026-11-18 20:09:33.260 INFO  [gpua022]   check base  vs autograd worst rel err 5.45e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:09:33.276 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:33.291 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:33.463 INFO  [gpua022]   memory base  activations    3072.0 MiB, step transient peak 128.0 MiB
+2026-11-18 20:09:33.464 INFO  [gpua022]   memory sync  activations    1664.0 MiB, step transient peak 128.0 MiB
+2026-11-18 20:09:33.464 INFO  [gpua022]   memory async activations    1792.0 MiB, step transient peak 128.0 MiB
+2026-11-18 20:09:37.470 INFO  [gpua022]   timed 20 rounds x 3 modes in 4.0 s
+2026-11-18 20:09:37.481 INFO  [gpua022]   base  median   54.660 ms (p10   54.139, p90   54.884) = forward   19.776 + backward   34.877
+2026-11-18 20:09:37.481 INFO  [gpua022]   sync  median   60.258 ms (p10   59.882, p90   60.683) = forward   19.784 + backward   40.470
+2026-11-18 20:09:37.481 INFO  [gpua022]   async median   59.079 ms (p10   58.849, p90   59.157) = forward   19.913 + backward   39.157
+2026-11-18 20:09:37.481 INFO  [gpua022]   async vs sync: +1.96% time saved (95% CI +1.81% .. +2.22%)
+2026-11-18 20:09:37.481 INFO  [gpua022]   recompute hidden by async: 21% of the sync-over-base cost
+2026-11-18 20:09:37.546 INFO  [gpua022] [6/12]
+2026-11-18 20:09:37.546 INFO  [gpua022] === config L24_C1024_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:09:42.709 INFO  [gpua022]   201,326,592 parameters, base activations 6144.0 MiB
+2026-11-18 20:09:44.303 INFO  [gpua022]   check base  vs autograd worst rel err 4.58e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:09:44.318 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:44.334 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:09:44.652 INFO  [gpua022]   memory base  activations    6144.0 MiB, step transient peak 256.0 MiB
+2026-11-18 20:09:44.652 INFO  [gpua022]   memory sync  activations    3328.0 MiB, step transient peak 256.0 MiB
+2026-11-18 20:09:44.652 INFO  [gpua022]   memory async activations    3584.0 MiB, step transient peak 256.0 MiB
+2026-11-18 20:09:52.066 INFO  [gpua022]   timed 20 rounds x 3 modes in 7.4 s
+2026-11-18 20:09:52.077 INFO  [gpua022]   base  median  100.015 ms (p10   99.451, p90  100.672) = forward   37.330 + backward   62.675
+2026-11-18 20:09:52.077 INFO  [gpua022]   sync  median  111.640 ms (p10  111.257, p90  111.949) = forward   37.511 + backward   74.080
+2026-11-18 20:09:52.077 INFO  [gpua022]   async median  110.428 ms (p10  109.953, p90  110.900) = forward   37.255 + backward   73.070
+2026-11-18 20:09:52.077 INFO  [gpua022]   async vs sync: +1.14% time saved (95% CI +0.85% .. +1.37%)
+2026-11-18 20:09:52.077 INFO  [gpua022]   recompute hidden by async: 10% of the sync-over-base cost
+2026-11-18 20:09:52.217 INFO  [gpua022] [7/12]
+2026-11-18 20:09:52.217 INFO  [gpua022] === config L24_C1600_T2048  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:10:04.176 INFO  [gpua022]   491,520,000 parameters, base activations 1200.0 MiB
+2026-11-18 20:10:04.694 INFO  [gpua022]   check base  vs autograd worst rel err 8.90e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:10:04.724 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:10:04.754 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:10:04.847 INFO  [gpua022]   memory base  activations    1200.0 MiB, step transient peak 52.0 MiB
+2026-11-18 20:10:04.847 INFO  [gpua022]   memory sync  activations     650.0 MiB, step transient peak 52.0 MiB
+2026-11-18 20:10:04.847 INFO  [gpua022]   memory async activations     700.0 MiB, step transient peak 52.0 MiB
+2026-11-18 20:10:07.052 INFO  [gpua022]   timed 20 rounds x 3 modes in 2.2 s
+2026-11-18 20:10:07.063 INFO  [gpua022]   base  median   29.927 ms (p10   29.879, p90   30.279) = forward   10.597 + backward   19.308
+2026-11-18 20:10:07.063 INFO  [gpua022]   sync  median   33.117 ms (p10   33.065, p90   33.373) = forward   10.622 + backward   22.482
+2026-11-18 20:10:07.063 INFO  [gpua022]   async median   32.271 ms (p10   32.264, p90   32.552) = forward   10.604 + backward   21.669
+2026-11-18 20:10:07.063 INFO  [gpua022]   async vs sync: +2.44% time saved (95% CI +2.42% .. +2.47%)
+2026-11-18 20:10:07.063 INFO  [gpua022]   recompute hidden by async: 27% of the sync-over-base cost
+2026-11-18 20:10:07.209 INFO  [gpua022] [8/12]
+2026-11-18 20:10:07.209 INFO  [gpua022] === config L24_C1600_T8192  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:10:19.411 INFO  [gpua022]   491,520,000 parameters, base activations 4800.0 MiB
+2026-11-18 20:10:21.212 INFO  [gpua022]   check base  vs autograd worst rel err 6.36e-03 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:10:21.242 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:10:21.271 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:10:21.640 INFO  [gpua022]   memory base  activations    4800.0 MiB, step transient peak 200.0 MiB
+2026-11-18 20:10:21.640 INFO  [gpua022]   memory sync  activations    2600.0 MiB, step transient peak 200.0 MiB
+2026-11-18 20:10:21.640 INFO  [gpua022]   memory async activations    2800.0 MiB, step transient peak 200.0 MiB
+2026-11-18 20:10:30.209 INFO  [gpua022]   timed 20 rounds x 3 modes in 8.6 s
+2026-11-18 20:10:30.220 INFO  [gpua022]   base  median  116.629 ms (p10  116.261, p90  117.372) = forward   40.977 + backward   75.643
+2026-11-18 20:10:30.220 INFO  [gpua022]   sync  median  128.621 ms (p10  128.272, p90  129.211) = forward   40.875 + backward   87.761
+2026-11-18 20:10:30.220 INFO  [gpua022]   async median  126.899 ms (p10  126.460, p90  127.156) = forward   40.836 + backward   85.991
+2026-11-18 20:10:30.220 INFO  [gpua022]   async vs sync: +1.30% time saved (95% CI +1.16% .. +1.68%)
+2026-11-18 20:10:30.220 INFO  [gpua022]   recompute hidden by async: 14% of the sync-over-base cost
+2026-11-18 20:10:30.308 INFO  [gpua022] [9/12]
+2026-11-18 20:10:30.309 INFO  [gpua022] === config L24_C1600_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:10:42.763 INFO  [gpua022]   491,520,000 parameters, base activations 9600.0 MiB
+[W1118 20:10:43.362990185 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 419430400 bytes (free: 185860096, total: 42405855232).
+[W1118 20:10:43.625234504 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 419430400 bytes (free: 297009152, total: 42405855232).
+[W1118 20:10:43.668269601 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 419430400 bytes (free: 401866752, total: 42405855232).
+2026-11-18 20:10:44.001 ERROR [gpua022] config L24_C1600_T16384 FAILED (out of memory)
+Traceback (most recent call last):
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 459, in main
+    summaries.append(run_config(cfg, args, samples_file))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 381, in run_config
+    check = {} if args.no_check else check_gradients(runners, inp, params, dtype)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 261, in check_gradients
+    auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in params], inp.float())[1]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/04_cpu_reference/model.py", line 82, in autograd_reference
+    x = x + F.gelu(x @ w1.t()) @ w2.t()
+            ^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 400.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 383.25 MiB is free. Including non-PyTorch memory, this process has 39.11 GiB memory in use. Of the allocated memory 38.19 GiB is allocated by PyTorch, and 405.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-18 20:10:44.005 ERROR [gpua022] memory summary:
+|===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 1            |        cudaMalloc retries: 2         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      |  38706 MiB |  39106 MiB |   3525 GiB |   3487 GiB |
+|---------------------------------------------------------------------------|
+| Active memory         |  38706 MiB |  39106 MiB |   3525 GiB |   3487 GiB |
+|---------------------------------------------------------------------------|
+| Requested memory      |  38526 MiB |  38926 MiB |   3518 GiB |   3480 GiB |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   |  39512 MiB |  39718 MiB | 190660 MiB | 151148 MiB |
+|---------------------------------------------------------------------------|
+| Non-releasable memory | 415486 KiB | 571134 KiB | 740658 MiB | 740252 MiB |
+|---------------------------------------------------------------------------|
+| Allocations           |     528    |     529    |   87975    |   87447    |
+|---------------------------------------------------------------------------|
+| Active allocs         |     528    |     529    |   87975    |   87447    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |     527    |     591    |    3901    |    3374    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |      37    |      39    |   17401    |   17364    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+2026-11-18 20:10:44.167 INFO  [gpua022] [10/12]
+2026-11-18 20:10:44.167 INFO  [gpua022] === config L24_C2048_T2048  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:11:03.682 INFO  [gpua022]   805,306,368 parameters, base activations 1536.0 MiB
+2026-11-18 20:11:04.484 INFO  [gpua022]   check base  vs autograd worst rel err 1.11e-02 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-18 20:11:04.530 INFO  [gpua022]   check sync  vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:11:04.575 INFO  [gpua022]   check async vs base     worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-18 20:11:04.725 INFO  [gpua022]   memory base  activations    1536.0 MiB, step transient peak 64.0 MiB
+2026-11-18 20:11:04.725 INFO  [gpua022]   memory sync  activations     832.0 MiB, step transient peak 64.0 MiB
+2026-11-18 20:11:04.726 INFO  [gpua022]   memory async activations     896.0 MiB, step transient peak 64.0 MiB
+2026-11-18 20:11:08.241 INFO  [gpua022]   timed 20 rounds x 3 modes in 3.5 s
+2026-11-18 20:11:08.251 INFO  [gpua022]   base  median   47.942 ms (p10   47.930, p90   47.953) = forward   17.517 + backward   30.421
+2026-11-18 20:11:08.251 INFO  [gpua022]   sync  median   52.577 ms (p10   52.569, p90   52.601) = forward   17.519 + backward   35.058
+2026-11-18 20:11:08.251 INFO  [gpua022]   async median   52.020 ms (p10   52.010, p90   52.047) = forward   17.557 + backward   34.464
+2026-11-18 20:11:08.251 INFO  [gpua022]   async vs sync: +1.06% time saved (95% CI +1.05% .. +1.06%)
+2026-11-18 20:11:08.251 INFO  [gpua022]   recompute hidden by async: 12% of the sync-over-base cost
+2026-11-18 20:11:08.392 INFO  [gpua022] [11/12]
+2026-11-18 20:11:08.392 INFO  [gpua022] === config L24_C2048_T8192  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:11:28.286 INFO  [gpua022]   805,306,368 parameters, base activations 6144.0 MiB
+[W1118 20:11:28.720785935 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 7602176, total: 42405855232).
+[W1118 20:11:29.268202554 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 13893632, total: 42405855232).
+[W1118 20:11:29.303128590 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 81002496, total: 42405855232).
+2026-11-18 20:11:29.499 ERROR [gpua022] config L24_C2048_T8192 FAILED (out of memory)
+Traceback (most recent call last):
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 459, in main
+    summaries.append(run_config(cfg, args, samples_file))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 381, in run_config
+    check = {} if args.no_check else check_gradients(runners, inp, params, dtype)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 261, in check_gradients
+    auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in params], inp.float())[1]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/04_cpu_reference/model.py", line 82, in autograd_reference
+    x = x + F.gelu(x @ w1.t()) @ w2.t()
+            ^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 77.25 MiB is free. Including non-PyTorch memory, this process has 39.41 GiB memory in use. Of the allocated memory 38.49 GiB is allocated by PyTorch, and 405.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-18 20:11:29.501 ERROR [gpua022] memory summary:
+|===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 2            |        cudaMalloc retries: 4         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      |  39156 MiB |  39412 MiB |   3882 GiB |   3844 GiB |
+|---------------------------------------------------------------------------|
+| Active memory         |  39156 MiB |  39412 MiB |   3882 GiB |   3844 GiB |
+|---------------------------------------------------------------------------|
+| Requested memory      |  39156 MiB |  39412 MiB |   3875 GiB |   3837 GiB |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   |  39818 MiB |  39888 MiB | 251360 MiB | 211542 MiB |
+|---------------------------------------------------------------------------|
+| Non-releasable memory | 415486 KiB | 582398 KiB | 765346 MiB | 764940 MiB |
+|---------------------------------------------------------------------------|
+| Allocations           |     564    |     565    |   99741    |   99177    |
+|---------------------------------------------------------------------------|
+| Active allocs         |     564    |     565    |   99741    |   99177    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |     563    |     569    |    4962    |    4399    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |      37    |      76    |   18017    |   17980    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+2026-11-18 20:11:29.669 INFO  [gpua022] [12/12]
+2026-11-18 20:11:29.669 INFO  [gpua022] === config L24_C2048_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-18 20:11:50.169 INFO  [gpua022]   805,306,368 parameters, base activations 12288.0 MiB
+[W1118 20:11:51.176162177 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 41156608, total: 42405855232).
+[W1118 20:11:51.229727636 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 47448064, total: 42405855232).
+[W1118 20:11:51.229852671 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 47448064, total: 42405855232).
+2026-11-18 20:11:51.491 ERROR [gpua022] config L24_C2048_T16384 FAILED (out of memory)
+Traceback (most recent call last):
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 459, in main
+    summaries.append(run_config(cfg, args, samples_file))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 381, in run_config
+    check = {} if args.no_check else check_gradients(runners, inp, params, dtype)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 261, in check_gradients
+    auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in params], inp.float())[1]
+                                            ^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 45.25 MiB is free. Including non-PyTorch memory, this process has 39.44 GiB memory in use. Of the allocated memory 38.52 GiB is allocated by PyTorch, and 405.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-18 20:11:51.492 ERROR [gpua022] memory summary:
+|===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 3            |        cudaMalloc retries: 6         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      |  37588 MiB |  39444 MiB |   3985 GiB |   3948 GiB |
+|---------------------------------------------------------------------------|
+| Active memory         |  37588 MiB |  39444 MiB |   3985 GiB |   3948 GiB |
+|---------------------------------------------------------------------------|
+| Requested memory      |  37588 MiB |  39444 MiB |   3978 GiB |   3941 GiB |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   |  39850 MiB |  39888 MiB | 292328 MiB | 252478 MiB |
+|---------------------------------------------------------------------------|
+| Non-releasable memory | 415486 KiB | 614142 KiB | 779754 MiB | 779348 MiB |
+|---------------------------------------------------------------------------|
+| Allocations           |     410    |     565    |  100473    |  100063    |
+|---------------------------------------------------------------------------|
+| Active allocs         |     410    |     565    |  100473    |  100063    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |     437    |     569    |    5375    |    4938    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |      37    |      76    |   18100    |   18063    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+2026-11-18 20:11:51.577 INFO  [gpua022] summary (9 ok, 3 failed):
+| config | dtype | base ms | sync ms | async ms | async saves vs sync (95% CI) | recompute hidden | act MiB base / sync / async | status |
+|---|---|---:|---:|---:|---|---:|---|---|
+| L24_C768_T2048 | bf16 | 8.87 | 9.78 | 9.40 | +3.88% (+3.79 .. +3.94) | 42% | 576.00 / 312.00 / 336.00 | ok |
+| L24_C768_T8192 | bf16 | 31.56 | 35.51 | 34.64 | +2.32% (+2.11 .. +2.50) | 22% | 2304.00 / 1248.00 / 1344.00 | ok |
+| L24_C768_T16384 | bf16 | 60.99 | 68.82 | 67.97 | +1.28% (+1.12 .. +1.47) | 11% | 4608.00 / 2496.00 / 2688.00 | ok |
+| L24_C1024_T2048 | bf16 | 16.09 | 17.65 | 16.99 | +3.70% (+3.60 .. +3.92) | 42% | 768.00 / 416.00 / 448.00 | ok |
+| L24_C1024_T8192 | bf16 | 54.66 | 60.26 | 59.08 | +1.96% (+1.81 .. +2.22) | 21% | 3072.00 / 1664.00 / 1792.00 | ok |
+| L24_C1024_T16384 | bf16 | 100.02 | 111.64 | 110.43 | +1.14% (+0.85 .. +1.37) | 10% | 6144.00 / 3328.00 / 3584.00 | ok |
+| L24_C1600_T2048 | bf16 | 29.93 | 33.12 | 32.27 | +2.44% (+2.42 .. +2.47) | 27% | 1200.00 / 650.00 / 700.00 | ok |
+| L24_C1600_T8192 | bf16 | 116.63 | 128.62 | 126.90 | +1.30% (+1.16 .. +1.68) | 14% | 4800.00 / 2600.00 / 2800.00 | ok |
+| L24_C1600_T16384 | bf16 | - | - | - | - | - | - / - / - | oom |
+| L24_C2048_T2048 | bf16 | 47.94 | 52.58 | 52.02 | +1.06% (+1.05 .. +1.06) | 12% | 1536.00 / 832.00 / 896.00 | ok |
+| L24_C2048_T8192 | bf16 | - | - | - | - | - | - / - / - | oom |
+| L24_C2048_T16384 | bf16 | - | - | - | - | - | - / - / - | oom |
+2026-11-18 20:11:51.577 INFO  [gpua022] results in /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261118-200901_24116617_a100-sweep
+bench.py exited with status 1 at 2026-11-18T20:11:52-06:00
