@@ -295,6 +295,7 @@ def check_gradients(runners: dict, inp: torch.Tensor, params, dtype, cfg: Config
     x_small = inp[: small.tokens].contiguous()
     auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in params], x_small.float())[1]
     for m in runners:
+        sync(args.device)  # belt and braces: nothing queued may still use memory the new runner receives
         r = build_runner(m, params, small, args)
         try:
             worst, ok = _compare(r.step(x_small).grads, auto, loose)

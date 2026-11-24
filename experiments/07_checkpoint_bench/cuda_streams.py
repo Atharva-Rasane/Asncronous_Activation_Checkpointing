@@ -16,7 +16,8 @@ PyTorch details worth knowing (common interview material):
     `float(t)`, printing a tensor) or you call synchronize().
   * The caching allocator remembers which stream a block was allocated on. A temporary created and
     freed on one stream is safe to reuse on that stream. A tensor used on a *different* stream would
-    need `t.record_stream(s)`. The Runner avoids that: all shared buffers are allocated once, up front.
+    need `t.record_stream(s)`. The Runner avoids that: all shared buffers are allocated once, up front,
+    and each new stream first waits for the default stream (see Stream.__init__).
   * `torch.cuda.Stream(priority=-1)` is a high-priority stream: when both streams have blocks waiting,
     the block scheduler prefers it. Lower number = higher priority; 0 is the default (lowest).
 """
@@ -46,6 +47,12 @@ class Stream:
         # tracer / jitter / seed exist for API compatibility with the CPU model; a GPU has real jitter.
         self.name = name
         self._s = torch.cuda.Stream(priority=PRIORITY.get(name, 0))
+        # Order this stream after everything already queued on the current (default) stream. The Runner
+        # allocates its buffers on the default stream just before creating its streams; the caching
+        # allocator may hand it memory that queued default-stream kernels are still using (it only
+        # guarantees safety for reuse on the SAME stream). Without this wait, the Runner's first writes
+        # can race with those kernels. That race produced NaN gradients on an A100 (Delta job 24348662).
+        self._s.wait_stream(torch.cuda.current_stream())
 
     def launch(self, fn, label: str = "") -> None:
         with torch.cuda.stream(self._s):
