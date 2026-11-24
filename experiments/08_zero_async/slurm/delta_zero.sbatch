@@ -4,6 +4,11 @@
 #   sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium
 #   sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset large --tag large
 #
+# Nsight Systems timeline of every rank (one .nsys-rep, open it in the Nsight Systems GUI on a laptop):
+#
+#   sbatch --account=bidb-delta-gpu --export=ALL,NSYS=1 experiments/08_zero_async/slurm/delta_zero.sbatch \
+#          --preset medium --stages 3 --prefetch 2 --recompute sync,async --warmup 2 --rounds 5 --no-check --tag nsys
+#
 # Arguments after the script go to bench_zero.py. One-time setup: experiments/07_checkpoint_bench/slurm/setup_delta.sh
 #
 #   experiments/08_zero_async/runs/slurm-<job>.out              rank 0's log + warnings/errors from every rank
@@ -36,8 +41,17 @@ echo "job $SLURM_JOB_ID on $(hostname) | partition $SLURM_JOB_PARTITION | $NGPU 
 echo "git $(git rev-parse --short HEAD) on $(git rev-parse --abbrev-ref HEAD)$(git diff --quiet || echo ' (uncommitted changes)')"
 nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader || true
 
+# NSYS=1: wrap the run in Nsight Systems. It follows torchrun's child processes, so every rank's kernels,
+# NCCL kernels and streams land in one report. CUDA + NVTX tracing only (no CPU sampling) keeps it small.
+PROFILE=()
+if [ "${NSYS:-0}" = "1" ]; then
+    PROFILE=(nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --force-overwrite=true
+             --output "experiments/08_zero_async/runs/nsys_${SLURM_JOB_ID:-local}")
+    echo "profiling with $(nsys --version) -> ${PROFILE[-1]}.nsys-rep"
+fi
+
 status=0
 # --standalone: single node, torchrun picks a free port itself. One process per GPU.
-uv run --frozen torchrun --standalone --nproc-per-node "$NGPU" experiments/08_zero_async/bench_zero.py "$@" || status=$?
+"${PROFILE[@]}" uv run --frozen torchrun --standalone --nproc-per-node "$NGPU" experiments/08_zero_async/bench_zero.py "$@" || status=$?
 echo "bench_zero.py exited with status $status at $(date -Is)"
 exit $status
