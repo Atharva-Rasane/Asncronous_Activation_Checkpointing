@@ -53,7 +53,21 @@ Knobs, A100, C=1024 T=8192 (compare with +1.96% above):
 
 ## Batch 2: rerun of the missing sizes
 
-Pending (submitted after the fix). Results will be added here.
+**Attempt 1 (2026-11-23) failed its check, which caught a real CUDA bug in the new check code.** Raw log:
+[`delta_2026-11-23_failed_check/`](delta_2026-11-23_failed_check/). The full-size sync/async-vs-base check passed
+bitwise, but the new small-copy check against autograd returned NaN for every mode. Cause: a stream race through
+the caching allocator. The fp32 autograd reference ran on the default stream; Python returned while its kernels
+were still queued; its freed memory went straight to the next Runner's buffers, which the Runner then wrote
+from its own streams, which were not ordered after the default stream. The allocator only guarantees safe reuse
+on the same stream. Batch 1 never hit it because all runners were built before any GPU work was queued, and
+the CPU backend cannot have it.
+
+Fix (`9847540`): every new CUDA stream first waits for the default stream (`wait_stream`), and the check
+synchronizes before building each small runner. The 4 dependent jobs never ran (`afterok` dependency) and were
+cancelled.
+
+**Attempt 2:** check `24478095`, then `24478096`–`24478099` (A100 C1600/2048 × T16384 and C2048 × T8192, A40
+C1600/2048 × T16384, `large`). Results will be added here.
 
 ## Caveats
 
