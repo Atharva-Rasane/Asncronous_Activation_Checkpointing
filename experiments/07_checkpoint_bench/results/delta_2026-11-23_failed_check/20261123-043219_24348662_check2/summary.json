@@ -1,0 +1,11 @@
+[
+  {
+    "config": "L12_C768_T4096",
+    "layers": 12,
+    "width": 768,
+    "tokens": 4096,
+    "dtype": "bf16",
+    "status": "failed",
+    "error": "gradient check failed: base, sync, async"
+  }
+]
