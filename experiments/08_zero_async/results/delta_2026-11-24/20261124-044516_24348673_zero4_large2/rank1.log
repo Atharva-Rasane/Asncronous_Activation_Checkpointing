@@ -1,0 +1,53 @@
+2026-11-24 04:45:16.817 INFO  [gpua035 r1] === zero0
+2026-11-24 04:45:17.596 INFO  [gpua035 r1]   check zero0 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.2e-07 (rank 0 block 4), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-24 04:46:16.670 ERROR [gpua035 r1] zero0 oom: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 1 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Traceback (most recent call last):
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 434, in run
+    summary = time_stage(stage, prefetch, recompute, args, rank, world, device, samples_file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/bench_zero.py", line 301, in time_stage
+    trainer = ZeroTrainer(stage, args.layers, args.width, args.tokens, device=device, dtype=dtype,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 261, in __init__
+    self.kept = {l: (new(T, 4 * C), new(T, 4 * C)) for l in range(layers) if l not in self.ckpt_index}
+                                    ^^^^^^^^^^^^^
+  File "/u/npaudel1/aac-zero-async/experiments/08_zero_async/zero_gpu.py", line 259, in <lambda>
+    new = lambda *shape: torch.empty(*shape, dtype=dtype, device=device)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 1 has a total capacity of 39.49 GiB of which 17.25 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.38 GiB is allocated by PyTorch, and 11.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-24 04:46:16.684 INFO  [gpua035 r1] === zero1
+2026-11-24 04:46:16.765 INFO  [gpua035 r1]   check zero1 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-24 04:47:17.331 DEBUG [gpua035 r1]   zero1 step  0: 342.894 ms = fwd 87.748 + bwd 185.199 + opt 69.946 (exposed comm 44.866, recompute 0.000)
+2026-11-24 04:47:17.676 DEBUG [gpua035 r1]   zero1 step  1: 343.613 ms = fwd 88.116 + bwd 185.854 + opt 69.643 (exposed comm 44.423, recompute 0.000)
+2026-11-24 04:47:18.021 DEBUG [gpua035 r1]   zero1 step  2: 344.339 ms = fwd 88.628 + bwd 186.067 + opt 69.644 (exposed comm 43.862, recompute 0.000)
+2026-11-24 04:47:18.366 DEBUG [gpua035 r1]   zero1 step  3: 344.016 ms = fwd 87.788 + bwd 186.621 + opt 69.607 (exposed comm 44.895, recompute 0.000)
+2026-11-24 04:47:18.712 DEBUG [gpua035 r1]   zero1 step  4: 345.753 ms = fwd 88.843 + bwd 187.231 + opt 69.679 (exposed comm 45.267, recompute 0.000)
+2026-11-24 04:47:19.058 DEBUG [gpua035 r1]   zero1 step  5: 345.370 ms = fwd 87.899 + bwd 187.795 + opt 69.676 (exposed comm 46.354, recompute 0.000)
+2026-11-24 04:47:19.404 DEBUG [gpua035 r1]   zero1 step  6: 344.783 ms = fwd 88.056 + bwd 187.060 + opt 69.667 (exposed comm 45.229, recompute 0.000)
+2026-11-24 04:47:19.749 DEBUG [gpua035 r1]   zero1 step  7: 344.868 ms = fwd 88.566 + bwd 186.678 + opt 69.623 (exposed comm 44.815, recompute 0.000)
+2026-11-24 04:47:20.093 DEBUG [gpua035 r1]   zero1 step  8: 343.236 ms = fwd 87.895 + bwd 185.613 + opt 69.727 (exposed comm 44.412, recompute 0.000)
+2026-11-24 04:47:20.437 DEBUG [gpua035 r1]   zero1 step  9: 342.936 ms = fwd 87.911 + bwd 185.363 + opt 69.662 (exposed comm 45.472, recompute 0.000)
+2026-11-24 04:47:20.440 INFO  [gpua035 r1] === zero2
+2026-11-24 04:47:20.508 INFO  [gpua035 r1]   check zero2 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-24 04:48:21.058 DEBUG [gpua035 r1]   zero2 step  0: 343.539 ms = fwd 87.968 + bwd 185.962 + opt 69.609 (exposed comm 44.497, recompute 0.000)
+2026-11-24 04:48:21.404 DEBUG [gpua035 r1]   zero2 step  1: 344.979 ms = fwd 87.749 + bwd 187.288 + opt 69.942 (exposed comm 45.910, recompute 0.000)
+2026-11-24 04:48:21.750 DEBUG [gpua035 r1]   zero2 step  2: 344.806 ms = fwd 88.247 + bwd 186.559 + opt 70.000 (exposed comm 44.393, recompute 0.000)
+2026-11-24 04:48:22.096 DEBUG [gpua035 r1]   zero2 step  3: 345.107 ms = fwd 87.881 + bwd 187.547 + opt 69.680 (exposed comm 46.397, recompute 0.000)
+2026-11-24 04:48:22.442 DEBUG [gpua035 r1]   zero2 step  4: 345.266 ms = fwd 88.419 + bwd 187.162 + opt 69.685 (exposed comm 45.090, recompute 0.000)
+2026-11-24 04:48:22.787 DEBUG [gpua035 r1]   zero2 step  5: 345.022 ms = fwd 87.994 + bwd 187.308 + opt 69.719 (exposed comm 45.491, recompute 0.000)
+2026-11-24 04:48:23.133 DEBUG [gpua035 r1]   zero2 step  6: 344.468 ms = fwd 88.282 + bwd 186.440 + opt 69.746 (exposed comm 43.661, recompute 0.000)
+2026-11-24 04:48:23.478 DEBUG [gpua035 r1]   zero2 step  7: 344.570 ms = fwd 87.903 + bwd 186.727 + opt 69.939 (exposed comm 45.432, recompute 0.000)
+2026-11-24 04:48:23.823 DEBUG [gpua035 r1]   zero2 step  8: 344.155 ms = fwd 87.658 + bwd 186.923 + opt 69.575 (exposed comm 46.978, recompute 0.000)
+2026-11-24 04:48:24.167 DEBUG [gpua035 r1]   zero2 step  9: 343.152 ms = fwd 87.526 + bwd 185.869 + opt 69.756 (exposed comm 45.920, recompute 0.000)
+2026-11-24 04:48:24.170 INFO  [gpua035 r1] === zero3
+2026-11-24 04:48:24.785 INFO  [gpua035 r1]   check zero3 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-24 04:49:25.386 DEBUG [gpua035 r1]   zero3 step  0: 358.079 ms = fwd 108.465 + bwd 203.371 + opt 46.243 (exposed comm 64.570, recompute 0.000)
+2026-11-24 04:49:25.747 DEBUG [gpua035 r1]   zero3 step  1: 359.573 ms = fwd 109.077 + bwd 204.256 + opt 46.241 (exposed comm 64.299, recompute 0.000)
+2026-11-24 04:49:26.108 DEBUG [gpua035 r1]   zero3 step  2: 359.962 ms = fwd 109.377 + bwd 204.351 + opt 46.234 (exposed comm 64.408, recompute 0.000)
+2026-11-24 04:49:26.469 DEBUG [gpua035 r1]   zero3 step  3: 360.319 ms = fwd 109.006 + bwd 205.098 + opt 46.214 (exposed comm 64.786, recompute 0.000)
+2026-11-24 04:49:26.830 DEBUG [gpua035 r1]   zero3 step  4: 360.041 ms = fwd 109.539 + bwd 204.258 + opt 46.244 (exposed comm 64.872, recompute 0.000)
+2026-11-24 04:49:27.192 DEBUG [gpua035 r1]   zero3 step  5: 361.083 ms = fwd 109.699 + bwd 205.164 + opt 46.219 (exposed comm 65.273, recompute 0.000)
+2026-11-24 04:49:27.553 DEBUG [gpua035 r1]   zero3 step  6: 359.959 ms = fwd 109.334 + bwd 204.380 + opt 46.246 (exposed comm 64.534, recompute 0.000)
+2026-11-24 04:49:27.914 DEBUG [gpua035 r1]   zero3 step  7: 359.894 ms = fwd 109.265 + bwd 204.372 + opt 46.257 (exposed comm 64.898, recompute 0.000)
+2026-11-24 04:49:28.275 DEBUG [gpua035 r1]   zero3 step  8: 359.352 ms = fwd 108.887 + bwd 204.224 + opt 46.241 (exposed comm 64.936, recompute 0.000)
+2026-11-24 04:49:28.635 DEBUG [gpua035 r1]   zero3 step  9: 359.020 ms = fwd 109.045 + bwd 203.727 + opt 46.247 (exposed comm 65.174, recompute 0.000)

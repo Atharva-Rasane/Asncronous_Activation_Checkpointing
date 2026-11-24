@@ -1,0 +1,194 @@
+[
+  {
+    "variant": "zero3",
+    "stage": 3,
+    "prefetch": 0,
+    "recompute": "base",
+    "gathered_buffers_max": 1,
+    "status": "ok",
+    "step_ms": 210.21449661254883,
+    "step_p10": 207.70125198364258,
+    "step_p90": 213.1706886291504,
+    "forward_ms": 68.59235954284668,
+    "backward_ms": 125.58730506896973,
+    "optimizer_ms": 16.003504276275635,
+    "comm_ms": 25.063759997487068,
+    "recompute_ms": 0.0,
+    "peak_mib": 10472.12548828125,
+    "bytes_per_param": {
+      "params": 0.5,
+      "grads": 0.5,
+      "optimizer": 3.0
+    },
+    "activations_mib": 6976.0,
+    "comm_x_model": {
+      "all_gather": 2.0,
+      "reduce_scatter": 1.0
+    },
+    "loss": 167.33587646484375,
+    "loss_first": 1.2599868774414062,
+    "lr": 0.0001220703125,
+    "check": {
+      "ok": true,
+      "worst_rel_err": 3.5167232681487803e-07,
+      "ranks": [
+        {
+          "rank": 0,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 1,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 2,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 3,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "variant": "zero3+prefetch1",
+    "stage": 3,
+    "prefetch": 1,
+    "recompute": "base",
+    "gathered_buffers_max": 2,
+    "status": "ok",
+    "step_ms": 202.27872371673584,
+    "step_p10": 199.7022705078125,
+    "step_p90": 204.53722190856934,
+    "forward_ms": 65.8829517364502,
+    "backward_ms": 120.52974319458008,
+    "optimizer_ms": 16.02616786956787,
+    "comm_ms": 9.309871996636502,
+    "recompute_ms": 0.0,
+    "peak_mib": 10536.12548828125,
+    "bytes_per_param": {
+      "params": 0.5,
+      "grads": 0.5,
+      "optimizer": 3.0
+    },
+    "activations_mib": 6976.0,
+    "comm_x_model": {
+      "all_gather": 2.0,
+      "reduce_scatter": 1.0
+    },
+    "loss": 167.33587646484375,
+    "loss_first": 1.2599868774414062,
+    "lr": 0.0001220703125,
+    "check": {
+      "ok": true,
+      "worst_rel_err": 3.5167232681487803e-07,
+      "ranks": [
+        {
+          "rank": 0,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 1,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 2,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 3,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "variant": "zero3+prefetch2",
+    "stage": 3,
+    "prefetch": 2,
+    "recompute": "base",
+    "gathered_buffers_max": 3,
+    "status": "ok",
+    "step_ms": 202.8838701248169,
+    "step_p10": 199.9478359222412,
+    "step_p90": 204.8522891998291,
+    "forward_ms": 66.05196952819824,
+    "backward_ms": 120.65883255004883,
+    "optimizer_ms": 16.027456283569336,
+    "comm_ms": 9.093463982222602,
+    "recompute_ms": 0.0,
+    "peak_mib": 10600.12548828125,
+    "bytes_per_param": {
+      "params": 0.5,
+      "grads": 0.5,
+      "optimizer": 3.0
+    },
+    "activations_mib": 6976.0,
+    "comm_x_model": {
+      "all_gather": 2.0,
+      "reduce_scatter": 1.0
+    },
+    "loss": 167.33587646484375,
+    "loss_first": 1.2599868774414062,
+    "lr": 0.0001220703125,
+    "check": {
+      "ok": true,
+      "worst_rel_err": 3.5167232681487803e-07,
+      "ranks": [
+        {
+          "rank": 0,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 1,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 2,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 3,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        }
+      ]
+    }
+  }
+]

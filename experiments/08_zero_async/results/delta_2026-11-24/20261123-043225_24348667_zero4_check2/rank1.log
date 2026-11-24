@@ -1,0 +1,20 @@
+2026-11-23 04:32:26.071 INFO  [gpua049 r1] === zero0
+2026-11-23 04:32:26.847 INFO  [gpua049 r1]   check zero0 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.2e-07 (rank 0 block 4), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-23 04:32:29.700 DEBUG [gpua049 r1]   zero0 step  0: 30.914 ms = fwd 6.958 + bwd 15.827 + opt 8.129 (exposed comm 2.815, recompute 0.000)
+2026-11-23 04:32:29.732 DEBUG [gpua049 r1]   zero0 step  1: 30.845 ms = fwd 6.969 + bwd 15.746 + opt 8.130 (exposed comm 2.754, recompute 0.000)
+2026-11-23 04:32:29.763 DEBUG [gpua049 r1]   zero0 step  2: 30.787 ms = fwd 6.966 + bwd 15.711 + opt 8.110 (exposed comm 2.708, recompute 0.000)
+2026-11-23 04:32:29.765 INFO  [gpua049 r1] === zero1
+2026-11-23 04:32:29.830 INFO  [gpua049 r1]   check zero1 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-23 04:32:32.535 DEBUG [gpua049 r1]   zero1 step  0: 24.858 ms = fwd 6.966 + bwd 14.487 + opt 3.405 (exposed comm 3.478, recompute 0.000)
+2026-11-23 04:32:32.561 DEBUG [gpua049 r1]   zero1 step  1: 24.876 ms = fwd 6.968 + bwd 14.517 + opt 3.391 (exposed comm 3.502, recompute 0.000)
+2026-11-23 04:32:32.586 DEBUG [gpua049 r1]   zero1 step  2: 24.921 ms = fwd 6.963 + bwd 14.564 + opt 3.394 (exposed comm 3.544, recompute 0.000)
+2026-11-23 04:32:32.590 INFO  [gpua049 r1] === zero2
+2026-11-23 04:32:32.649 INFO  [gpua049 r1]   check zero2 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-23 04:32:35.317 DEBUG [gpua049 r1]   zero2 step  0: 24.859 ms = fwd 6.961 + bwd 14.509 + opt 3.389 (exposed comm 3.494, recompute 0.000)
+2026-11-23 04:32:35.342 DEBUG [gpua049 r1]   zero2 step  1: 24.870 ms = fwd 6.965 + bwd 14.513 + opt 3.392 (exposed comm 3.498, recompute 0.000)
+2026-11-23 04:32:35.367 DEBUG [gpua049 r1]   zero2 step  2: 24.842 ms = fwd 6.962 + bwd 14.502 + opt 3.378 (exposed comm 3.470, recompute 0.000)
+2026-11-23 04:32:35.369 INFO  [gpua049 r1] === zero3
+2026-11-23 04:32:35.783 INFO  [gpua049 r1]   check zero3 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-23 04:32:38.406 DEBUG [gpua049 r1]   zero3 step  0: 26.569 ms = fwd 8.795 + bwd 16.150 + opt 1.624 (exposed comm 4.997, recompute 0.000)
+2026-11-23 04:32:38.433 DEBUG [gpua049 r1]   zero3 step  1: 26.613 ms = fwd 8.862 + bwd 16.133 + opt 1.618 (exposed comm 5.057, recompute 0.000)
+2026-11-23 04:32:38.460 DEBUG [gpua049 r1]   zero3 step  2: 26.572 ms = fwd 8.803 + bwd 16.153 + opt 1.615 (exposed comm 5.025, recompute 0.000)

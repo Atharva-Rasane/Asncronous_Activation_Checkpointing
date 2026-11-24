@@ -1,10 +1,34 @@
 # 08 findings: ZeRO stages, weight prefetch and async recompute on 4 × A100 (NCSA Delta)
 
+## Summary (batch 2, 4 repeat jobs, 95% CIs)
+
+On ZeRO-3 with 4 × A100 and an 805M-parameter model, **async activation recompute and ZeRO-3 weight prefetch
+do not combine**. Each helps alone; together, async recompute turns from a gain into a loss, and the deeper
+the prefetch, the larger the loss:
+
+| prefetch depth | async recompute vs sync recompute (paired per job) | exposed communication, async |
+| --- | --- | ---: |
+| 0 (gather on demand) | **−1.79% ± 0.26%** (async faster) | 21.1 ms (sync: 25.7) |
+| 1 block ahead | **+0.46% ± 0.27%** (async slower) | 13.6 ms (sync: 9.5) |
+| 2 blocks ahead | **+2.24% ± 0.22%** (async slower) | 26.4 ms (sync: 9.4) |
+
+With 2 blocks of prefetch, async recompute brings exposed communication back to where it was **without any
+prefetch** (26.4 vs 25.1 ms): the overlap prefetch had won is lost. The likely mechanism is competition for SMs
+between recompute kernels (recovery stream) and NCCL's all-gather kernels (NCCL's stream), which delays the
+gathers that backward then waits for. **This is a hypothesis; the Nsight trace that would confirm it has not
+been taken yet.**
+
+Also measured: prefetching 1 block ahead makes ZeRO-3 3.55% ± 0.30% faster (exposed communication 25 → 9.5 ms);
+2 blocks ahead adds nothing. Checkpointing every other block saves 2.8 GiB of activations per GPU (6976 →
+4160 MiB) and costs ~19 ms of recompute (+9.4% with prefetch 1, sync).
+
+Full table: [`delta_2026-11-24/combo_aggregate.md`](delta_2026-11-24/combo_aggregate.md).
+
 Raw data: one folder per SLURM job in [`delta_2026-11-18/`](delta_2026-11-18/) (`bench.log`, `rank*.log`,
 `env.json`, `samples.jsonl`, `summary.*`, `slurm.out`). One node, 4 × A100-SXM4-40GB, NCCL, bf16 compute with
 fp32 master weights and fp32 Adam. `medium` = 24 blocks, width 2048 (805M parameters), 8192 tokens per GPU.
 
-## Batch 1 (2026-11-18, code `2fbc926`): valid for memory and communication, provisional for time
+## Batch 1 (2026-11-18, code `2fbc926`): times later reproduced by batch 2
 
 **Problem found afterwards: the training loss diverged to infinity in every real-size run** (the small check
 job was finite). The default Adam learning rate 1e-3 is too large at width 2048: Adam moves every weight by
@@ -14,8 +38,8 @@ correctness check did not catch it because it runs at width ≤ 128, where 1e-3 
 
 What this does and does not affect:
 - **Memory and communication volume are unaffected** (they depend on shapes, not values).
-- **Times are probably unaffected** (GPU arithmetic and NCCL run at the same speed on inf/NaN), but this is not
-  verified, so batch 1 timings are provisional until batch 2 reproduces them.
+- **Times were unaffected**: batch 2, with finite losses, reproduced them (zero3 + async − sync: −3.8 / +0.6 /
+  +5.4 ms for prefetch 0 / 1 / 2 in batch 1, −4.1 / +1.0 / +5.0 ms in batch 2).
 
 Fixed: default `lr = 0.25 / width` (≈1e-3 at width 256, 1.2e-4 at 2048), and a variant whose loss becomes
 non-finite is now marked `diverged` instead of timed.
@@ -59,8 +83,29 @@ prefetch overlaps communication with backward, the recompute kernels and the NCC
 SMs, and async recompute stops helping or hurts. **Not established:** the same zero3 baseline varied by ~1.5%
 between jobs (204.7 / 206.8 / 207.6 ms), comparable to these differences.
 
-## Batch 2: repeats with the fixed learning rate
+## Batch 2 (2026-11-23/24, code `16a2825`)
 
-Submitted: `combo` × 4 repeat jobs with shuffled variant order (`--shuffle <seed>`), plus `medium`, `large` and
-`prefetch` once more. Analysis: `aggregate.py` (mean over jobs ± 95% CI, paired per job). Results will be
-added here.
+Raw data: [`delta_2026-11-24/`](delta_2026-11-24/). Jobs: check `24348667`, combo repeats `24348668`–`24348671`
+(`--shuffle 1..4`, so each ran the 9 variants in a different order, on different nodes), medium `24348672`,
+large `24348673`, prefetch `24348674`. Default lr is now `0.25 / width` (1.2e-4 at width 2048).
+
+- Every correctness check passed (weights within 3.5e-7 of single-process training, every rank, every variant).
+- Memory, communication volume and the stage-0 out-of-memory at 2.4B parameters reproduced exactly.
+- Times reproduced batch 1 within ~2% (this batch's nodes ran ~2% slower overall: zero3 210.6 vs 206.8 ms).
+- Repeat spread is small: ±1.6–2.0 ms (95% CI) on ~200 ms steps; paired differences ±0.2–0.6 ms.
+
+### Known issue: the loss still rises during the timed steps
+
+The losses are finite now, but at width 2048 with 24 blocks the loss grows from 1.26 to ~170 over 23 steps:
+`0.25 / width` is still too large for 24 blocks (on CPU, 4 blocks at width 2048 trained fine with 1e-4). This
+does not affect step time (the GPU does the same work for any finite values, and batch 1 with infinite losses
+gave the same times), but the "training" is not a meaningful optimization. To fix: also scale the default lr by
+depth, and check on a small GPU job that the loss decreases.
+
+## Next
+
+1. Nsight Systems trace of `zero3+prefetch2+async` vs `zero3+prefetch2+sync` (`nsys profile` with NVTX
+   ranges) to see whether recompute kernels actually delay the NCCL all-gathers.
+2. Ways to make them cooperate: give the NCCL/compute stream priority over recompute, limit recompute to
+   phases where no gather is in flight, or cap recompute's SM share.
+3. A second model size, to see whether the crossover depends on the compute-to-communication ratio.

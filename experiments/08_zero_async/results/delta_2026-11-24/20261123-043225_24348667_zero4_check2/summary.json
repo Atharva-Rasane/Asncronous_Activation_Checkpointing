@@ -1,0 +1,257 @@
+[
+  {
+    "variant": "zero0",
+    "stage": 0,
+    "prefetch": 0,
+    "recompute": "base",
+    "gathered_buffers_max": 0,
+    "status": "ok",
+    "step_ms": 30.870399475097656,
+    "step_p10": 30.833119869232178,
+    "step_p90": 30.94831943511963,
+    "forward_ms": 6.9792799949646,
+    "backward_ms": 15.759647846221924,
+    "optimizer_ms": 8.129071712493896,
+    "comm_ms": 2.717663988471031,
+    "recompute_ms": 0.0,
+    "peak_mib": 2544.12548828125,
+    "bytes_per_param": {
+      "params": 2.0,
+      "grads": 2.0,
+      "optimizer": 12.0
+    },
+    "activations_mib": 880.0,
+    "comm_x_model": {
+      "all_reduce": 1.0
+    },
+    "loss": 0.6909186840057373,
+    "loss_first": 0.8105882406234741,
+    "lr": 0.000244140625,
+    "check": {
+      "ok": true,
+      "worst_rel_err": 3.246545645652077e-07,
+      "ranks": [
+        {
+          "rank": 0,
+          "ok": true,
+          "err": 3.246545645652077e-07,
+          "block": 4,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 1,
+          "ok": true,
+          "err": 3.246545645652077e-07,
+          "block": 4,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 2,
+          "ok": true,
+          "err": 3.246545645652077e-07,
+          "block": 4,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 3,
+          "ok": true,
+          "err": 3.246545645652077e-07,
+          "block": 4,
+          "loss_err": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "variant": "zero1",
+    "stage": 1,
+    "prefetch": 0,
+    "recompute": "base",
+    "gathered_buffers_max": 0,
+    "status": "ok",
+    "step_ms": 24.923648357391357,
+    "step_p10": 24.921087980270386,
+    "step_p90": 25.217888593673706,
+    "forward_ms": 6.981967926025391,
+    "backward_ms": 14.508848190307617,
+    "optimizer_ms": 3.3949919939041138,
+    "comm_ms": 3.4454080015420914,
+    "recompute_ms": 0.0,
+    "peak_mib": 1648.12548828125,
+    "bytes_per_param": {
+      "params": 2.0,
+      "grads": 2.0,
+      "optimizer": 3.0
+    },
+    "activations_mib": 880.0,
+    "comm_x_model": {
+      "reduce_scatter": 1.0,
+      "all_gather": 1.0
+    },
+    "loss": 0.6909005045890808,
+    "loss_first": 0.8105832934379578,
+    "lr": 0.000244140625,
+    "check": {
+      "ok": true,
+      "worst_rel_err": 3.5167232681487803e-07,
+      "ranks": [
+        {
+          "rank": 0,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 1,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 2,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 3,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "variant": "zero2",
+    "stage": 2,
+    "prefetch": 0,
+    "recompute": "base",
+    "gathered_buffers_max": 0,
+    "status": "ok",
+    "step_ms": 24.859584093093872,
+    "step_p10": 24.84710383415222,
+    "step_p90": 24.87939190864563,
+    "forward_ms": 6.977648019790649,
+    "backward_ms": 14.493855953216553,
+    "optimizer_ms": 3.3874399662017822,
+    "comm_ms": 3.4407999962568283,
+    "recompute_ms": 0.0,
+    "peak_mib": 1504.12548828125,
+    "bytes_per_param": {
+      "params": 2.0,
+      "grads": 0.5,
+      "optimizer": 3.0
+    },
+    "activations_mib": 880.0,
+    "comm_x_model": {
+      "reduce_scatter": 1.0,
+      "all_gather": 1.0
+    },
+    "loss": 0.6909005045890808,
+    "loss_first": 0.8105832934379578,
+    "lr": 0.000244140625,
+    "check": {
+      "ok": true,
+      "worst_rel_err": 3.5167232681487803e-07,
+      "ranks": [
+        {
+          "rank": 0,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 1,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 2,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 3,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "variant": "zero3",
+    "stage": 3,
+    "prefetch": 0,
+    "recompute": "base",
+    "gathered_buffers_max": 1,
+    "status": "ok",
+    "step_ms": 26.594239950180054,
+    "step_p10": 26.57958436012268,
+    "step_p90": 26.628319144248962,
+    "forward_ms": 8.802688121795654,
+    "backward_ms": 16.146672248840332,
+    "optimizer_ms": 1.6265599727630615,
+    "comm_ms": 4.986335970461369,
+    "recompute_ms": 0.0,
+    "peak_mib": 1376.12548828125,
+    "bytes_per_param": {
+      "params": 0.5,
+      "grads": 0.5,
+      "optimizer": 3.0
+    },
+    "activations_mib": 880.0,
+    "comm_x_model": {
+      "all_gather": 2.0,
+      "reduce_scatter": 1.0
+    },
+    "loss": 0.6909005045890808,
+    "loss_first": 0.8105832934379578,
+    "lr": 0.000244140625,
+    "check": {
+      "ok": true,
+      "worst_rel_err": 3.5167232681487803e-07,
+      "ranks": [
+        {
+          "rank": 0,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 1,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 2,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        },
+        {
+          "rank": 3,
+          "ok": true,
+          "err": 3.5167232681487803e-07,
+          "block": 3,
+          "loss_err": 0.0
+        }
+      ]
+    }
+  }
+]
