@@ -1,0 +1,64 @@
+[
+  {
+    "variant": "zero3+prefetch2+sync",
+    "stage": 3,
+    "prefetch": 2,
+    "recompute": "sync",
+    "gathered_buffers_max": 3,
+    "status": "ok",
+    "step_ms": 224.72441291809082,
+    "step_p10": 223.28217124938965,
+    "step_p90": 226.89120483398438,
+    "forward_ms": 67.13183975219727,
+    "backward_ms": 141.53285217285156,
+    "optimizer_ms": 16.191296577453613,
+    "comm_ms": 9.145199984661303,
+    "recompute_ms": 19.851679921150208,
+    "peak_mib": 7784.12548828125,
+    "bytes_per_param": {
+      "params": 0.5,
+      "grads": 0.5,
+      "optimizer": 3.0
+    },
+    "activations_mib": 4160.0,
+    "comm_x_model": {
+      "all_gather": 2.0,
+      "reduce_scatter": 1.0
+    },
+    "loss": 0.7708156108856201,
+    "loss_first": 6.856466770172119,
+    "lr": 0.0001220703125,
+    "check": null
+  },
+  {
+    "variant": "zero3+prefetch2+async",
+    "stage": 3,
+    "prefetch": 2,
+    "recompute": "async",
+    "gathered_buffers_max": 6,
+    "status": "ok",
+    "step_ms": 229.98070526123047,
+    "step_p10": 229.69994163513184,
+    "step_p90": 231.29779624938965,
+    "forward_ms": 67.15009689331055,
+    "backward_ms": 146.99715423583984,
+    "optimizer_ms": 16.169647216796875,
+    "comm_ms": 27.223439933615737,
+    "recompute_ms": 0.03751999873202294,
+    "peak_mib": 8240.25048828125,
+    "bytes_per_param": {
+      "params": 0.5,
+      "grads": 0.5,
+      "optimizer": 3.0
+    },
+    "activations_mib": 4416.0,
+    "comm_x_model": {
+      "all_gather": 2.0,
+      "reduce_scatter": 1.0
+    },
+    "loss": 0.7708156108856201,
+    "loss_first": 6.856466770172119,
+    "lr": 0.0001220703125,
+    "check": null
+  }
+]

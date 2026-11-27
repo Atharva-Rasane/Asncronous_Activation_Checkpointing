@@ -1,0 +1,12 @@
+2026-11-25 22:11:50.366 INFO  [gpua035 r3] === zero3+prefetch2+sync
+2026-11-25 22:12:13.103 DEBUG [gpua035 r3]   zero3+prefetch2+sync step  0: 223.471 ms = fwd 67.139 + bwd 140.139 + opt 16.193 (exposed comm 8.783, recompute 19.739)
+2026-11-25 22:12:13.328 DEBUG [gpua035 r3]   zero3+prefetch2+sync step  1: 223.282 ms = fwd 66.064 + bwd 141.005 + opt 16.213 (exposed comm 8.182, recompute 19.858)
+2026-11-25 22:12:13.554 DEBUG [gpua035 r3]   zero3+prefetch2+sync step  2: 224.724 ms = fwd 66.903 + bwd 141.614 + opt 16.208 (exposed comm 8.644, recompute 19.962)
+2026-11-25 22:12:13.782 DEBUG [gpua035 r3]   zero3+prefetch2+sync step  3: 226.583 ms = fwd 68.848 + bwd 141.536 + opt 16.199 (exposed comm 8.319, recompute 20.003)
+2026-11-25 22:12:14.009 DEBUG [gpua035 r3]   zero3+prefetch2+sync step  4: 225.041 ms = fwd 67.362 + bwd 141.496 + opt 16.183 (exposed comm 8.460, recompute 19.939)
+2026-11-25 22:12:14.013 INFO  [gpua035 r3] === zero3+prefetch2+async
+2026-11-25 22:12:34.946 DEBUG [gpua035 r3]   zero3+prefetch2+async step  0: 229.700 ms = fwd 66.691 + bwd 146.828 + opt 16.181 (exposed comm 24.825, recompute 0.038)
+2026-11-25 22:12:35.179 DEBUG [gpua035 r3]   zero3+prefetch2+async step  1: 230.632 ms = fwd 67.415 + bwd 147.065 + opt 16.152 (exposed comm 23.671, recompute 0.038)
+2026-11-25 22:12:35.410 DEBUG [gpua035 r3]   zero3+prefetch2+async step  2: 229.794 ms = fwd 67.113 + bwd 146.477 + opt 16.204 (exposed comm 25.850, recompute 0.038)
+2026-11-25 22:12:35.641 DEBUG [gpua035 r3]   zero3+prefetch2+async step  3: 229.883 ms = fwd 66.794 + bwd 146.839 + opt 16.251 (exposed comm 26.324, recompute 0.037)
+2026-11-25 22:12:35.873 DEBUG [gpua035 r3]   zero3+prefetch2+async step  4: 231.298 ms = fwd 67.298 + bwd 147.836 + opt 16.164 (exposed comm 27.923, recompute 0.037)

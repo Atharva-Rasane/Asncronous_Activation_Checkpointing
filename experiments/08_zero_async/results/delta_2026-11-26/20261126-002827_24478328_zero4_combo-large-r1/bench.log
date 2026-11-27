@@ -1,0 +1,159 @@
+2026-11-26 00:28:28.617 INFO  [gpua044 r0] run directory /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261126-002827_24478328_zero4_combo-large-r1
+2026-11-26 00:28:28.618 INFO  [gpua044 r0] 4 ranks on gpua044 | NVIDIA A100-SXM4-40GB | torch 2.14.1+cu126 (CUDA 12.6, NCCL 2.29.3) | git db664b1bfe on zero-async | SLURM job 24478328
+2026-11-26 00:28:28.618 INFO  [gpua044 r0] model L32 C3072: 2,415,919,104 parameters; 4096 tokens per rank (16384 global); dtype bf16; checkpoint even; slots 2; recovery priority equal; warmup 2, rounds 10
+2026-11-26 00:28:28.618 INFO  [gpua044 r0] 9 variants: zero3+prefetch1+async, zero3+prefetch2, zero3+prefetch2+sync, zero3+prefetch1+sync, zero3+prefetch1, zero3, zero3+prefetch2+async, zero3+sync, zero3+async
+2026-11-26 00:28:28.618 DEBUG [gpua044 r0] GPU topology:
+[4mGPU0	GPU1	GPU2	GPU3	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV4	NV4	NV4	48-51	3		N/A
+GPU1	NV4	 X 	NV4	NV4	32-35	2		N/A
+GPU2	NV4	NV4	 X 	NV4	16-19	1		N/A
+GPU3	NV4	NV4	NV4	 X 	0-3	0		N/A
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+2026-11-26 00:28:28.620 INFO  [gpua044 r0] === zero3+prefetch1+async
+2026-11-26 00:28:29.600 INFO  [gpua044 r0]   check zero3+prefetch1+async (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-26 00:29:29.899 DEBUG [gpua044 r0]   zero3+prefetch1+async step  0: 366.023 ms = fwd 97.032 + bwd 222.738 + opt 46.254 (exposed comm 35.559, recompute 0.051)
+2026-11-26 00:29:30.269 DEBUG [gpua044 r0]   zero3+prefetch1+async step  1: 368.035 ms = fwd 98.180 + bwd 223.619 + opt 46.236 (exposed comm 36.167, recompute 0.051)
+2026-11-26 00:29:30.639 DEBUG [gpua044 r0]   zero3+prefetch1+async step  2: 368.614 ms = fwd 96.748 + bwd 225.621 + opt 46.245 (exposed comm 38.177, recompute 0.050)
+2026-11-26 00:29:31.008 DEBUG [gpua044 r0]   zero3+prefetch1+async step  3: 368.263 ms = fwd 97.083 + bwd 224.915 + opt 46.264 (exposed comm 35.828, recompute 0.050)
+2026-11-26 00:29:31.377 DEBUG [gpua044 r0]   zero3+prefetch1+async step  4: 367.895 ms = fwd 97.086 + bwd 224.559 + opt 46.249 (exposed comm 35.599, recompute 0.050)
+2026-11-26 00:29:31.748 DEBUG [gpua044 r0]   zero3+prefetch1+async step  5: 369.480 ms = fwd 97.286 + bwd 225.926 + opt 46.267 (exposed comm 36.910, recompute 0.051)
+2026-11-26 00:29:32.117 DEBUG [gpua044 r0]   zero3+prefetch1+async step  6: 368.027 ms = fwd 97.059 + bwd 224.708 + opt 46.260 (exposed comm 36.215, recompute 0.051)
+2026-11-26 00:29:32.486 DEBUG [gpua044 r0]   zero3+prefetch1+async step  7: 368.175 ms = fwd 96.867 + bwd 224.942 + opt 46.366 (exposed comm 35.884, recompute 0.051)
+2026-11-26 00:29:32.853 DEBUG [gpua044 r0]   zero3+prefetch1+async step  8: 366.852 ms = fwd 97.102 + bwd 223.482 + opt 46.267 (exposed comm 35.732, recompute 0.051)
+2026-11-26 00:29:33.220 DEBUG [gpua044 r0]   zero3+prefetch1+async step  9: 365.951 ms = fwd 96.641 + bwd 223.065 + opt 46.245 (exposed comm 35.039, recompute 0.050)
+2026-11-26 00:29:33.224 INFO  [gpua044 r0]   step 368.23 ms (p10 366.01, p90 369.57) = fwd 97.11 + bwd 224.59 + opt 46.26; exposed comm 35.22 ms, exposed recompute 0.05 ms; loss 25.11 -> 15.12
+2026-11-26 00:29:33.224 INFO  [gpua044 r0]   memory: peak 14592 MiB/GPU, state 4.00 B/param, activations 4272.0 MiB, up to 5 gathered block(s) at once
+2026-11-26 00:29:33.230 INFO  [gpua044 r0] === zero3+prefetch2
+2026-11-26 00:29:33.295 INFO  [gpua044 r0]   check zero3+prefetch2 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-26 00:30:33.469 DEBUG [gpua044 r0]   zero3+prefetch2 step  0: 336.012 ms = fwd 97.334 + bwd 192.423 + opt 46.255 (exposed comm 24.995, recompute 0.000)
+2026-11-26 00:30:33.807 DEBUG [gpua044 r0]   zero3+prefetch2 step  1: 336.467 ms = fwd 97.087 + bwd 193.109 + opt 46.271 (exposed comm 24.459, recompute 0.000)
+2026-11-26 00:30:34.144 DEBUG [gpua044 r0]   zero3+prefetch2 step  2: 336.289 ms = fwd 97.314 + bwd 192.708 + opt 46.267 (exposed comm 22.373, recompute 0.000)
+2026-11-26 00:30:34.482 DEBUG [gpua044 r0]   zero3+prefetch2 step  3: 336.345 ms = fwd 97.165 + bwd 192.908 + opt 46.271 (exposed comm 24.212, recompute 0.000)
+2026-11-26 00:30:34.820 DEBUG [gpua044 r0]   zero3+prefetch2 step  4: 337.177 ms = fwd 97.559 + bwd 193.361 + opt 46.257 (exposed comm 23.459, recompute 0.000)
+2026-11-26 00:30:35.158 DEBUG [gpua044 r0]   zero3+prefetch2 step  5: 336.630 ms = fwd 96.909 + bwd 193.446 + opt 46.275 (exposed comm 23.229, recompute 0.000)
+2026-11-26 00:30:35.495 DEBUG [gpua044 r0]   zero3+prefetch2 step  6: 336.423 ms = fwd 96.537 + bwd 193.625 + opt 46.262 (exposed comm 23.659, recompute 0.000)
+2026-11-26 00:30:35.833 DEBUG [gpua044 r0]   zero3+prefetch2 step  7: 337.097 ms = fwd 97.959 + bwd 192.888 + opt 46.250 (exposed comm 22.674, recompute 0.000)
+2026-11-26 00:30:36.171 DEBUG [gpua044 r0]   zero3+prefetch2 step  8: 336.437 ms = fwd 97.217 + bwd 192.958 + opt 46.262 (exposed comm 23.393, recompute 0.000)
+2026-11-26 00:30:36.507 DEBUG [gpua044 r0]   zero3+prefetch2 step  9: 334.656 ms = fwd 96.462 + bwd 191.936 + opt 46.257 (exposed comm 22.749, recompute 0.000)
+2026-11-26 00:30:36.510 INFO  [gpua044 r0]   step 336.60 ms (p10 334.71, p90 337.50) = fwd 97.21 + bwd 192.98 + opt 46.26; exposed comm 22.76 ms, exposed recompute 0.00 ms; loss 25.11 -> 15.12
+2026-11-26 00:30:36.510 INFO  [gpua044 r0]   memory: peak 16992 MiB/GPU, state 4.00 B/param, activations 6960.0 MiB, up to 3 gathered block(s) at once
+2026-11-26 00:30:36.516 INFO  [gpua044 r0] === zero3+prefetch2+sync
+2026-11-26 00:30:36.577 INFO  [gpua044 r0]   check zero3+prefetch2+sync (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-26 00:31:37.158 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  0: 361.346 ms = fwd 97.044 + bwd 218.032 + opt 46.270 (exposed comm 22.940, recompute 27.186)
+2026-11-26 00:31:37.522 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  1: 363.166 ms = fwd 97.164 + bwd 219.764 + opt 46.239 (exposed comm 24.229, recompute 27.235)
+2026-11-26 00:31:37.887 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  2: 363.316 ms = fwd 97.963 + bwd 219.095 + opt 46.258 (exposed comm 22.909, recompute 27.402)
+2026-11-26 00:31:38.252 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  3: 363.810 ms = fwd 97.413 + bwd 220.160 + opt 46.237 (exposed comm 23.369, recompute 27.405)
+2026-11-26 00:31:38.617 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  4: 364.327 ms = fwd 97.545 + bwd 220.523 + opt 46.259 (exposed comm 23.469, recompute 27.390)
+2026-11-26 00:31:38.983 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  5: 364.237 ms = fwd 97.736 + bwd 220.236 + opt 46.265 (exposed comm 24.124, recompute 27.366)
+2026-11-26 00:31:39.348 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  6: 364.622 ms = fwd 97.533 + bwd 220.833 + opt 46.257 (exposed comm 24.661, recompute 27.440)
+2026-11-26 00:31:39.713 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  7: 363.872 ms = fwd 97.610 + bwd 219.985 + opt 46.277 (exposed comm 22.673, recompute 27.460)
+2026-11-26 00:31:40.076 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  8: 362.083 ms = fwd 96.602 + bwd 219.240 + opt 46.242 (exposed comm 22.426, recompute 27.348)
+2026-11-26 00:31:40.439 DEBUG [gpua044 r0]   zero3+prefetch2+sync step  9: 361.175 ms = fwd 96.649 + bwd 218.283 + opt 46.243 (exposed comm 22.266, recompute 27.267)
+2026-11-26 00:31:40.442 INFO  [gpua044 r0]   step 363.61 ms (p10 361.24, p90 364.70) = fwd 97.51 + bwd 219.79 + opt 46.26; exposed comm 22.23 ms, exposed recompute 27.44 ms; loss 25.11 -> 15.12
+2026-11-26 00:31:40.442 INFO  [gpua044 r0]   memory: peak 14112 MiB/GPU, state 4.00 B/param, activations 4080.0 MiB, up to 3 gathered block(s) at once
+2026-11-26 00:31:40.447 INFO  [gpua044 r0] === zero3+prefetch1+sync
+2026-11-26 00:31:40.517 INFO  [gpua044 r0]   check zero3+prefetch1+sync (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-26 00:32:41.122 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  0: 361.570 ms = fwd 96.676 + bwd 218.611 + opt 46.283 (exposed comm 24.042, recompute 27.115)
+2026-11-26 00:32:41.488 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  1: 364.532 ms = fwd 97.611 + bwd 220.630 + opt 46.291 (exposed comm 24.731, recompute 27.309)
+2026-11-26 00:32:41.853 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  2: 364.069 ms = fwd 97.436 + bwd 220.377 + opt 46.256 (exposed comm 24.616, recompute 27.380)
+2026-11-26 00:32:42.217 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  3: 363.134 ms = fwd 96.719 + bwd 220.158 + opt 46.258 (exposed comm 23.750, recompute 27.331)
+2026-11-26 00:32:42.582 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  4: 364.119 ms = fwd 96.968 + bwd 220.885 + opt 46.267 (exposed comm 24.136, recompute 27.423)
+2026-11-26 00:32:42.948 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  5: 364.360 ms = fwd 97.324 + bwd 220.743 + opt 46.294 (exposed comm 23.703, recompute 27.467)
+2026-11-26 00:32:43.313 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  6: 363.960 ms = fwd 96.817 + bwd 220.861 + opt 46.282 (exposed comm 23.278, recompute 27.511)
+2026-11-26 00:32:43.678 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  7: 363.494 ms = fwd 97.293 + bwd 219.935 + opt 46.266 (exposed comm 24.175, recompute 27.276)
+2026-11-26 00:32:44.042 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  8: 363.265 ms = fwd 96.488 + bwd 220.535 + opt 46.242 (exposed comm 23.186, recompute 27.474)
+2026-11-26 00:32:44.405 DEBUG [gpua044 r0]   zero3+prefetch1+sync step  9: 361.520 ms = fwd 96.893 + bwd 218.375 + opt 46.252 (exposed comm 23.002, recompute 27.248)
+2026-11-26 00:32:44.407 INFO  [gpua044 r0]   step 363.90 ms (p10 361.52, p90 364.56) = fwd 97.13 + bwd 220.37 + opt 46.26; exposed comm 22.43 ms, exposed recompute 27.48 ms; loss 25.11 -> 15.12
+2026-11-26 00:32:44.407 INFO  [gpua044 r0]   memory: peak 13968 MiB/GPU, state 4.00 B/param, activations 4080.0 MiB, up to 2 gathered block(s) at once
+2026-11-26 00:32:44.413 INFO  [gpua044 r0] === zero3+prefetch1
+2026-11-26 00:32:44.491 INFO  [gpua044 r0]   check zero3+prefetch1 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-26 00:33:44.805 DEBUG [gpua044 r0]   zero3+prefetch1 step  0: 334.557 ms = fwd 96.609 + bwd 191.700 + opt 46.248 (exposed comm 22.770, recompute 0.000)
+2026-11-26 00:33:45.142 DEBUG [gpua044 r0]   zero3+prefetch1 step  1: 335.918 ms = fwd 97.288 + bwd 192.357 + opt 46.273 (exposed comm 24.144, recompute 0.000)
+2026-11-26 00:33:45.480 DEBUG [gpua044 r0]   zero3+prefetch1 step  2: 336.466 ms = fwd 97.063 + bwd 193.154 + opt 46.249 (exposed comm 23.509, recompute 0.000)
+2026-11-26 00:33:45.817 DEBUG [gpua044 r0]   zero3+prefetch1 step  3: 336.245 ms = fwd 96.820 + bwd 193.165 + opt 46.260 (exposed comm 23.329, recompute 0.000)
+2026-11-26 00:33:46.155 DEBUG [gpua044 r0]   zero3+prefetch1 step  4: 337.474 ms = fwd 97.470 + bwd 193.690 + opt 46.314 (exposed comm 23.870, recompute 0.000)
+2026-11-26 00:33:46.493 DEBUG [gpua044 r0]   zero3+prefetch1 step  5: 337.101 ms = fwd 97.164 + bwd 193.658 + opt 46.279 (exposed comm 25.088, recompute 0.000)
+2026-11-26 00:33:46.831 DEBUG [gpua044 r0]   zero3+prefetch1 step  6: 336.751 ms = fwd 97.308 + bwd 193.185 + opt 46.258 (exposed comm 23.040, recompute 0.000)
+2026-11-26 00:33:47.168 DEBUG [gpua044 r0]   zero3+prefetch1 step  7: 335.888 ms = fwd 96.696 + bwd 192.928 + opt 46.264 (exposed comm 24.136, recompute 0.000)
+2026-11-26 00:33:47.505 DEBUG [gpua044 r0]   zero3+prefetch1 step  8: 335.753 ms = fwd 96.949 + bwd 192.573 + opt 46.231 (exposed comm 23.194, recompute 0.000)
+2026-11-26 00:33:47.840 DEBUG [gpua044 r0]   zero3+prefetch1 step  9: 334.403 ms = fwd 96.434 + bwd 191.708 + opt 46.261 (exposed comm 22.668, recompute 0.000)
+2026-11-26 00:33:47.843 INFO  [gpua044 r0]   step 336.18 ms (p10 334.72, p90 337.47) = fwd 97.06 + bwd 193.01 + opt 46.27; exposed comm 22.60 ms, exposed recompute 0.00 ms; loss 25.11 -> 15.12
+2026-11-26 00:33:47.843 INFO  [gpua044 r0]   memory: peak 16848 MiB/GPU, state 4.00 B/param, activations 6960.0 MiB, up to 2 gathered block(s) at once
+2026-11-26 00:33:47.849 INFO  [gpua044 r0] === zero3
+2026-11-26 00:33:47.916 INFO  [gpua044 r0]   check zero3 (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-26 00:34:48.251 DEBUG [gpua044 r0]   zero3 step  0: 359.601 ms = fwd 109.004 + bwd 204.349 + opt 46.248 (exposed comm 63.934, recompute 0.000)
+2026-11-26 00:34:48.613 DEBUG [gpua044 r0]   zero3 step  1: 361.098 ms = fwd 109.837 + bwd 205.026 + opt 46.235 (exposed comm 67.206, recompute 0.000)
+2026-11-26 00:34:48.976 DEBUG [gpua044 r0]   zero3 step  2: 361.137 ms = fwd 109.317 + bwd 205.584 + opt 46.236 (exposed comm 65.605, recompute 0.000)
+2026-11-26 00:34:49.338 DEBUG [gpua044 r0]   zero3 step  3: 361.682 ms = fwd 110.135 + bwd 205.288 + opt 46.259 (exposed comm 64.017, recompute 0.000)
+2026-11-26 00:34:49.701 DEBUG [gpua044 r0]   zero3 step  4: 361.473 ms = fwd 109.327 + bwd 205.884 + opt 46.261 (exposed comm 64.568, recompute 0.000)
+2026-11-26 00:34:50.063 DEBUG [gpua044 r0]   zero3 step  5: 361.254 ms = fwd 109.175 + bwd 205.813 + opt 46.266 (exposed comm 64.787, recompute 0.000)
+2026-11-26 00:34:50.425 DEBUG [gpua044 r0]   zero3 step  6: 360.964 ms = fwd 109.270 + bwd 205.431 + opt 46.264 (exposed comm 64.852, recompute 0.000)
+2026-11-26 00:34:50.787 DEBUG [gpua044 r0]   zero3 step  7: 360.990 ms = fwd 109.329 + bwd 205.408 + opt 46.253 (exposed comm 64.080, recompute 0.000)
+2026-11-26 00:34:51.148 DEBUG [gpua044 r0]   zero3 step  8: 360.157 ms = fwd 108.824 + bwd 205.063 + opt 46.270 (exposed comm 63.904, recompute 0.000)
+2026-11-26 00:34:51.508 DEBUG [gpua044 r0]   zero3 step  9: 359.255 ms = fwd 108.647 + bwd 204.374 + opt 46.234 (exposed comm 63.292, recompute 0.000)
+2026-11-26 00:34:51.511 INFO  [gpua044 r0]   step 361.06 ms (p10 359.29, p90 361.69) = fwd 109.32 + bwd 205.34 + opt 46.25; exposed comm 63.93 ms, exposed recompute 0.00 ms; loss 25.11 -> 15.12
+2026-11-26 00:34:51.512 INFO  [gpua044 r0]   memory: peak 16704 MiB/GPU, state 4.00 B/param, activations 6960.0 MiB, up to 1 gathered block(s) at once
+2026-11-26 00:34:51.518 INFO  [gpua044 r0] === zero3+prefetch2+async
+2026-11-26 00:34:51.580 INFO  [gpua044 r0]   check zero3+prefetch2+async (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-26 00:35:52.485 DEBUG [gpua044 r0]   zero3+prefetch2+async step  0: 371.037 ms = fwd 97.790 + bwd 226.974 + opt 46.272 (exposed comm 52.339, recompute 0.050)
+2026-11-26 00:35:52.860 DEBUG [gpua044 r0]   zero3+prefetch2+async step  1: 373.669 ms = fwd 98.478 + bwd 228.927 + opt 46.264 (exposed comm 52.379, recompute 0.050)
+2026-11-26 00:35:53.233 DEBUG [gpua044 r0]   zero3+prefetch2+async step  2: 371.622 ms = fwd 97.078 + bwd 228.291 + opt 46.253 (exposed comm 53.999, recompute 0.050)
+2026-11-26 00:35:53.606 DEBUG [gpua044 r0]   zero3+prefetch2+async step  3: 372.559 ms = fwd 97.243 + bwd 229.079 + opt 46.237 (exposed comm 54.132, recompute 0.050)
+2026-11-26 00:35:53.981 DEBUG [gpua044 r0]   zero3+prefetch2+async step  4: 373.855 ms = fwd 97.561 + bwd 230.070 + opt 46.225 (exposed comm 54.199, recompute 0.050)
+2026-11-26 00:35:54.355 DEBUG [gpua044 r0]   zero3+prefetch2+async step  5: 373.261 ms = fwd 98.237 + bwd 228.778 + opt 46.246 (exposed comm 52.657, recompute 0.051)
+2026-11-26 00:35:54.730 DEBUG [gpua044 r0]   zero3+prefetch2+async step  6: 374.046 ms = fwd 97.207 + bwd 230.595 + opt 46.244 (exposed comm 54.747, recompute 0.050)
+2026-11-26 00:35:55.103 DEBUG [gpua044 r0]   zero3+prefetch2+async step  7: 371.783 ms = fwd 97.528 + bwd 228.025 + opt 46.231 (exposed comm 54.048, recompute 0.051)
+2026-11-26 00:35:55.477 DEBUG [gpua044 r0]   zero3+prefetch2+async step  8: 372.358 ms = fwd 97.464 + bwd 228.628 + opt 46.266 (exposed comm 51.114, recompute 0.050)
+2026-11-26 00:35:55.849 DEBUG [gpua044 r0]   zero3+prefetch2+async step  9: 371.526 ms = fwd 96.895 + bwd 228.371 + opt 46.260 (exposed comm 53.265, recompute 0.050)
+2026-11-26 00:35:55.852 INFO  [gpua044 r0]   step 372.55 ms (p10 371.05, p90 374.35) = fwd 97.53 + bwd 228.63 + opt 46.25; exposed comm 52.40 ms, exposed recompute 0.05 ms; loss 25.11 -> 15.12
+2026-11-26 00:35:55.852 INFO  [gpua044 r0]   memory: peak 14753 MiB/GPU, state 4.00 B/param, activations 4272.0 MiB, up to 6 gathered block(s) at once
+2026-11-26 00:35:55.858 INFO  [gpua044 r0] === zero3+sync
+2026-11-26 00:35:55.938 INFO  [gpua044 r0]   check zero3+sync (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-26 00:36:56.548 DEBUG [gpua044 r0]   zero3+sync step  0: 386.027 ms = fwd 109.997 + bwd 229.800 + opt 46.231 (exposed comm 65.078, recompute 24.437)
+2026-11-26 00:36:56.935 DEBUG [gpua044 r0]   zero3+sync step  1: 386.520 ms = fwd 109.759 + bwd 230.523 + opt 46.238 (exposed comm 65.212, recompute 24.464)
+2026-11-26 00:36:57.323 DEBUG [gpua044 r0]   zero3+sync step  2: 386.818 ms = fwd 109.008 + bwd 231.555 + opt 46.255 (exposed comm 65.861, recompute 24.420)
+2026-11-26 00:36:57.711 DEBUG [gpua044 r0]   zero3+sync step  3: 386.788 ms = fwd 109.342 + bwd 231.199 + opt 46.248 (exposed comm 64.767, recompute 24.530)
+2026-11-26 00:36:58.099 DEBUG [gpua044 r0]   zero3+sync step  4: 386.976 ms = fwd 109.383 + bwd 231.345 + opt 46.249 (exposed comm 65.319, recompute 24.538)
+2026-11-26 00:36:58.488 DEBUG [gpua044 r0]   zero3+sync step  5: 387.260 ms = fwd 109.754 + bwd 231.289 + opt 46.216 (exposed comm 65.160, recompute 24.442)
+2026-11-26 00:36:58.875 DEBUG [gpua044 r0]   zero3+sync step  6: 386.453 ms = fwd 109.479 + bwd 230.711 + opt 46.264 (exposed comm 63.796, recompute 24.551)
+2026-11-26 00:36:59.263 DEBUG [gpua044 r0]   zero3+sync step  7: 386.645 ms = fwd 109.054 + bwd 231.330 + opt 46.261 (exposed comm 64.916, recompute 24.489)
+2026-11-26 00:36:59.651 DEBUG [gpua044 r0]   zero3+sync step  8: 386.392 ms = fwd 109.495 + bwd 230.645 + opt 46.251 (exposed comm 64.254, recompute 24.515)
+2026-11-26 00:37:00.037 DEBUG [gpua044 r0]   zero3+sync step  9: 384.925 ms = fwd 108.857 + bwd 229.744 + opt 46.325 (exposed comm 63.602, recompute 24.442)
+2026-11-26 00:37:00.039 INFO  [gpua044 r0]   step 386.67 ms (p10 384.99, p90 387.51) = fwd 109.43 + bwd 230.98 + opt 46.25; exposed comm 64.18 ms, exposed recompute 24.55 ms; loss 25.11 -> 15.12
+2026-11-26 00:37:00.039 INFO  [gpua044 r0]   memory: peak 13841 MiB/GPU, state 4.00 B/param, activations 4080.0 MiB, up to 1 gathered block(s) at once
+2026-11-26 00:37:00.046 INFO  [gpua044 r0] === zero3+async
+2026-11-26 00:37:00.118 INFO  [gpua044 r0]   check zero3+async (L6 C128 T64 x 4 ranks, fp32, 2 steps): worst weight rel err 3.5e-07 (rank 0 block 3), loss rel err 0.0e+00, limit 1e-05 -> PASS
+2026-11-26 00:38:00.407 DEBUG [gpua044 r0]   zero3+async step  0: 376.283 ms = fwd 109.218 + bwd 220.806 + opt 46.259 (exposed comm 56.448, recompute 0.050)
+2026-11-26 00:38:00.787 DEBUG [gpua044 r0]   zero3+async step  1: 379.039 ms = fwd 110.576 + bwd 222.165 + opt 46.298 (exposed comm 59.288, recompute 0.050)
+2026-11-26 00:38:01.167 DEBUG [gpua044 r0]   zero3+async step  2: 379.382 ms = fwd 109.933 + bwd 223.167 + opt 46.282 (exposed comm 57.892, recompute 0.050)
+2026-11-26 00:38:01.547 DEBUG [gpua044 r0]   zero3+async step  3: 378.747 ms = fwd 109.506 + bwd 223.003 + opt 46.238 (exposed comm 56.931, recompute 0.050)
+2026-11-26 00:38:01.927 DEBUG [gpua044 r0]   zero3+async step  4: 379.073 ms = fwd 109.760 + bwd 223.084 + opt 46.228 (exposed comm 57.963, recompute 0.050)
+2026-11-26 00:38:02.308 DEBUG [gpua044 r0]   zero3+async step  5: 379.780 ms = fwd 109.911 + bwd 223.598 + opt 46.270 (exposed comm 57.245, recompute 0.050)
+2026-11-26 00:38:02.688 DEBUG [gpua044 r0]   zero3+async step  6: 379.522 ms = fwd 110.212 + bwd 223.040 + opt 46.270 (exposed comm 56.574, recompute 0.050)
+2026-11-26 00:38:03.068 DEBUG [gpua044 r0]   zero3+async step  7: 379.123 ms = fwd 109.302 + bwd 223.551 + opt 46.270 (exposed comm 58.129, recompute 0.050)
+2026-11-26 00:38:03.448 DEBUG [gpua044 r0]   zero3+async step  8: 378.489 ms = fwd 110.327 + bwd 221.898 + opt 46.265 (exposed comm 56.650, recompute 0.050)
+2026-11-26 00:38:03.826 DEBUG [gpua044 r0]   zero3+async step  9: 377.414 ms = fwd 108.822 + bwd 222.336 + opt 46.255 (exposed comm 57.350, recompute 0.050)
+2026-11-26 00:38:03.829 INFO  [gpua044 r0]   step 379.12 ms (p10 376.48, p90 379.80) = fwd 109.78 + bwd 222.99 + opt 46.27; exposed comm 56.47 ms, exposed recompute 0.05 ms; loss 25.11 -> 15.12
+2026-11-26 00:38:03.829 INFO  [gpua044 r0]   memory: peak 14481 MiB/GPU, state 4.00 B/param, activations 4272.0 MiB, up to 4 gathered block(s) at once
+2026-11-26 00:38:03.839 INFO  [gpua044 r0] summary (4 ranks, L32 C3072, 4096 tokens/rank, bf16):
+| variant | step ms | fwd | bwd | opt | exposed comm | exposed recompute | activations MiB | peak MiB/GPU | state B/param (W+G+Adam) | comm per step (x model) | status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| zero3+prefetch1+async | 368.23 | 97.11 | 224.59 | 46.26 | 35.22 | 0.05 | 4272.0 | 14592 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+| zero3+prefetch2 | 336.60 | 97.21 | 192.98 | 46.26 | 22.76 | 0.00 | 6960.0 | 16992 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+| zero3+prefetch2+sync | 363.61 | 97.51 | 219.79 | 46.26 | 22.23 | 27.44 | 4080.0 | 14112 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+| zero3+prefetch1+sync | 363.90 | 97.13 | 220.37 | 46.26 | 22.43 | 27.48 | 4080.0 | 13968 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+| zero3+prefetch1 | 336.18 | 97.06 | 193.01 | 46.27 | 22.60 | 0.00 | 6960.0 | 16848 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+| zero3 | 361.06 | 109.32 | 205.34 | 46.25 | 63.93 | 0.00 | 6960.0 | 16704 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+| zero3+prefetch2+async | 372.55 | 97.53 | 228.63 | 46.25 | 52.40 | 0.05 | 4272.0 | 14753 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+| zero3+sync | 386.67 | 109.43 | 230.98 | 46.25 | 64.18 | 24.55 | 4080.0 | 13841 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+| zero3+async | 379.12 | 109.78 | 222.99 | 46.27 | 56.47 | 0.05 | 4272.0 | 14481 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+2026-11-26 00:38:03.839 INFO  [gpua044 r0] results in /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261126-002827_24478328_zero4_combo-large-r1

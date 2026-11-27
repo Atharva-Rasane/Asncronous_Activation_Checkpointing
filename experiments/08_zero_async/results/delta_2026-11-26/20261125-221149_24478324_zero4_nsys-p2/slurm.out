@@ -1,0 +1,45 @@
+job 24478324 on gpua035.delta.ncsa.illinois.edu | partition gpuA100x4 | 4 GPUs (0,1,2,3) | 2026-11-25T22:11:34-06:00
+git db664b1 on zero-async
+0, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+1, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+2, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+3, NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB
+profiling with NVIDIA Nsight Systems version 2026.1.3.243-261337792075v0 -> experiments/08_zero_async/runs/nsys_24478324.nsys-rep
+2026-11-25 22:11:51.353 INFO  [gpua035 r0] run directory /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261125-221149_24478324_zero4_nsys-p2
+2026-11-25 22:11:51.354 INFO  [gpua035 r0] 4 ranks on gpua035 | NVIDIA A100-SXM4-40GB | torch 2.14.1+cu126 (CUDA 12.6, NCCL 2.29.3) | git db664b1bfe on zero-async | SLURM job 24478324
+2026-11-25 22:11:51.354 INFO  [gpua035 r0] model L24 C2048: 805,306,368 parameters; 8192 tokens per rank (32768 global); dtype bf16; checkpoint even; slots 2; recovery priority equal; warmup 2, rounds 5
+2026-11-25 22:11:51.354 INFO  [gpua035 r0] 2 variants: zero3+prefetch2+sync, zero3+prefetch2+async
+2026-11-25 22:11:51.356 INFO  [gpua035 r0] === zero3+prefetch2+sync
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.reduce_scatter_tensor` is deprecated. Please use `torch.distributed.reduce_scatter_single` instead.
+  return func(*args, **kwargs)
+2026-11-25 22:12:14.013 INFO  [gpua035 r0]   step 224.72 ms (p10 223.28, p90 226.89) = fwd 67.13 + bwd 141.53 + opt 16.19; exposed comm 9.15 ms, exposed recompute 19.85 ms; loss 6.856 -> 0.7708
+2026-11-25 22:12:14.013 INFO  [gpua035 r0]   memory: peak 7784 MiB/GPU, state 4.00 B/param, activations 4160.0 MiB, up to 3 gathered block(s) at once
+2026-11-25 22:12:14.018 INFO  [gpua035 r0] === zero3+prefetch2+async
+2026-11-25 22:12:35.876 INFO  [gpua035 r0]   step 229.98 ms (p10 229.70, p90 231.30) = fwd 67.15 + bwd 147.00 + opt 16.17; exposed comm 27.22 ms, exposed recompute 0.04 ms; loss 6.856 -> 0.7708
+2026-11-25 22:12:35.876 INFO  [gpua035 r0]   memory: peak 8240 MiB/GPU, state 4.00 B/param, activations 4416.0 MiB, up to 6 gathered block(s) at once
+2026-11-25 22:12:35.887 INFO  [gpua035 r0] summary (4 ranks, L24 C2048, 8192 tokens/rank, bf16):
+| variant | step ms | fwd | bwd | opt | exposed comm | exposed recompute | activations MiB | peak MiB/GPU | state B/param (W+G+Adam) | comm per step (x model) | status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| zero3+prefetch2+sync | 224.72 | 67.13 | 141.53 | 16.19 | 9.15 | 19.85 | 4160.0 | 7784 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+| zero3+prefetch2+async | 229.98 | 67.15 | 147.00 | 16.17 | 27.22 | 0.04 | 4416.0 | 8240 | 0.50 + 0.50 + 3.00 = 4.00 | all_gather 2.00, reduce_scatter 1.00 | ok |
+2026-11-25 22:12:35.887 INFO  [gpua035 r0] results in /u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/20261125-221149_24478324_zero4_nsys-p2
+Collecting data...
+Generating '/tmp/nsys-report-2964.qdstrm'
+[1/1] [0%                          ] nsys_24478324.nsys-rep[1/1] [0%                          ] nsys_24478324.nsys-rep[1/1] [7%                          ] nsys_24478324.nsys-rep[1/1] [9%                          ] nsys_24478324.nsys-rep[1/1] [11%                         ] nsys_24478324.nsys-rep[1/1] [14%                         ] nsys_24478324.nsys-rep[1/1] [=16%                        ] nsys_24478324.nsys-rep[1/1] [==18%                       ] nsys_24478324.nsys-rep[1/1] [==21%                       ] nsys_24478324.nsys-rep[1/1] [===23%                      ] nsys_24478324.nsys-rep[1/1] [====25%                     ] nsys_24478324.nsys-rep[1/1] [====28%                     ] nsys_24478324.nsys-rep[1/1] [=====30%                    ] nsys_24478324.nsys-rep[1/1] [=====32%                    ] nsys_24478324.nsys-rep[1/1] [======35%                   ] nsys_24478324.nsys-rep[1/1] [=======37%                  ] nsys_24478324.nsys-rep[1/1] [=======39%                  ] nsys_24478324.nsys-rep[1/1] [========42%                 ] nsys_24478324.nsys-rep[1/1] [=========44%                ] nsys_24478324.nsys-rep[1/1] [=========46%                ] nsys_24478324.nsys-rep[1/1] [==========49%               ] nsys_24478324.nsys-rep[1/1] [===========51%              ] nsys_24478324.nsys-rep[1/1] [========================100%] nsys_24478324.nsys-rep[1/1] [========================100%] nsys_24478324.nsys-rep
+Generated:
+	/u/npaudel1/aac-zero-async/experiments/08_zero_async/runs/nsys_24478324.nsys-rep
+bench_zero.py exited with status 0 at 2026-11-25T22:12:42-06:00

@@ -1,0 +1,12 @@
+## medium 805M (11-24): 4 runs
+  prefetch0: async vs sync -1.79 ± 0.26%  per-run [-1.8, -2.0, -1.77, -1.59]  exposed comm async/sync 21.1/25.7 ms
+  prefetch1: async vs sync +0.46 ± 0.27%  per-run [0.39, 0.25, 0.64, 0.54]  exposed comm async/sync 13.6/9.5 ms
+  prefetch2: async vs sync +2.24 ± 0.22%  per-run [2.34, 2.37, 2.08, 2.16]  exposed comm async/sync 26.4/9.4 ms
+## small 100M: 3 runs
+  prefetch0: async vs sync -6.27 ± 1.23%  per-run [-6.83, -6.07, -5.9]  exposed comm async/sync 3.5/4.5 ms
+  prefetch1: async vs sync -1.32 ± 0.73%  per-run [-1.66, -1.16, -1.15]  exposed comm async/sync 2.0/1.6 ms
+  prefetch2: async vs sync -1.04 ± 6.87%  per-run [-3.78, 1.74, -1.08]  exposed comm async/sync 2.7/1.7 ms
+## large 2.4B: 3 runs
+  prefetch0: async vs sync -2.11 ± 0.35%  per-run [-2.22, -1.95, -2.17]  exposed comm async/sync 57.0/64.8 ms
+  prefetch1: async vs sync +1.11 ± 0.45%  per-run [1.24, 1.19, 0.91]  exposed comm async/sync 35.9/23.0 ms
+  prefetch2: async vs sync +2.21 ± 0.54%  per-run [2.07, 2.46, 2.1]  exposed comm async/sync 51.4/23.0 ms
