@@ -62,6 +62,16 @@ import torch.distributed as dist
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "04_cpu_reference"))
 from model import block_backward, block_output, block_state, init_params  # noqa: E402
 
+# NVTX ranges name what the host is enqueuing ("bwd b11", "gather issue v30 b17", "recompute b10") so an
+# Nsight Systems timeline shows which kernels belong to which block. Set by bench_zero.py --nvtx (CUDA only).
+NVTX = False
+
+
+def nvtx(name: str):
+    """`with nvtx("fwd b3"):` pushes an NVTX range (no-op unless NVTX is on). Ranges are host-side; Nsight
+    projects them onto the kernels launched inside them."""
+    return torch.cuda.nvtx.range(name) if NVTX else nullcontext()
+
 
 # ----------------------------------------------------------------------------------------------
 # Timing that works on both devices
@@ -291,7 +301,8 @@ class ZeroTrainer:
                 work = None
                 if self.comm_on:
                     # async_op=True returns a handle at once; the data is valid only after handle.wait().
-                    work = dist.all_gather_into_tensor(full, self.params[l], group=self._ag_group, async_op=True)
+                    with nvtx(f"gather issue v{v} b{l}"):
+                        work = dist.all_gather_into_tensor(full, self.params[l], group=self._ag_group, async_op=True)
                     self.comm_bytes["all_gather"] = self.comm_bytes.get("all_gather", 0) + full.nbytes
                 else:
                     full.copy_(self.params[l])
@@ -309,7 +320,7 @@ class ZeroTrainer:
         self._issue_upto(visit + self.prefetch)
         full, work = self._inflight.pop(visit)
         if work is not None:
-            with self.lanes.on(lane):
+            with self.lanes.on(lane), nvtx(f"gather wait v{visit} b{l} {lane}"):
                 a = self.clock.mark() if lane == "compute" else None
                 work.wait()  # NCCL: this lane's stream waits (the host does not). gloo: the host blocks.
                 if a is not None:
@@ -320,7 +331,7 @@ class ZeroTrainer:
         """Async: recompute (u, h) of checkpointed block c into its slot, on the recovery stream."""
         s = self.ckpt_index[c] % self.n_slots
         visit = 2 * self.L - 1 - c
-        with self.lanes.on("recovery"):
+        with self.lanes.on("recovery"), nvtx(f"recompute b{c}"):
             self.lanes.wait("recovery", self.consumed[s])  # do not overwrite a slot backward still reads
             full = self._take(c, visit, lane="recovery")
             if self.stage == 3:
@@ -373,12 +384,13 @@ class ZeroTrainer:
             lanes.record(e, "compute")
         self.x[0].copy_(x_local)
         for l in range(L):
-            w1, w2 = self.lay.views(self._take(l, visit=l))
-            # Checkpointed blocks write (u, h) into slot 0 as throwaway scratch.
-            u, h = self.kept[l] if l in self.kept else self.slots[0]
-            block_state(self.x[l], w1, u, h)
-            block_output(self.x[l], h, w2, self.x[l + 1])
-            del w1, w2  # stage 3: frees the gathered block
+            with nvtx(f"fwd b{l}"):
+                w1, w2 = self.lay.views(self._take(l, visit=l))
+                # Checkpointed blocks write (u, h) into slot 0 as throwaway scratch.
+                u, h = self.kept[l] if l in self.kept else self.slots[0]
+                block_state(self.x[l], w1, u, h)
+                block_output(self.x[l], h, w2, self.x[l + 1])
+                del w1, w2  # stage 3: frees the gathered block
         scale = 1.0 / (global_tokens * self.C)
         y = self.x[L]
         loss = 0.5 * y.float().pow(2).sum() * scale
@@ -394,6 +406,8 @@ class ZeroTrainer:
 
         for l in reversed(range(L)):
             visit = 2 * L - 1 - l
+            bwd_range = nvtx(f"bwd b{l}")
+            bwd_range.__enter__()
             if l in self.ckpt_index:
                 s = self.ckpt_index[l] % self.n_slots
                 u, h = self.slots[s]
@@ -422,10 +436,13 @@ class ZeroTrainer:
                 nxt = self.ckpt_index[l] + self.n_slots  # the checkpoint that reuses this slot
                 if nxt < len(self.ckpt_order):
                     self._recover(self.ckpt_order[nxt])
-            self._reduce_grad(l, full_grad)  # as soon as the block's gradient exists
+            with nvtx(f"reduce-scatter b{l}"):
+                self._reduce_grad(l, full_grad)  # as soon as the block's gradient exists
+            bwd_range.__exit__(None, None, None)
         assert not self._inflight and not self._held
         t2 = clk.mark()
-        self._optimizer()
+        with nvtx("optimizer"):
+            self._optimizer()
         t3 = clk.mark()
         if self.comm_on:
             dist.all_reduce(loss)  # bookkeeping only: not timed, not counted

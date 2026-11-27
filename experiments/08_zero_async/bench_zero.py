@@ -42,6 +42,7 @@ from pathlib import Path
 import torch
 import torch.distributed as dist
 
+import zero_gpu
 from zero_gpu import ZeroTrainer
 
 HERE = Path(__file__).resolve().parent
@@ -91,6 +92,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--shuffle", type=int, default=None, metavar="SEED",
                    help="run the variants in a random order (same on every rank); use a different SEED per repeat "
                         "job so that order and drift effects average out across repeats")
+    p.add_argument("--nvtx", action="store_true", help="CUDA: NVTX ranges per block/gather/recompute for nsys")
     p.add_argument("-v", "--verbose", action="store_true")
     args = p.parse_args(argv)
     preset = PRESETS[args.preset]
@@ -303,12 +305,15 @@ def time_stage(stage: int, prefetch: int, recompute: str, args, rank: int, world
     x = global_batch(1, world, args.tokens, args.width, args.seed)[0][rank * args.tokens:(rank + 1) * args.tokens]
     x = x.to(dtype).to(device)
     gt = world * args.tokens
-    for _ in range(args.warmup):
-        trainer.step(x, gt)
+    name = variant_name(stage, prefetch, recompute)
+    for w in range(args.warmup):
+        with zero_gpu.nvtx(f"warmup {name} {w}"):
+            trainer.step(x, gt)
     comm_before = dict(trainer.comm_bytes)
     stats = []
     for r in range(args.rounds):
-        s = trainer.step(x, gt)
+        with zero_gpu.nvtx(f"step {name} {r}"):  # nsys: one range per timed step, labelled by variant
+            s = trainer.step(x, gt)
         stats.append(s)
         log.debug("  %s step %2d: %.3f ms = fwd %.3f + bwd %.3f + opt %.3f (exposed comm %.3f, recompute %.3f)",
                   variant_name(stage, prefetch, recompute), r, s.step_ms, s.forward_ms, s.backward_ms,
@@ -395,6 +400,7 @@ def run(args) -> int:
         install_crash_handlers()
         if device.type == "cuda":
             torch.backends.cuda.matmul.allow_tf32 = args.tf32
+            zero_gpu.NVTX = args.nvtx
         env = capture_env(args, rank, world, device)
         if rank == 0:
             (run_dir / "env.json").write_text(json.dumps(env, indent=2))
