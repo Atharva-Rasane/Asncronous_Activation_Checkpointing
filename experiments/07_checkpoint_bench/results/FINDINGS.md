@@ -1,6 +1,6 @@
 # 07 findings: async vs sync recompute on one GPU (NCSA Delta)
 
-Raw data: one folder per SLURM job in [`delta_2026-11-18/`](delta_2026-11-18/) (`bench.log`, `env.json`,
+Raw data: one folder per SLURM job in [`delta_2026-11-18/`](delta_2026-11-18/) and [`delta_2026-11-26/`](delta_2026-11-26/) (`bench.log`, `env.json`,
 `samples.jsonl`, `summary.*`, `slurm.out`), merged in [`delta_2026-11-18/all_runs.csv`](delta_2026-11-18/all_runs.csv).
 Code: commit `c4e326c`. All runs bf16, 24 GPT-2-style MLP blocks unless noted, every other block
 checkpointed, 2 async slots, 3 warmup + 20 interleaved timed rounds per mode. Every reported config passed
@@ -66,8 +66,28 @@ Fix (`9847540`): every new CUDA stream first waits for the default stream (`wait
 synchronizes before building each small runner. The 4 dependent jobs never ran (`afterok` dependency) and were
 cancelled.
 
-**Attempt 2:** check `24478095`, then `24478096`–`24478099` (A100 C1600/2048 × T16384 and C2048 × T8192, A40
-C1600/2048 × T16384, `large`). Results will be added here.
+**Attempt 2 (2026-11-25/26, code `9847540`), raw data [`delta_2026-11-26/`](delta_2026-11-26/):** check
+`24478095`, then `24478096`–`24478099`.
+
+- **The race fix works on the GPU.** Every config that got through the check: sync and async bitwise identical
+  to base at full size, and all modes match fp32 autograd on the small copy (no NaN).
+- New measurements (same layout as the batch-1 table):
+
+| GPU | width C | tokens T | base / sync / async ms | saves | hidden |
+| --- | ---: | ---: | --- | --- | ---: |
+| A100 | 768 (L12, check job) | 4096 | 8.28 / 9.29 / 9.00 | +3.16% (2.95 .. 4.17) | 29% |
+| A100 | 2048 | 8192 | 175.33 / 193.23 / 192.01 | +0.59% (0.51 .. 0.74) | 7% |
+| A100 | 1600 | 16384 | 231.03 / 254.72 / 252.34 | +0.89% (0.77 .. 1.10) | 10% |
+| A40 | 1600 | 16384 | 494.88 / 546.29 / 545.22 | +0.27% (0.20 .. 0.42) | 2% |
+
+  These continue the batch-1 trend: the bigger the kernels, the less async can hide (A40 at the largest size
+  hides only 2%).
+- **Still out of memory: C2048 × T16384 (A100 and A40) and `large` (L48 C1600 T8192).** All three fail inside
+  the small-copy autograd check, not in the benchmark: the check makes fp32 copies of *every* weight (for L48
+  C1600 that is 3.9 GB, plus 3.9 GB of fp32 gradients) while the three full-size runners are still resident.
+  The 512-token cut shrank the activations but not the weights. Possible fix: check autograd on the first few
+  blocks only (a math bug shows up in any block), or run the autograd check before building the full-size
+  runners.
 
 ## Caveats
 

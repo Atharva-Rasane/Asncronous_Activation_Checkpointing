@@ -1,0 +1,104 @@
+[
+  {
+    "config": "L24_C1600_T16384",
+    "layers": 24,
+    "width": 1600,
+    "tokens": 16384,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "loss": 0.76953125,
+        "vs_autograd_rel_err": 0.012871754637711466,
+        "vs_autograd_worst": "block3.dW1",
+        "vs_autograd_limit": 0.1,
+        "vs_autograd_tokens": 512,
+        "ok": true
+      },
+      "sync": {
+        "loss": 0.76953125,
+        "vs_base_rel_err": 0.0,
+        "vs_base_worst": "block0.dW1",
+        "vs_base_limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "vs_autograd_rel_err": 0.012871754637711466,
+        "vs_autograd_worst": "block3.dW1",
+        "vs_autograd_limit": 0.1,
+        "vs_autograd_tokens": 512
+      },
+      "async": {
+        "loss": 0.76953125,
+        "vs_base_rel_err": 0.0,
+        "vs_base_worst": "block0.dW1",
+        "vs_base_limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "vs_autograd_rel_err": 0.012871754637711466,
+        "vs_autograd_worst": "block3.dW1",
+        "vs_autograd_limit": 0.1,
+        "vs_autograd_tokens": 512
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 494.8838424682617,
+        "p10_ms": 492.50968780517576,
+        "p90_ms": 495.7882278442383,
+        "forward_ms": 176.5381088256836,
+        "backward_ms": 318.2801818847656,
+        "wall_ms": 494.9327278882265,
+        "activation_mib": 9600.0,
+        "step_transient_peak_mib": 400.0
+      },
+      "sync": {
+        "median_ms": 546.2855682373047,
+        "p10_ms": 544.7357391357422,
+        "p90_ms": 547.7570510864258,
+        "forward_ms": 176.67788696289062,
+        "backward_ms": 369.73362731933594,
+        "wall_ms": 546.3326800381765,
+        "activation_mib": 5200.0,
+        "step_transient_peak_mib": 400.0
+      },
+      "async": {
+        "median_ms": 545.2216339111328,
+        "p10_ms": 542.1597747802734,
+        "p90_ms": 546.2996932983399,
+        "forward_ms": 176.5365753173828,
+        "backward_ms": 368.2918395996094,
+        "wall_ms": 545.2773235738277,
+        "activation_mib": 5600.0,
+        "step_transient_peak_mib": 400.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.0026776575027380256,
+      "ci95": [
+        0.0019873474877478586,
+        0.004195065034887288
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.1042371957697768,
+      "ci95": [
+        0.10347973000455524,
+        0.1056214726342459
+      ]
+    },
+    "hidden_fraction": 0.0206984164491348
+  },
+  {
+    "config": "L24_C2048_T16384",
+    "layers": 24,
+    "width": 2048,
+    "tokens": 16384,
+    "dtype": "bf16",
+    "status": "oom",
+    "error": "CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 61.75 MiB is free. Including non-PyTorch memory, this process has 44.36 GiB memory in use. Of the allocated memory 43.85 GiB is allocated by PyTorch, and 168.25 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/"
+  }
+]

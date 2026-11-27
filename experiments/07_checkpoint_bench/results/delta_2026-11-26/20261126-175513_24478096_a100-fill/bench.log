@@ -1,0 +1,117 @@
+2026-11-26 17:55:13.011 INFO  [gpua064] run directory /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261126-175513_24478096_a100-fill
+2026-11-26 17:55:13.675 INFO  [gpua064] host gpua064.delta.ncsa.illinois.edu | torch 2.14.1+cu126 (CUDA 12.6) | git 9847540780 on nirajan-dev | SLURM job 24478096
+2026-11-26 17:55:13.675 INFO  [gpua064] device NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, 39.5 GiB)
+2026-11-26 17:55:13.675 INFO  [gpua064] 2 config(s); modes base,sync,async; checkpoint even; slots 2; priority equal; warmup 3; rounds 20
+2026-11-26 17:55:13.675 DEBUG [gpua064] nvidia-smi at start:
+Thu Nov 26 17:55:13 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:07:00.0 Off |                    0 |
+| N/A   30C    P0             64W /  400W |       5MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2026-11-26 17:55:13.677 INFO  [gpua064] [1/2]
+2026-11-26 17:55:13.677 INFO  [gpua064] === config L24_C1600_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-26 17:55:26.422 INFO  [gpua064]   491,520,000 parameters, base activations 9600.0 MiB
+2026-11-26 17:55:27.917 INFO  [gpua064]   check sync  vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-26 17:55:27.947 INFO  [gpua064]   check async vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-26 17:55:28.213 INFO  [gpua064]   check base  vs autograd (T=512  )    worst rel err 1.04e-02 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-26 17:55:28.250 INFO  [gpua064]   check sync  vs autograd (T=512  )    worst rel err 1.04e-02 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-26 17:55:28.287 INFO  [gpua064]   check async vs autograd (T=512  )    worst rel err 1.04e-02 at block0.dW1 (limit 1e-01) -> PASS
+2026-11-26 17:55:29.020 INFO  [gpua064]   memory base  activations    9600.0 MiB, step transient peak 400.0 MiB
+2026-11-26 17:55:29.021 INFO  [gpua064]   memory sync  activations    5200.0 MiB, step transient peak 400.0 MiB
+2026-11-26 17:55:29.021 INFO  [gpua064]   memory async activations    5600.0 MiB, step transient peak 400.0 MiB
+2026-11-26 17:55:31.236 DEBUG [gpua064]   warmup done (3 steps per mode)
+2026-11-26 17:55:31.974 DEBUG [gpua064]   round   1/20  base  230.516  sync  254.383  async  252.296 ms
+2026-11-26 17:55:32.712 DEBUG [gpua064]   round   2/20  sync  254.639  async  251.899  base  230.985 ms
+2026-11-26 17:55:33.452 DEBUG [gpua064]   round   3/20  async  253.563  base  231.535  sync  254.522 ms
+2026-11-26 17:55:34.190 DEBUG [gpua064]   round   4/20  base  230.445  sync  255.191  async  252.762 ms
+2026-11-26 17:55:34.928 DEBUG [gpua064]   round   5/20  sync  255.140  async  251.437  base  230.302 ms
+2026-11-26 17:55:35.667 DEBUG [gpua064]   round   6/20  async  252.762  base  230.779  sync  255.382 ms
+2026-11-26 17:55:36.406 DEBUG [gpua064]   round   7/20  base  231.007  sync  254.806  async  252.869 ms
+2026-11-26 17:55:37.144 DEBUG [gpua064]   round   8/20  sync  255.551  async  251.662  base  230.474 ms
+2026-11-26 17:55:37.884 DEBUG [gpua064]   round   9/20  async  252.804  base  231.507  sync  254.883 ms
+2026-11-26 17:55:38.622 DEBUG [gpua064]   round  10/20  base  229.950  sync  255.794  async  251.980 ms
+2026-11-26 17:55:39.360 DEBUG [gpua064]   round  11/20  sync  254.887  async  250.779  base  232.033 ms
+2026-11-26 17:55:40.099 DEBUG [gpua064]   round  12/20  async  252.200  base  231.850  sync  254.314 ms
+2026-11-26 17:55:40.837 DEBUG [gpua064]   round  13/20  base  230.832  sync  254.382  async  252.378 ms
+2026-11-26 17:55:41.576 DEBUG [gpua064]   round  14/20  sync  255.427  async  252.158  base  231.057 ms
+2026-11-26 17:55:42.315 DEBUG [gpua064]   round  15/20  async  252.627  base  231.569  sync  254.404 ms
+2026-11-26 17:55:43.053 DEBUG [gpua064]   round  16/20  base  231.526  sync  254.594  async  252.171 ms
+2026-11-26 17:55:43.793 DEBUG [gpua064]   round  17/20  sync  254.424  async  253.256  base  231.543 ms
+2026-11-26 17:55:44.531 DEBUG [gpua064]   round  18/20  async  252.075  base  231.161  sync  254.954 ms
+2026-11-26 17:55:45.270 DEBUG [gpua064]   round  19/20  base  231.208  sync  254.300  async  252.497 ms
+2026-11-26 17:55:46.008 DEBUG [gpua064]   round  20/20  sync  254.330  async  252.493  base  230.974 ms
+2026-11-26 17:55:46.008 INFO  [gpua064]   timed 20 rounds x 3 modes in 17.0 s
+2026-11-26 17:55:46.019 INFO  [gpua064]   base  median  231.032 ms (p10  230.431, p90  231.597) = forward   81.640 + backward  149.228
+2026-11-26 17:55:46.019 INFO  [gpua064]   sync  median  254.722 ms (p10  254.328, p90  255.440) = forward   81.607 + backward  173.033
+2026-11-26 17:55:46.019 INFO  [gpua064]   async median  252.337 ms (p10  251.639, p90  252.908) = forward   81.554 + backward  170.890
+2026-11-26 17:55:46.019 INFO  [gpua064]   async vs sync: +0.89% time saved (95% CI +0.77% .. +1.10%)
+2026-11-26 17:55:46.019 INFO  [gpua064]   recompute hidden by async: 10% of the sync-over-base cost
+2026-11-26 17:55:46.105 INFO  [gpua064] [2/2]
+2026-11-26 17:55:46.105 INFO  [gpua064] === config L24_C2048_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-26 17:56:06.106 INFO  [gpua064]   805,306,368 parameters, base activations 12288.0 MiB
+2026-11-26 17:56:07.399 INFO  [gpua064]   check sync  vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-26 17:56:07.444 INFO  [gpua064]   check async vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-26 17:56:07.670 ERROR [gpua064] config L24_C2048_T16384 FAILED (out of memory)
+Traceback (most recent call last):
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 488, in main
+    summaries.append(run_config(cfg, args, samples_file))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 410, in run_config
+    check = {} if args.no_check else check_gradients(runners, inp, params, dtype, cfg, args)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 296, in check_gradients
+    auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in params], x_small.float())[1]
+                                            ^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 61.25 MiB is free. Including non-PyTorch memory, this process has 39.42 GiB memory in use. Of the allocated memory 38.74 GiB is allocated by PyTorch, and 168.25 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-26 17:56:07.672 ERROR [gpua064] memory summary:
+|===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 1            |        cudaMalloc retries: 2         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      |  37425 MiB |  39665 MiB |   1499 GiB |   1463 GiB |
+|---------------------------------------------------------------------------|
+| Active memory         |  37425 MiB |  39665 MiB |   1499 GiB |   1463 GiB |
+|---------------------------------------------------------------------------|
+| Requested memory      |  37425 MiB |  39665 MiB |   1499 GiB |   1463 GiB |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   |  39834 MiB |  39840 MiB |  77808 MiB |  37974 MiB |
+|---------------------------------------------------------------------------|
+| Non-releasable memory | 172286 KiB | 368894 KiB | 321687 MiB | 321518 MiB |
+|---------------------------------------------------------------------------|
+| Allocations           |     390    |     425    |   14743    |   14353    |
+|---------------------------------------------------------------------------|
+| Active allocs         |     390    |     425    |   14743    |   14353    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |     420    |     590    |    1010    |     590    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |      16    |      17    |    4130    |    4114    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+2026-11-26 17:56:07.741 INFO  [gpua064] summary (1 ok, 1 failed):
+| config | dtype | base ms | sync ms | async ms | async saves vs sync (95% CI) | recompute hidden | act MiB base / sync / async | status |
+|---|---|---:|---:|---:|---|---:|---|---|
+| L24_C1600_T16384 | bf16 | 231.03 | 254.72 | 252.34 | +0.89% (+0.77 .. +1.10) | 10% | 9600.00 / 5200.00 / 5600.00 | ok |
+| L24_C2048_T16384 | bf16 | - | - | - | - | - | - / - / - | oom |
+2026-11-26 17:56:07.741 INFO  [gpua064] results in /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261126-175513_24478096_a100-fill

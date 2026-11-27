@@ -1,0 +1,11 @@
+[
+  {
+    "config": "L48_C1600_T8192",
+    "layers": 48,
+    "width": 1600,
+    "tokens": 8192,
+    "dtype": "bf16",
+    "status": "oom",
+    "error": "CUDA out of memory. Tried to allocate 14.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 7.25 MiB is free. Including non-PyTorch memory, this process has 39.48 GiB memory in use. Of the allocated memory 38.84 GiB is allocated by PyTorch, and 127.00 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/d"
+  }
+]
