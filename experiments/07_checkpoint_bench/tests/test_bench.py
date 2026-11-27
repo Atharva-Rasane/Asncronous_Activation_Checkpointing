@@ -59,7 +59,7 @@ def test_mode_subset(tmp_path):
     code, run_dir = run(tmp_path, "--modes", "sync,async")
     (s,) = json.loads((run_dir / "summary.json").read_text())
     assert code == 0 and set(s["modes"]) == {"sync", "async"}
-    assert "vs_base_rel_err" not in s["check"]["sync"]  # no base mode: only the autograd comparison
+    assert "vs_base_rel_err" not in s["check"]["sync"]  # sync is the reference when base is absent
     assert s["check"]["sync"]["vs_autograd_rel_err"] < 1e-5
     assert "async_saving_vs_sync" in s and "hidden_fraction" not in s
 
@@ -100,3 +100,16 @@ def test_autograd_check_runs_on_a_small_copy(tmp_path, monkeypatch):
     assert code == 0
     assert {c["vs_autograd_tokens"] for c in s["check"].values()} == {8}
     assert s["check"]["async"]["bitwise_equal"]  # full-size comparison with base still ran
+
+
+def test_autograd_check_uses_the_first_blocks(tmp_path, monkeypatch):
+    monkeypatch.setattr(bench, "CHECK_LAYERS", 2)
+    code, run_dir = run(tmp_path)
+    (s,) = json.loads((run_dir / "summary.json").read_text())
+    assert code == 0 and {c["vs_autograd_layers"] for c in s["check"].values()} == {2}
+
+
+def test_without_base_sync_and_async_are_compared_bitwise(tmp_path):
+    code, run_dir = run(tmp_path, "--modes", "sync,async")
+    (s,) = json.loads((run_dir / "summary.json").read_text())
+    assert code == 0 and s["check"]["async"]["bitwise_equal"]

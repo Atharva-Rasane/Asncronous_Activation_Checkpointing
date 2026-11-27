@@ -255,6 +255,10 @@ def rel_err(a: torch.Tensor, b: torch.Tensor) -> float:
 
 
 CHECK_TOKENS = 512  # token count of the small copy that is compared with plain autograd
+# Block count of that copy (its first CHECK_LAYERS blocks). A math bug shows up in every block, so a few are
+# enough; all blocks would need fp32 copies of every weight and gradient (7.8 GB for L48 C1600), which ran out of
+# memory next to the full-size runners in Delta jobs 24478096/98/99.
+CHECK_LAYERS = 4
 
 
 def _compare(grads, target, limit):
@@ -270,42 +274,51 @@ def check_gradients(runners: dict, inp: torch.Tensor, params, dtype, cfg: Config
 
     1. Full size: sync and async must reproduce base (same dtype, same kernels). This is the check that
        catches stream races, so it runs on the real configuration.
-    2. Small copy (first CHECK_TOKENS tokens, same weights): every mode against plain fp32 torch.autograd.
-       This catches math bugs. It runs small because an fp32 autograd graph of a big config needs more
-       memory than the benchmark itself (that is what ran out of memory in the first Delta sweep).
+       Without base, sync and async must match each other bitwise instead.
+    2. Small copy (first CHECK_LAYERS blocks and CHECK_TOKENS tokens, same weights): every mode against
+       plain fp32 torch.autograd. This catches math bugs. It runs small because an fp32 autograd copy of a
+       big config needs more memory than the benchmark itself (Delta ran out of memory there twice).
     """
     tol = TOLERANCE[dtype]
     loose = tol if dtype == torch.float32 else 5 * tol  # bf16/fp16 vs fp32 autograd differ by rounding
     results = {m: r.step(inp) for m, r in runners.items()}
     report = {m: dict(loss=res.loss) for m, res in results.items()}
-    if "base" in results:
-        ref = results["base"].grads
+    ref_mode = "base" if "base" in results else ("sync" if {"sync", "async"} <= results.keys() else None)
+    if ref_mode:
+        ref = results[ref_mode].grads
         for m, res in results.items():
-            if m == "base":
+            if m == ref_mode:
                 continue
             worst, ok = _compare(res.grads, ref, tol)
             bitwise = all(torch.equal(g, t) for pair, tpair in zip(res.grads, ref) for g, t in zip(pair, tpair))
-            report[m].update(vs_base_rel_err=worst[2], vs_base_worst=f"block{worst[0]}.{worst[1]}",
+            report[m].update(reference=ref_mode, vs_base_rel_err=worst[2], vs_base_worst=f"block{worst[0]}.{worst[1]}",
                              vs_base_limit=tol, bitwise_equal=bitwise, ok=ok)
             (log.info if ok else log.error)(
-                "  check %-5s vs base     (full size)  worst rel err %.2e at block%d.%s (limit %.0e)%s -> %s",
-                m, worst[2], worst[0], worst[1], tol, ", bitwise identical" if bitwise else "", "PASS" if ok else "FAIL")
+                "  check %-5s vs %-5s    (full size)  worst rel err %.2e at block%d.%s (limit %.0e)%s -> %s",
+                m, ref_mode, worst[2], worst[0], worst[1], tol, ", bitwise identical" if bitwise else "", "PASS" if ok else "FAIL")
 
-    small = Config(cfg.layers, cfg.width, min(cfg.tokens, CHECK_TOKENS))
+    del results  # the grads are the runners' own buffers; nothing to free, but keep no extra references
+
+    layers = cfg.layers
+    explicit = args.checkpoint not in ("even", "all")
+    if not explicit or all(int(v) < CHECK_LAYERS for v in args.checkpoint.split(",")):
+        layers = min(cfg.layers, CHECK_LAYERS)
+    small = Config(layers, cfg.width, min(cfg.tokens, CHECK_TOKENS))
+    small_params = params[:layers]
     x_small = inp[: small.tokens].contiguous()
-    auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in params], x_small.float())[1]
+    auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in small_params], x_small.float())[1]
     for m in runners:
         sync(args.device)  # belt and braces: nothing queued may still use memory the new runner receives
-        r = build_runner(m, params, small, args)
+        r = build_runner(m, small_params, small, args)
         try:
             worst, ok = _compare(r.step(x_small).grads, auto, loose)
         finally:
             r.close()
         report[m].update(vs_autograd_rel_err=worst[2], vs_autograd_worst=f"block{worst[0]}.{worst[1]}",
-                         vs_autograd_limit=loose, vs_autograd_tokens=small.tokens, ok=report[m].get("ok", True) and ok)
+                         vs_autograd_limit=loose, vs_autograd_tokens=small.tokens, vs_autograd_layers=layers, ok=report[m].get("ok", True) and ok)
         (log.info if ok else log.error)(
-            "  check %-5s vs autograd (T=%-5d)    worst rel err %.2e at block%d.%s (limit %.0e) -> %s",
-            m, small.tokens, worst[2], worst[0], worst[1], loose, "PASS" if ok else "FAIL")
+            "  check %-5s vs autograd (L=%d T=%-5d) worst rel err %.2e at block%d.%s (limit %.0e) -> %s",
+            m, layers, small.tokens, worst[2], worst[0], worst[1], loose, "PASS" if ok else "FAIL")
     del auto
     return report
 
