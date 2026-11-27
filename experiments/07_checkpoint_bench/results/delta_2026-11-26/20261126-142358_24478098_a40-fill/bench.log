@@ -1,0 +1,126 @@
+2026-11-26 14:23:58.936 INFO  [gpub042] run directory /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261126-142358_24478098_a40-fill
+2026-11-26 14:23:59.519 INFO  [gpub042] host gpub042.delta.ncsa.illinois.edu | torch 2.14.1+cu126 (CUDA 12.6) | git 9847540780 on nirajan-dev | SLURM job 24478098
+2026-11-26 14:23:59.519 INFO  [gpub042] device NVIDIA A40 (sm_86, 84 SMs, 44.4 GiB)
+2026-11-26 14:23:59.519 INFO  [gpub042] 2 config(s); modes base,sync,async; checkpoint even; slots 2; priority equal; warmup 3; rounds 20
+2026-11-26 14:23:59.519 DEBUG [gpub042] nvidia-smi at start:
+Thu Nov 26 14:23:59 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:85:00.0 Off |                    0 |
+|  0%   39C    P8             31W /  300W |       3MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2026-11-26 14:23:59.520 INFO  [gpub042] [1/2]
+2026-11-26 14:23:59.520 INFO  [gpub042] === config L24_C1600_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-26 14:24:12.192 INFO  [gpub042]   491,520,000 parameters, base activations 9600.0 MiB
+2026-11-26 14:24:14.576 INFO  [gpub042]   check sync  vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-26 14:24:14.638 INFO  [gpub042]   check async vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-26 14:24:14.967 INFO  [gpub042]   check base  vs autograd (T=512  )    worst rel err 1.29e-02 at block3.dW1 (limit 1e-01) -> PASS
+2026-11-26 14:24:15.047 INFO  [gpub042]   check sync  vs autograd (T=512  )    worst rel err 1.29e-02 at block3.dW1 (limit 1e-01) -> PASS
+2026-11-26 14:24:15.126 INFO  [gpub042]   check async vs autograd (T=512  )    worst rel err 1.29e-02 at block3.dW1 (limit 1e-01) -> PASS
+2026-11-26 14:24:16.692 INFO  [gpub042]   memory base  activations    9600.0 MiB, step transient peak 400.0 MiB
+2026-11-26 14:24:16.692 INFO  [gpub042]   memory sync  activations    5200.0 MiB, step transient peak 400.0 MiB
+2026-11-26 14:24:16.692 INFO  [gpub042]   memory async activations    5600.0 MiB, step transient peak 400.0 MiB
+2026-11-26 14:24:21.421 DEBUG [gpub042]   warmup done (3 steps per mode)
+2026-11-26 14:24:22.999 DEBUG [gpub042]   round   1/20  base  489.900  sync  545.043  async  542.685 ms
+2026-11-26 14:24:24.580 DEBUG [gpub042]   round   2/20  sync  544.784  async  541.652  base  494.396 ms
+2026-11-26 14:24:26.162 DEBUG [gpub042]   round   3/20  async  541.799  base  493.740  sync  544.937 ms
+2026-11-26 14:24:27.747 DEBUG [gpub042]   round   4/20  base  494.851  sync  544.298  async  546.102 ms
+2026-11-26 14:24:29.330 DEBUG [gpub042]   round   5/20  sync  543.421  async  546.390  base  492.035 ms
+2026-11-26 14:24:30.916 DEBUG [gpub042]   round   6/20  async  545.501  base  492.562  sync  548.395 ms
+2026-11-26 14:24:32.500 DEBUG [gpub042]   round   7/20  base  492.695  sync  547.756  async  542.200 ms
+2026-11-26 14:24:34.088 DEBUG [gpub042]   round   8/20  sync  547.766  async  544.474  base  495.470 ms
+2026-11-26 14:24:35.675 DEBUG [gpub042]   round   9/20  async  544.796  base  494.987  sync  546.980 ms
+2026-11-26 14:24:37.265 DEBUG [gpub042]   round  10/20  base  496.129  sync  547.484  async  546.290 ms
+2026-11-26 14:24:38.853 DEBUG [gpub042]   round  11/20  sync  547.001  async  545.800  base  494.917 ms
+2026-11-26 14:24:40.439 DEBUG [gpub042]   round  12/20  async  546.417  base  493.548  sync  545.712 ms
+2026-11-26 14:24:42.023 DEBUG [gpub042]   round  13/20  base  492.732  sync  545.877  async  544.046 ms
+2026-11-26 14:24:43.609 DEBUG [gpub042]   round  14/20  sync  546.288  async  545.308  base  493.937 ms
+2026-11-26 14:24:45.195 DEBUG [gpub042]   round  15/20  async  544.646  base  495.069  sync  546.284 ms
+2026-11-26 14:24:46.781 DEBUG [gpub042]   round  16/20  base  495.134  sync  545.450  async  544.827 ms
+2026-11-26 14:24:48.368 DEBUG [gpub042]   round  17/20  sync  545.897  async  545.312  base  495.508 ms
+2026-11-26 14:24:49.957 DEBUG [gpub042]   round  18/20  async  545.136  base  495.780  sync  547.360 ms
+2026-11-26 14:24:51.545 DEBUG [gpub042]   round  19/20  base  495.864  sync  546.737  async  545.448 ms
+2026-11-26 14:24:53.134 DEBUG [gpub042]   round  20/20  sync  546.898  async  545.696  base  495.385 ms
+2026-11-26 14:24:53.134 INFO  [gpub042]   timed 20 rounds x 3 modes in 36.4 s
+2026-11-26 14:24:53.146 INFO  [gpub042]   base  median  494.884 ms (p10  492.510, p90  495.788) = forward  176.538 + backward  318.280
+2026-11-26 14:24:53.146 INFO  [gpub042]   sync  median  546.286 ms (p10  544.736, p90  547.757) = forward  176.678 + backward  369.734
+2026-11-26 14:24:53.146 INFO  [gpub042]   async median  545.222 ms (p10  542.160, p90  546.300) = forward  176.537 + backward  368.292
+2026-11-26 14:24:53.146 INFO  [gpub042]   async vs sync: +0.27% time saved (95% CI +0.20% .. +0.42%)
+2026-11-26 14:24:53.146 INFO  [gpub042]   recompute hidden by async: 2% of the sync-over-base cost
+2026-11-26 14:24:53.715 INFO  [gpub042] [2/2]
+2026-11-26 14:24:53.715 INFO  [gpub042] === config L24_C2048_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-26 14:25:13.826 INFO  [gpub042]   805,306,368 parameters, base activations 12288.0 MiB
+2026-11-26 14:25:16.431 INFO  [gpub042]   check sync  vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-26 14:25:16.530 INFO  [gpub042]   check async vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-26 14:25:16.793 ERROR [gpub042] config L24_C2048_T16384 FAILED (out of memory)
+Traceback (most recent call last):
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 488, in main
+    summaries.append(run_config(cfg, args, samples_file))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 410, in run_config
+    check = {} if args.no_check else check_gradients(runners, inp, params, dtype, cfg, args)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/bench.py", line 296, in check_gradients
+    auto = autograd_reference([(w1.float(), w2.float()) for w1, w2 in params], x_small.float())[1]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/experiments/04_cpu_reference/model.py", line 84, in autograd_reference
+    loss.backward()
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "/u/npaudel1/Asncronous_Activation_Checkpointing/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 61.75 MiB is free. Including non-PyTorch memory, this process has 44.36 GiB memory in use. Of the allocated memory 43.85 GiB is allocated by PyTorch, and 168.25 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-26 14:25:16.806 ERROR [gpub042] memory summary:
+|===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 1            |        cudaMalloc retries: 4         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      |  44897 MiB |  44925 MiB |   1505 GiB |   1461 GiB |
+|---------------------------------------------------------------------------|
+| Active memory         |  44897 MiB |  44925 MiB |   1505 GiB |   1461 GiB |
+|---------------------------------------------------------------------------|
+| Requested memory      |  44897 MiB |  44925 MiB |   1505 GiB |   1461 GiB |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   |  45070 MiB |  45106 MiB |  83240 MiB |  38170 MiB |
+|---------------------------------------------------------------------------|
+| Non-releasable memory | 176381 KiB | 368894 KiB | 322057 MiB | 321885 MiB |
+|---------------------------------------------------------------------------|
+| Allocations           |     556    |     564    |   14936    |   14380    |
+|---------------------------------------------------------------------------|
+| Active allocs         |     556    |     564    |   14936    |   14380    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |     530    |     590    |    1131    |     601    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |      17    |      19    |    4161    |    4144    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+2026-11-26 14:25:17.689 INFO  [gpub042] summary (1 ok, 1 failed):
+| config | dtype | base ms | sync ms | async ms | async saves vs sync (95% CI) | recompute hidden | act MiB base / sync / async | status |
+|---|---|---:|---:|---:|---|---:|---|---|
+| L24_C1600_T16384 | bf16 | 494.88 | 546.29 | 545.22 | +0.27% (+0.20 .. +0.42) | 2% | 9600.00 / 5200.00 / 5600.00 | ok |
+| L24_C2048_T16384 | bf16 | - | - | - | - | - | - / - / - | oom |
+2026-11-26 14:25:17.689 INFO  [gpub042] results in /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261126-142358_24478098_a40-fill

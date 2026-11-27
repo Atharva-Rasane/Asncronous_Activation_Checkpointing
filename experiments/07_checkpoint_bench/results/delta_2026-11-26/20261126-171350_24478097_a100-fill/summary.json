@@ -1,0 +1,95 @@
+[
+  {
+    "config": "L24_C2048_T8192",
+    "layers": 24,
+    "width": 2048,
+    "tokens": 8192,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "loss": 0.76953125,
+        "vs_autograd_rel_err": 0.014913061358658592,
+        "vs_autograd_worst": "block8.dW1",
+        "vs_autograd_limit": 0.1,
+        "vs_autograd_tokens": 512,
+        "ok": true
+      },
+      "sync": {
+        "loss": 0.76953125,
+        "vs_base_rel_err": 0.0,
+        "vs_base_worst": "block0.dW1",
+        "vs_base_limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "vs_autograd_rel_err": 0.014913061358658592,
+        "vs_autograd_worst": "block8.dW1",
+        "vs_autograd_limit": 0.1,
+        "vs_autograd_tokens": 512
+      },
+      "async": {
+        "loss": 0.76953125,
+        "vs_base_rel_err": 0.0,
+        "vs_base_worst": "block0.dW1",
+        "vs_base_limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "vs_autograd_rel_err": 0.014913061358658592,
+        "vs_autograd_worst": "block8.dW1",
+        "vs_autograd_limit": 0.1,
+        "vs_autograd_tokens": 512
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 175.32776069641113,
+        "p10_ms": 174.85340957641603,
+        "p90_ms": 175.8444625854492,
+        "forward_ms": 63.041425704956055,
+        "backward_ms": 112.2835693359375,
+        "wall_ms": 175.37128902040422,
+        "activation_mib": 6144.0,
+        "step_transient_peak_mib": 256.0
+      },
+      "sync": {
+        "median_ms": 193.23371124267578,
+        "p10_ms": 192.728035736084,
+        "p90_ms": 193.51631393432618,
+        "forward_ms": 63.12609672546387,
+        "backward_ms": 130.02135467529297,
+        "wall_ms": 193.27940547373146,
+        "activation_mib": 3328.0,
+        "step_transient_peak_mib": 256.0
+      },
+      "async": {
+        "median_ms": 192.0129623413086,
+        "p10_ms": 191.53262596130372,
+        "p90_ms": 192.35121803283693,
+        "forward_ms": 62.97247886657715,
+        "backward_ms": 129.01326751708984,
+        "wall_ms": 192.08584795705974,
+        "activation_mib": 3584.0,
+        "step_transient_peak_mib": 256.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.005878482378537465,
+      "ci95": [
+        0.005056648948156456,
+        0.0074263225765749345
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.1019750025521903,
+      "ci95": [
+        0.09924806994507276,
+        0.10374381951628606
+      ]
+    },
+    "hidden_fraction": 0.06817559884425389
+  }
+]
