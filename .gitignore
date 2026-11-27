@@ -33,3 +33,6 @@ experiments/07_checkpoint_bench/runs/*
 !experiments/07_checkpoint_bench/runs/.gitkeep
 experiments/08_zero_async/runs/*
 !experiments/08_zero_async/runs/.gitkeep
+
+# Explainer pages / slides built from the results (published as artifacts, not tracked)
+presentation/
