@@ -1,0 +1,8 @@
+zero3+sync               ReduceScatter n/step   24  kernel ms/step  10.8  overlapped by recompute   0.0  avg us   451
+zero3+sync               AllGather     n/step   48  kernel ms/step  17.6  overlapped by recompute   0.0  avg us   366
+zero3+async              ReduceScatter n/step   24  kernel ms/step  13.2  overlapped by recompute   0.0  avg us   550
+zero3+async              AllGather     n/step   48  kernel ms/step  21.0  overlapped by recompute   0.3  avg us   437
+zero3+prefetch2+sync     ReduceScatter n/step   24  kernel ms/step  10.9  overlapped by recompute   0.0  avg us   454
+zero3+prefetch2+sync     AllGather     n/step   48  kernel ms/step  35.8  overlapped by recompute   0.0  avg us   746
+zero3+prefetch2+async    ReduceScatter n/step   24  kernel ms/step  22.1  overlapped by recompute  11.0  avg us   921
+zero3+prefetch2+async    AllGather     n/step   48  kernel ms/step  42.4  overlapped by recompute  11.7  avg us   884

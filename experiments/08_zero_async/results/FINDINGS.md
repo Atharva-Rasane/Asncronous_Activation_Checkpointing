@@ -18,16 +18,32 @@ With 2 blocks of prefetch, async recompute gives back most of the overlap that p
 exposed communication 9.4 → 26.4 ms, the no-prefetch level is 25.1). The small model's steps are ~22 ms and
 partly launch-bound, so its job-to-job spread is large (its prefetch2 baseline ranged 20.0–24.1 ms).
 
-**Mechanism, partly confirmed by Nsight (batch 3):** in the async run the NCCL all-gather kernels take 18%
-longer (724 → 853 µs each, GPU 0), and 27% of all-gather time runs concurrently with recompute kernels. That
-is SM/memory-bandwidth contention, but it only accounts for ~6 ms per step (48 gathers × 0.13 ms) of the
-~17 ms rise in exposed communication. The rest must come from *when* the gathers start relative to when
-backward needs them, which this trace (no NVTX ranges in `bench_zero.py`) cannot attribute yet.
+**Mechanism, found with Nsight + NVTX (batch 4): async recompute slows down the *reduce-scatters*, which
+backward waits for in full.** `comm_ms` ("exposed communication") counts every time the compute stream waits
+for a collective, and the gradient reduce-scatter is synchronous: backward of block l waits for its whole
+reduce-scatter. In `zero3+prefetch2`, GPU 0, per timed step:
+
+| | reduce-scatter kernels | of which run alongside recompute | all-gather kernels | of which alongside recompute |
+| --- | --- | ---: | --- | ---: |
+| sync recompute | 10.9 ms (454 µs each) | 0.0 ms | 35.8 ms (746 µs) | 0.0 ms |
+| async recompute | **22.1 ms (921 µs each)** | **11.0 ms** | 42.4 ms (884 µs) | 11.7 ms |
+
+The reduce-scatters take twice as long when recompute kernels run beside them, and that +11 ms is directly
+on the critical path. That is most of the +18 ms rise in exposed communication (9.6 → 27.6 ms in this job);
+the rest is the waits for all-gathers that are slowed the same way. The all-gathers being slower matters less,
+because prefetch hides them. Without prefetch, recompute on the recovery stream is gated by its own
+on-demand gather, so it rarely coincides with a reduce-scatter (0.0 ms overlap; reduce-scatter 451 → 550 µs).
+With prefetch, its weights are already there, and recompute runs exactly while backward's reduce-scatters do.
+
+Why the kernels slow down: NCCL collectives are ordinary CUDA kernels that need SMs and memory bandwidth.
+A recompute GEMM fills the SMs, so the NCCL kernel gets fewer of them and copies slower.
 
 Also measured: prefetching 1 block ahead makes ZeRO-3 3.55% ± 0.30% faster (exposed communication 25 → 9.5 ms);
 2 blocks ahead adds nothing. Checkpointing every other block saves 2.8 GiB of activations per GPU (6976 →
 4160 MiB) and costs ~19 ms of recompute (+9.4% with prefetch 1, sync).
 
+Nsight analysis: [`delta_2026-11-27/nsys_comm_overlap.py`](delta_2026-11-27/nsys_comm_overlap.py) and its
+output [`delta_2026-11-27/nsys_comm_overlap.txt`](delta_2026-11-27/nsys_comm_overlap.txt).
 Full tables: [`delta_2026-11-24/combo_aggregate.md`](delta_2026-11-24/combo_aggregate.md) (medium),
 [`delta_2026-11-26/combo_small_aggregate.md`](delta_2026-11-26/combo_small_aggregate.md),
 [`delta_2026-11-26/combo_large_aggregate.md`](delta_2026-11-26/combo_large_aggregate.md), paired numbers in
@@ -126,10 +142,19 @@ All correctness checks passed (3.5e-7). `large` = 32 blocks, width 3072, 4096 to
   queries in [`delta_2026-11-26/nsys_analysis.sql`](delta_2026-11-26/nsys_analysis.sql). The `.nsys-rep` (7 MB)
   stays out of git (Delta and the local `runs/`).
 
+## Batch 4 (2026-11-27, code `79212cc`): Nsight with NVTX ranges
+
+Raw data: [`delta_2026-11-27/`](delta_2026-11-27/). Job `24635171`: `NSYS=1`, medium, `--stages 3 --prefetch 0,2
+--recompute sync,async --warmup 2 --rounds 5 --no-check --nvtx`. The timings reproduce the repeats: prefetch 2,
+sync 224.9 vs async 230.0 ms, exposed communication 9.6 vs 27.6 ms. The `.nsys-rep` (14 MB) stays out of git.
+NVTX ranges per block (`fwd bN`, `bwd bN`, `gather issue vV bN`, `gather wait vV bN <lane>`, `recompute bN`,
+`reduce-scatter bN`) map every kernel to a block and a lane; the table in the summary comes from them.
+
 ## Next
 
-1. Add NVTX ranges to `bench_zero.py` (per block: forward, backward, recompute, gather issue/wait) and retrace,
-   to see whether the gathers are issued late or merely run slower, i.e. where the other ~11 ms comes from.
-2. Ways to make them cooperate: give the NCCL/compute stream priority over recompute, limit recompute to
-   phases where no gather is in flight, or cap recompute's SM share.
+1. **Test the mechanism with a fix that needs no code:** `TORCH_NCCL_HIGH_PRIORITY=1` puts NCCL's streams at
+   high priority, so the GPU schedules collective kernels ahead of queued recompute kernels. If
+   reduce-scatters go back to ~450 µs and async wins again with prefetch, the mechanism is confirmed.
+2. Make the reduce-scatter asynchronous (`async_op=True`, waited before the optimizer), as FSDP does, so a slow
+   reduce-scatter is no longer on backward's critical path.
 3. Fix the default lr for depth (known issue above).
