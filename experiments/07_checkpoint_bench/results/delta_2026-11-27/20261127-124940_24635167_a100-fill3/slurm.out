@@ -1,0 +1,32 @@
+job 24635167 on gpua055.delta.ncsa.illinois.edu | partition gpuA100x4 | gpus 0 | 2026-11-27T12:49:31-06:00
+git 265fcc2 on nirajan-dev
+NVIDIA A100-SXM4-40GB, 595.71.05, 40960 MiB, 1410 MHz
+2026-11-27 12:49:40.241 INFO  [gpua055] run directory /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261127-124940_24635167_a100-fill3
+2026-11-27 12:49:40.910 INFO  [gpua055] host gpua055.delta.ncsa.illinois.edu | torch 2.14.1+cu126 (CUDA 12.6) | git 265fcc246d on nirajan-dev | SLURM job 24635167
+2026-11-27 12:49:40.910 INFO  [gpua055] device NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, 39.5 GiB)
+2026-11-27 12:49:40.910 INFO  [gpua055] 1 config(s); modes base,sync,async; checkpoint even; slots 2; priority equal; warmup 3; rounds 20
+2026-11-27 12:49:40.914 INFO  [gpua055] [1/1]
+2026-11-27 12:49:40.914 INFO  [gpua055] === config L24_C2048_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-27 12:50:01.240 INFO  [gpua055]   805,306,368 parameters, base activations 12288.0 MiB
+2026-11-27 12:50:03.360 INFO  [gpua055]   check sync  vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-27 12:50:03.406 INFO  [gpua055]   check async vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+[W1127 12:50:03.040387991 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18087936, total: 42405855232).
+2026-11-27 12:50:03.596 INFO  [gpua055]   check base  vs autograd (L=4 T=512  ) worst rel err 8.34e-03 at block3.dW1 (limit 1e-01) -> PASS
+2026-11-27 12:50:03.608 INFO  [gpua055]   check sync  vs autograd (L=4 T=512  ) worst rel err 8.34e-03 at block3.dW1 (limit 1e-01) -> PASS
+2026-11-27 12:50:03.620 INFO  [gpua055]   check async vs autograd (L=4 T=512  ) worst rel err 8.34e-03 at block3.dW1 (limit 1e-01) -> PASS
+[W1127 12:50:03.587954147 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7602176, total: 42405855232).
+2026-11-27 12:50:04.734 INFO  [gpua055]   memory base  activations   12288.0 MiB, step transient peak 512.0 MiB
+2026-11-27 12:50:04.734 INFO  [gpua055]   memory sync  activations    6656.0 MiB, step transient peak 512.0 MiB
+2026-11-27 12:50:04.734 INFO  [gpua055]   memory async activations    7168.0 MiB, step transient peak 512.0 MiB
+2026-11-27 12:50:30.303 INFO  [gpua055]   timed 20 rounds x 3 modes in 25.6 s
+2026-11-27 12:50:30.314 INFO  [gpua055]   base  median  347.851 ms (p10  347.073, p90  348.903) = forward  124.233 + backward  223.498
+2026-11-27 12:50:30.314 INFO  [gpua055]   sync  median  382.340 ms (p10  381.590, p90  383.105) = forward  124.297 + backward  257.986
+2026-11-27 12:50:30.314 INFO  [gpua055]   async median  381.155 ms (p10  380.105, p90  382.278) = forward  124.288 + backward  256.808
+2026-11-27 12:50:30.315 INFO  [gpua055]   async vs sync: +0.26% time saved (95% CI +0.14% .. +0.54%)
+2026-11-27 12:50:30.315 INFO  [gpua055]   recompute hidden by async: 3% of the sync-over-base cost
+2026-11-27 12:50:30.527 INFO  [gpua055] summary (1 ok, 0 failed):
+| config | dtype | base ms | sync ms | async ms | async saves vs sync (95% CI) | recompute hidden | act MiB base / sync / async | status |
+|---|---|---:|---:|---:|---|---:|---|---|
+| L24_C2048_T16384 | bf16 | 347.85 | 382.34 | 381.15 | +0.26% (+0.14 .. +0.54) | 3% | 12288.00 / 6656.00 / 7168.00 | ok |
+2026-11-27 12:50:30.527 INFO  [gpua055] results in /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261127-124940_24635167_a100-fill3
+bench.py exited with status 0 at 2026-11-27T12:50:32-06:00

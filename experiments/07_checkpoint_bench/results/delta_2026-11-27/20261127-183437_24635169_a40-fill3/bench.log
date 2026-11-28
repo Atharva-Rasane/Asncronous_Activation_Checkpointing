@@ -1,0 +1,68 @@
+2026-11-27 18:34:37.602 INFO  [gpub082] run directory /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261127-183437_24635169_a40-fill3
+2026-11-27 18:34:38.009 INFO  [gpub082] host gpub082.delta.ncsa.illinois.edu | torch 2.14.1+cu126 (CUDA 12.6) | git 265fcc246d on nirajan-dev | SLURM job 24635169
+2026-11-27 18:34:38.009 INFO  [gpub082] device NVIDIA A40 (sm_86, 84 SMs, 44.4 GiB)
+2026-11-27 18:34:38.009 INFO  [gpub082] 1 config(s); modes base,sync,async; checkpoint even; slots 2; priority equal; warmup 3; rounds 20
+2026-11-27 18:34:38.009 DEBUG [gpub082] nvidia-smi at start:
+Fri Nov 27 18:34:37 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A40                     On  |   00000000:07:00.0 Off |                    0 |
+|  0%   52C    P0             91W /  300W |       3MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2026-11-27 18:34:38.011 INFO  [gpub082] [1/1]
+2026-11-27 18:34:38.011 INFO  [gpub082] === config L24_C2048_T16384  (dtype bf16, device cuda, modes base,sync,async)
+2026-11-27 18:34:58.550 INFO  [gpub082]   805,306,368 parameters, base activations 12288.0 MiB
+2026-11-27 18:35:01.996 INFO  [gpub082]   check sync  vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-27 18:35:02.094 INFO  [gpub082]   check async vs base     (full size)  worst rel err 0.00e+00 at block0.dW1 (limit 2e-02), bitwise identical -> PASS
+2026-11-27 18:35:02.280 INFO  [gpub082]   check base  vs autograd (L=4 T=512  ) worst rel err 7.02e-03 at block3.dW1 (limit 1e-01) -> PASS
+2026-11-27 18:35:02.304 INFO  [gpub082]   check sync  vs autograd (L=4 T=512  ) worst rel err 7.02e-03 at block3.dW1 (limit 1e-01) -> PASS
+2026-11-27 18:35:02.329 INFO  [gpub082]   check async vs autograd (L=4 T=512  ) worst rel err 7.02e-03 at block3.dW1 (limit 1e-01) -> PASS
+2026-11-27 18:35:04.806 INFO  [gpub082]   memory base  activations   12288.0 MiB, step transient peak 512.0 MiB
+2026-11-27 18:35:04.806 INFO  [gpub082]   memory sync  activations    6656.0 MiB, step transient peak 512.0 MiB
+2026-11-27 18:35:04.806 INFO  [gpub082]   memory async activations    7168.0 MiB, step transient peak 512.0 MiB
+2026-11-27 18:35:12.276 DEBUG [gpub082]   warmup done (3 steps per mode)
+2026-11-27 18:35:14.776 DEBUG [gpub082]   round   1/20  base  781.639  sync  858.629  async  859.036 ms
+2026-11-27 18:35:17.276 DEBUG [gpub082]   round   2/20  sync  859.445  async  859.290  base  780.967 ms
+2026-11-27 18:35:19.777 DEBUG [gpub082]   round   3/20  async  857.893  base  782.777  sync  859.813 ms
+2026-11-27 18:35:22.277 DEBUG [gpub082]   round   4/20  base  781.613  sync  860.391  async  857.896 ms
+2026-11-27 18:35:24.780 DEBUG [gpub082]   round   5/20  sync  860.818  async  859.297  base  781.345 ms
+2026-11-27 18:35:27.282 DEBUG [gpub082]   round   6/20  async  860.195  base  780.951  sync  860.670 ms
+2026-11-27 18:35:29.787 DEBUG [gpub082]   round   7/20  base  781.763  sync  861.943  async  860.897 ms
+2026-11-27 18:35:32.291 DEBUG [gpub082]   round   8/20  sync  862.070  async  860.817  base  780.608 ms
+2026-11-27 18:35:34.796 DEBUG [gpub082]   round   9/20  async  858.853  base  783.491  sync  861.733 ms
+2026-11-27 18:35:37.303 DEBUG [gpub082]   round  10/20  base  782.831  sync  862.474  async  860.748 ms
+2026-11-27 18:35:39.810 DEBUG [gpub082]   round  11/20  sync  861.678  async  862.364  base  783.248 ms
+2026-11-27 18:35:42.314 DEBUG [gpub082]   round  12/20  async  858.905  base  783.319  sync  860.979 ms
+2026-11-27 18:35:44.824 DEBUG [gpub082]   round  13/20  base  782.726  sync  863.271  async  863.461 ms
+2026-11-27 18:35:47.330 DEBUG [gpub082]   round  14/20  sync  862.610  async  859.829  base  782.885 ms
+2026-11-27 18:35:49.838 DEBUG [gpub082]   round  15/20  async  860.200  base  783.520  sync  863.829 ms
+2026-11-27 18:35:52.348 DEBUG [gpub082]   round  16/20  base  785.353  sync  863.105  async  860.759 ms
+2026-11-27 18:35:54.858 DEBUG [gpub082]   round  17/20  sync  863.426  async  861.180  base  784.751 ms
+2026-11-27 18:35:57.369 DEBUG [gpub082]   round  18/20  async  863.516  base  784.215  sync  862.553 ms
+2026-11-27 18:35:59.883 DEBUG [gpub082]   round  19/20  base  785.094  sync  864.271  async  864.246 ms
+2026-11-27 18:36:02.394 DEBUG [gpub082]   round  20/20  sync  864.083  async  862.105  base  784.215 ms
+2026-11-27 18:36:02.394 INFO  [gpub082]   timed 20 rounds x 3 modes in 57.6 s
+2026-11-27 18:36:02.405 INFO  [gpub082]   base  median  782.858 ms (p10  780.965, p90  784.785) = forward  276.407 + backward  506.400
+2026-11-27 18:36:02.405 INFO  [gpub082]   sync  median  862.006 ms (p10  859.776, p90  863.854) = forward  276.210 + backward  585.812
+2026-11-27 18:36:02.405 INFO  [gpub082]   async median  860.474 ms (p10  858.758, p90  863.467) = forward  276.275 + backward  584.315
+2026-11-27 18:36:02.405 INFO  [gpub082]   async vs sync: +0.19% time saved (95% CI +0.04% .. +0.25%)
+2026-11-27 18:36:02.406 INFO  [gpub082]   recompute hidden by async: 2% of the sync-over-base cost
+2026-11-27 18:36:03.651 INFO  [gpub082] summary (1 ok, 0 failed):
+| config | dtype | base ms | sync ms | async ms | async saves vs sync (95% CI) | recompute hidden | act MiB base / sync / async | status |
+|---|---|---:|---:|---:|---|---:|---|---|
+| L24_C2048_T16384 | bf16 | 782.86 | 862.01 | 860.47 | +0.19% (+0.04 .. +0.25) | 2% | 12288.00 / 6656.00 / 7168.00 | ok |
+2026-11-27 18:36:03.651 INFO  [gpub082] results in /u/npaudel1/Asncronous_Activation_Checkpointing/experiments/07_checkpoint_bench/runs/20261127-183437_24635169_a40-fill3
