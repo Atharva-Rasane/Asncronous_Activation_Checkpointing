@@ -1,6 +1,6 @@
 # 07 findings: async vs sync recompute on one GPU (NCSA Delta)
 
-Raw data: one folder per SLURM job in [`delta_2026-11-18/`](delta_2026-11-18/) and [`delta_2026-11-26/`](delta_2026-11-26/) (`bench.log`, `env.json`,
+Raw data: one folder per SLURM job in [`delta_2026-11-18/`](delta_2026-11-18/), [`delta_2026-11-26/`](delta_2026-11-26/) and [`delta_2026-11-27/`](delta_2026-11-27/) (`bench.log`, `env.json`,
 `samples.jsonl`, `summary.*`, `slurm.out`), merged in [`delta_2026-11-18/all_runs.csv`](delta_2026-11-18/all_runs.csv).
 Code: commit `c4e326c`. All runs bf16, 24 GPT-2-style MLP blocks unless noted, every other block
 checkpointed, 2 async slots, 3 warmup + 20 interleaved timed rounds per mode. Every reported config passed
@@ -82,12 +82,25 @@ cancelled.
 
   These continue the batch-1 trend: the bigger the kernels, the less async can hide (A40 at the largest size
   hides only 2%).
-- **Still out of memory: C2048 × T16384 (A100 and A40) and `large` (L48 C1600 T8192).** All three fail inside
-  the small-copy autograd check, not in the benchmark: the check makes fp32 copies of *every* weight (for L48
-  C1600 that is 3.9 GB, plus 3.9 GB of fp32 gradients) while the three full-size runners are still resident.
-  The 512-token cut shrank the activations but not the weights. Possible fix: check autograd on the first few
-  blocks only (a math bug shows up in any block), or run the autograd check before building the full-size
-  runners.
+- **Still out of memory: C2048 × T16384 (A100 and A40) and `large` (L48 C1600 T8192).** All three failed inside
+  the small-copy autograd check, not in the benchmark: the check made fp32 copies of *every* weight while the
+  three full-size runners were resident. Fixed in `265fcc2`: the autograd check runs on the first 4 blocks only
+  (a math bug shows up in any block); the full-size sync/async-vs-base race check is unchanged.
+
+**Attempt 3 (2026-11-27, code `265fcc2`), raw data [`delta_2026-11-27/`](delta_2026-11-27/):** jobs `24635167`,
+`24635169`, `24635170`, with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`. All three fit and passed every
+check (bitwise vs base at full size; within 8.3e-3 of fp32 autograd on L=4 T=512, limit 0.1).
+
+| GPU | config | base / sync / async ms | saves | hidden |
+| --- | --- | --- | --- | ---: |
+| A100 | L24 C2048 T16384 | 347.85 / 382.34 / 381.15 | +0.26% (0.14 .. 0.54) | 3% |
+| A40 | L24 C2048 T16384 | 782.86 / 862.01 / 860.47 | +0.19% (0.04 .. 0.25) | 2% |
+| A100 | L48 C1600 T8192 (`large`) | 234.23 / 258.17 / 255.06 | +1.25% (1.10 .. 1.35) | 13% |
+
+**The size sweep is now complete.** At the largest kernels (C2048, T16384) async hides only 2–3% of the
+recompute: every GEMM fills the GPU, so the recovery stream has no idle SMs to use. Depth does not hurt the
+way width and tokens do: 48 blocks at C1600 T8192 save +1.25%, about the same as 24 blocks (+1.30%,
+batch 1), because what matters is the size of each kernel, not how many there are.
 
 ## Caveats
 

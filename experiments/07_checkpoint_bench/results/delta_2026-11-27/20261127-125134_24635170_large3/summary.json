@@ -1,0 +1,100 @@
+[
+  {
+    "config": "L48_C1600_T8192",
+    "layers": 48,
+    "width": 1600,
+    "tokens": 8192,
+    "dtype": "bf16",
+    "device": "cuda",
+    "slots": 2,
+    "checkpoint": "even",
+    "priority": "equal",
+    "status": "ok",
+    "check": {
+      "base": {
+        "loss": 0.76953125,
+        "vs_autograd_rel_err": 0.00555507026977112,
+        "vs_autograd_worst": "block3.dW1",
+        "vs_autograd_limit": 0.1,
+        "vs_autograd_tokens": 512,
+        "vs_autograd_layers": 4,
+        "ok": true
+      },
+      "sync": {
+        "loss": 0.76953125,
+        "reference": "base",
+        "vs_base_rel_err": 0.0,
+        "vs_base_worst": "block0.dW1",
+        "vs_base_limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "vs_autograd_rel_err": 0.00555507026977112,
+        "vs_autograd_worst": "block3.dW1",
+        "vs_autograd_limit": 0.1,
+        "vs_autograd_tokens": 512,
+        "vs_autograd_layers": 4
+      },
+      "async": {
+        "loss": 0.76953125,
+        "reference": "base",
+        "vs_base_rel_err": 0.0,
+        "vs_base_worst": "block0.dW1",
+        "vs_base_limit": 0.02,
+        "bitwise_equal": true,
+        "ok": true,
+        "vs_autograd_rel_err": 0.00555507026977112,
+        "vs_autograd_worst": "block3.dW1",
+        "vs_autograd_limit": 0.1,
+        "vs_autograd_tokens": 512,
+        "vs_autograd_layers": 4
+      }
+    },
+    "modes": {
+      "base": {
+        "median_ms": 234.22650146484375,
+        "p10_ms": 233.53092727661132,
+        "p90_ms": 235.1777770996094,
+        "forward_ms": 81.69108963012695,
+        "backward_ms": 152.48223876953125,
+        "wall_ms": 234.2767211375758,
+        "activation_mib": 9600.0,
+        "step_transient_peak_mib": 200.0
+      },
+      "sync": {
+        "median_ms": 258.1683349609375,
+        "p10_ms": 257.39738540649415,
+        "p90_ms": 258.7357551574707,
+        "forward_ms": 81.51742553710938,
+        "backward_ms": 176.54572296142578,
+        "wall_ms": 258.2197805168107,
+        "activation_mib": 5000.0,
+        "step_transient_peak_mib": 200.0
+      },
+      "async": {
+        "median_ms": 255.06341552734375,
+        "p10_ms": 254.46344223022462,
+        "p90_ms": 255.47966766357422,
+        "forward_ms": 81.50300598144531,
+        "backward_ms": 173.46733856201172,
+        "wall_ms": 255.12127205729485,
+        "activation_mib": 5200.0,
+        "step_transient_peak_mib": 200.0
+      }
+    },
+    "async_saving_vs_sync": {
+      "median": 0.012514908874281876,
+      "ci95": [
+        0.010959470195662818,
+        0.01346503975731509
+      ]
+    },
+    "sync_overhead_vs_base": {
+      "median": 0.10143080702427423,
+      "ci95": [
+        0.09965020031654165,
+        0.10335721017150236
+      ]
+    },
+    "hidden_fraction": 0.12968595049749784
+  }
+]
