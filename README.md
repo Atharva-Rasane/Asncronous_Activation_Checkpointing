@@ -25,3 +25,11 @@ Atharva Rasane and Nirajan Paudel
 Activation checkpointing saves GPU memory by discarding some forward-pass activations and recomputing them during backpropagation. In a synchronous schedule, backward waits for those activations to be reconstructed. We set out to see whether the GPU could recompute an earlier segment while calculating gradients for a later one, reducing the cost of checkpointing while preserving its memory savings and gradient correctness.
 
 PaReprop demonstrated this kind of overlap in reversible networks. Our proposal asked whether it could work in ordinary networks, where recomputation starts from a saved activation. The project explored CUDA streams and kernel fusion as ways to overlap the work, and prepared Checkmate to choose what to save and recompute under a memory budget. The distributed part of the project asked how checkpointed ZeRO-2 compares with ZeRO-3 in throughput and peak GPU memory. [Project proposal](Project_Proposal.pdf) · [Presentation](Presentation.pdf)
+
+## Results
+
+### Experiment 1 · Asynchronous activation checkpointing
+
+Ma et al.’s Async-Checkpoint studies asynchronous execution as a way to reduce the overhead of gradient checkpointing. Experiment 1 tests the same broad idea in native CUDA. A separate stream recomputes an earlier transformer block while the main stream computes gradients for a later block. Both checkpointed modes replay the same blocks. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
+
+On GPT-2 124M at 128 tokens, asynchronous replay reduced mean step time from **10.08 ms to 9.54 ms**, a modest **5.4% reduction** relative to synchronous replay over 120 measured steps per mode. The no-checkpoint baseline took **8.68 ms** per step. Nsight Systems confirmed that recomputation and backward kernels overlapped. [Experiment 1 benchmark and profiler details](experiments/experiment1/README.md)
