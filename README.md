@@ -32,17 +32,9 @@ PaReprop demonstrated this kind of overlap in reversible networks. Our proposal 
 
 #### Two-stream method
 
-Ma et al.’s Async-Checkpoint studies asynchronous execution as a way to reduce the overhead of gradient checkpointing. We tested the same broad idea in native CUDA on comparable workloads. We did not reproduce the paper’s experiments directly. A separate stream recomputes an earlier transformer block while the main stream computes gradients for a later block. Both checkpointed modes replay the same blocks. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
+Async-Checkpoint studies how asynchronous execution can reduce gradient checkpointing overhead. We tested the same idea with two CUDA streams. One stream recomputed an earlier block’s activations while the other computed gradients for a later block. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
 
-In the native CUDA screen at 128 tokens, the observed gain fell from **7.20%** for the smallest GPT-2 configuration to **2.59%** for the wider 24-layer configuration. At each shape, both modes replayed the same blocks with the same kernels. The screen used 36 measured steps per mode, and a separate confirmation of the smallest shape had a confidence interval that included zero. [Shape sweep and confirmation](experiments/experiment1/notes/shape_fit.md)
-
-| GPT-2 workload at 128 tokens | Synchronous step | Asynchronous step | Reduction |
-| --- | ---: | ---: | ---: |
-| 6 layers | 4.740 ms | 4.399 ms | 7.20% |
-| 12 layers | 9.474 ms | 8.896 ms | 6.11% |
-| 24 layers, width 1,024 | 20.237 ms | 19.713 ms | 2.59% |
-
-In a separate 2,048-wide Dense → GELU benchmark, the benefit was negligible. Synchronous took **27.065 ms** per step and asynchronous took **26.888 ms**, a **0.65%** reduction over 240 measured steps per mode. Both modes replayed the same layers, and all tested gradients matched exactly. The GPT-2 sweep changed depth as well as width, and the 2,048-wide benchmark used a different architecture. These runs show the benefit tapering off in the selected workloads. [Repeated-layer benchmark](experiments/experiment1/notes/identical_layers.md)
+We could not reproduce the paper’s exact implementation or make a one-to-one comparison. In our native CUDA tests, some smaller, narrower configurations showed modest speedups over synchronous checkpointing. The benefit generally diminished on the larger configurations we tested and was negligible in the 2,048-wide benchmark. We did not reproduce a meaningful speedup on that wider workload. [GPT-2 shape sweep](experiments/experiment1/notes/shape_fit.md) · [Wide-layer benchmark](experiments/experiment1/notes/identical_layers.md)
 
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
