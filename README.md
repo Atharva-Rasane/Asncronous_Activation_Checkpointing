@@ -2,6 +2,20 @@
 
 Atharva Rasane and Nirajan Paudel
 
+## Summary
+
+We built and validated asynchronous activation checkpointing with two CUDA streams and demonstrated overlap inside a fused CUDA kernel. Some small workloads improved, but larger tests showed little or no speedup. We used the fallback specified in the presentation and tested synchronous Checkmate checkpointing in ZeRO-2 against uncheckpointed ZeRO-3 on 16 A40 GPUs. At the same microbatch, ZeRO-2 used **26% less peak allocated memory** and delivered **28% fewer tokens/s**. That memory headroom let ZeRO-2 double its microbatch and reach **5.3% higher throughput** than the ZeRO-3 baseline in a three-step trial.
+
+## Proposal and presentation commitments
+
+| Commitment | Outcome and evidence |
+| --- | --- |
+| [Goal 1 · Implement, verify, and characterize asynchronous checkpointing](Presentation.pdf#page=8) | Implemented replay on a dedicated CUDA stream with events and verified gradients against the uncheckpointed baseline. Measured modest gains on some small shapes, diminishing gains on wider workloads, and cases where async ran slower. The profiler captures show when kernels overlap and what happens to elapsed time. See [Goal 1 results](#goal-1--implement-and-verify-asynchronous-activation-checkpointing). |
+| [Goal 2 · Adapt Checkmate for asynchronous scheduling](Presentation.pdf#page=11) | Integrated Checkmate and tested executing its fixed replay schedule asynchronously. The planned overlap-aware solver extension depended on useful speedups in Goal 1 and was left unfinished. See [Goal 2 results](#goal-2--adapt-checkmate-for-asynchronous-recomputation). |
+| [Goal 3 · Compare checkpointed ZeRO-2 and ZeRO-3 on a cluster](Presentation.pdf#page=12) | Completed the [synchronous Checkmate fallback](Presentation.pdf#page=14) on Delta. The matched-microbatch comparison ran for 30 measured steps per configuration. The larger-microbatch result came from a three-step trial. See [Goal 3 results](#goal-3--compare-zero-2-with-activation-checkpointing-against-zero-3). |
+| [Proposal · Compare four checkpointing modes and test a hierarchical model](Project_Proposal.pdf#page=2) | The main comparison covered no checkpointing, custom synchronous replay, and custom asynchronous replay. It used native CUDA and a separate PyTorch benchmark, with sweeps over width and token count. The plan also called for a PyTorch built-in checkpointing control and an end-to-end hierarchical architecture test. Those two comparisons remain open. |
+| [Proposal · Explore overlap with multi-GPU communication, if time permits](Project_Proposal.pdf#page=2) | A separate four-A100 study compared async and sync replay with different weight prefetch depths. Async helped with on-demand weight gathers and became slower at two-block prefetch on the 805M and 2.4B workloads. See the [communication-overlap study](experiments/nirajan_experiments/08_zero_async/results/FINDINGS.md). |
+
 ## Repository navigation
 
 | Where to look | What it covers |
@@ -14,6 +28,7 @@ Atharva Rasane and Nirajan Paudel
 | [Experiment 4 · ZeRO-2 vs. ZeRO-3](experiments/experiment4/README.md) | Runs the main distributed comparison on Delta between Checkmate-optimized ZeRO-2 with synchronous activation checkpointing and a ZeRO-3 baseline. |
 | [Experiment 5 · Weight prefetch](experiments/experiment5/README.md) | An untested follow-up that explores prefetching sharded model weights for activation recomputation. |
 | [Nirajan's experiments](experiments/nirajan_experiments/README.md) | CPU reference, GPU simulation, checkpoint benchmarks, and ZeRO implementations. |
+| [Poster and print cutouts](poster/) | Printable figures, project overview, and text for each goal. |
 
 ### Output files
 
@@ -51,6 +66,10 @@ Several implementation attempts also ran slower with asynchronous checkpointing.
 
 The GPT-2 sweep used 36 measured steps per mode. A separate confirmation of the smallest configuration had a confidence interval that included zero. The wide-layer benchmark used 240 measured steps per mode.
 
+**Correctness and memory.** The native GPT-2 benchmark compared all three modes on three input batches. All **124,475,904 padded gradient elements** matched the uncheckpointed baseline exactly on each batch. Both checkpointing modes reduced the bytes tracked for mode-specific buffers from **129.0 MiB to 109.9 MiB**, a **14.8% reduction**. That accounting excludes shared weights and gradients. The native test used fixed weights and measured forward and backward with no optimizer step. [Benchmark procedure](experiments/experiment1/README.md) · [Gradient validation](experiments/experiment1/results/validation.json)
+
+**Independent GPU benchmark.** In a 24-layer PyTorch MLP, async reduced step time by **3.88% on A100** and **3.30% on A40** at width 768 and 2,048 tokens. At width 2,048 and 16,384 tokens, the gains fell to **0.26%** and **0.19%**, hiding **3%** and **2%** of the synchronous checkpointing overhead. The benchmark estimates the hidden share as the time saved by async divided by the extra time that synchronous checkpointing adds over the uncheckpointed baseline. The largest tests matched the baseline gradients bitwise. [PyTorch checkpoint benchmarks](experiments/nirajan_experiments/07_checkpoint_bench/results/FINDINGS.md)
+
 #### Why overlap saved little time
 
 CUDA streams let independent kernels run concurrently when the GPU has resources available for both. In the ideal case, backward and recomputation keep their standalone speeds and finish sooner than the serial schedule. When backward already keeps the GPU busy, replay kernels can wait for resources, interleave with backward kernels, or run alongside them at reduced speed. Overlapping intervals on two streams can therefore produce little change in elapsed time.
@@ -59,7 +78,7 @@ CUDA streams let independent kernels run concurrently when the GPU has resources
 
 *Actual GPU timestamps from the GPT-2 124M Nsight capture.* In the synchronous example, backward for block 11 finishes before replay for block 10 starts. In the asynchronous example, those two operations overlap for **161 µs**. Backward for block 10 starts after replay finishes in both examples. Both panels are aligned to the end of backward for block 10 at time zero and cropped at −1,250 µs. Some earlier asynchronous replay kernels fall outside the crop. The full 161 µs of overlap is visible. This is an example of the execution order. The timing table above reports measured performance across steps. [Scheduling schematic](experiments/experiment1/results/nsight/two-stream-adjacent-blocks.png) · [Raw 124M capture](experiments/experiment1/results/nsight/native_overlap.nsys-rep)
 
-Across the 12 profiled steps per mode, asynchronous replay overlapped backward kernels for **5.34 ms per step** on average. All **18 recomputations** finished before their activations were needed, but matched backward kernel time increased from **22.66 ms** in the synchronous run to **25.36 ms** in the asynchronous run (**11.9% longer**). Gaps inside block backward also grew from **1.86 ms to 3.04 ms** even though the host had already submitted the next kernels. These are profiler measurements of block backward, separate from the whole-step results above. [Nsight capture](experiments/experiment1/results/nsight/stretch_774m.nsys-rep) · [Kernel-level analysis](experiments/experiment1/notes/backward_diagnosis.md) · [774M raw capture](experiments/experiment1/results/nsight/stretch_774m.nsys-rep)
+Across the 12 profiled GPT-2 774M steps per mode, asynchronous replay overlapped backward kernels for **5.34 ms per step** on average. All **18 recomputations** finished before their activations were needed, but matched backward kernel time increased from **22.66 ms** in the synchronous run to **25.36 ms** in the asynchronous run (**11.9% longer**). Gaps inside block backward also grew from **1.86 ms to 3.04 ms** even though the host had already submitted the next kernels. These are profiler measurements of block backward, separate from the whole-step results above. [Kernel-level analysis](experiments/experiment1/notes/backward_diagnosis.md) · [774M raw capture](experiments/experiment1/results/nsight/stretch_774m.nsys-rep)
 
 This helps explain why the gain tapered off in the wider workloads above. As backward consumes more of the GPU resources replay also needs, a second stream has less opportunity to hide that work. The trace supports contention or device-side scheduling as an explanation. It does not identify which hardware resource was limiting, and it does not establish a model size at which overlap stops helping. [Kernel-level analysis](experiments/experiment1/notes/backward_diagnosis.md)
 
@@ -93,7 +112,7 @@ We also tested whether a **single CUDA kernel** could make better use of the SM 
 
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
-Goal 1 demonstrated that asynchronous replay could overlap with backward, but it did not deliver a reliable speedup across workloads. We therefore did not adapt Checkmate to schedule asynchronous recomputation.
+Experiment 2 integrated Checkmate with the native GPT-2 774M benchmark. Checkmate selected **19 of 36 blocks** for replay. The runtime executed that fixed schedule serially and on a separate replay stream. The paired default-priority comparison measured a **1.53%** step-time reduction for async (95% confidence interval **1.03–1.94%**) with one extra activation slot. All **774,090,240** padded gradient elements matched the uncheckpointed baseline for three validation inputs. The solver chose what to replay under a memory budget. Coordinating the timing of replay and backward inside the solver was the planned Goal 2 extension, which we left unfinished after Goal 1 showed limited gains. [Experiment 2 results](experiments/nirajan_experiments/02_checkmate_schedule/README.md) · [Saved schedule](experiments/nirajan_experiments/02_checkmate_schedule/results/context_1024_d36_early_stop/schedule.json)
 
 ### Goal 3 · Compare ZeRO-2 with activation checkpointing against ZeRO-3
 
@@ -141,6 +160,13 @@ A tiny Qwen smoke test on all 16 ranks passed ZeRO-3 training, ZeRO-2 profiling,
 
 #### Results at matched and doubled microbatch
 
+| Run | Microbatch per GPU | Warmup + measured steps | Aggregate tokens/s | Peak allocated per GPU | Peak reserved per GPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ZeRO-3, checkpointing off | 1 | 5 + 30 | 19,493 | 36.53 GiB | 43.31 GiB |
+| ZeRO-2, Checkmate 50% | 1 | 5 + 30 | 14,036 | 26.95 GiB | 32.99 GiB |
+| ZeRO-2, Checkmate 50%, capacity trial | 2 | 5 + 3 | 20,525 | 27.78 GiB | 34.38 GiB |
+| ZeRO-2, checkpointing off, short control | 1 | 1 + 2 | 14,711 | 35.60 GiB | 41.67 GiB |
+
 **At the same microbatch, ZeRO-3 was faster.** Over 30 measured steps at microbatch 1, ZeRO-3 reached **19,493 tokens/s**, while Checkmate ZeRO-2 reached **14,036 tokens/s**. ZeRO-2 used **26.95 GiB** peak allocated per GPU versus **36.53 GiB** for ZeRO-3, a **26.2% reduction**. Both runs used the same model, hardware, precision, sequence length, and token order. The ZeRO stage and activation checkpointing policy both changed.
 
 **At double the microbatch, Checkmate ZeRO-2 was faster in the short trial.** With the same nominal 50% budget, it processed **131,072 tokens per step** at **20,525 tokens/s**, **5.3% higher** than the microbatch-1 ZeRO-3 full run. It used **27.78 GiB** peak allocated per GPU, about **0.84 GiB more** than its own microbatch-1 run. ZeRO-3 with checkpointing off ran out of memory at microbatches 2 and 3. The striped bars mark the three-step ZeRO-2 trial. Its separate 30-step attempt ended after three warmups, so sustained throughput at microbatch 2 remains unverified. [Delta results archive](experiments/experiment4/results/delta-24806277/README.md)
@@ -149,4 +175,10 @@ A tiny Qwen smoke test on all 16 ranks passed ZeRO-3 training, ZeRO-2 profiling,
 
 ![Aggregate tokens per second for the two matched runs and the microbatch-2 trial](experiments/experiment4/results/goal3-throughput.png)
 
-The short uncheckpointed ZeRO-2 control adds context. At microbatch 1, it peaked at **35.60 GiB allocated per GPU**, within **0.93 GiB** of uncheckpointed ZeRO-3, over two measured steps. The practical advantage we measured came from using selective replay to make a larger microbatch fit. The matched-microbatch result still favors ZeRO-3 for throughput. [Uncheckpointed ZeRO-2 metrics](experiments/experiment4/results/delta-24806277/delta/results/zero2-mb1-no-checkpoint.z0jsGTn0/metrics.json)
+The short uncheckpointed ZeRO-2 control reached **14,711 tokens/s** and peaked at **35.60 GiB allocated per GPU**, within **0.93 GiB** of uncheckpointed ZeRO-3, over two measured steps. In the archived phase timings, ZeRO-3 spent more time in input and forward but less in backward and the optimizer step. Those phase timers include the work DeepSpeed does inside each phase. They cannot isolate communication from computation. The main benefit we measured from selective replay was making a larger microbatch fit. [Uncheckpointed ZeRO-2 metrics](experiments/experiment4/results/delta-24806277/delta/results/zero2-mb1-no-checkpoint.z0jsGTn0/metrics.json) · [ZeRO-3 metrics](experiments/experiment4/results/delta-24806277/delta/results/primary-4b-mb1.74rclss1/zero3-baseline-mb1-main/attempt-1/metrics.json)
+
+## Verify the results
+
+- **Single-GPU comparison.** Follow the [Experiment 1 build and run instructions](experiments/experiment1/README.md) and compare the [timing summary](experiments/experiment1/results/summary.csv) with the [gradient checks](experiments/experiment1/results/validation.json). Open the raw Nsight captures listed above to inspect which kernels ran at the same time.
+- **Checkmate budget and solver.** The 50% plans record the memory limit and replay decisions. The solver reported an optimum for each profiled problem in **18.0 seconds** at microbatch 1 and **15.6 seconds** at microbatch 2. These times apply to the archived problem instances. [Microbatch 1 plan](experiments/experiment4/results/delta-24806277/local-checkmate/primary-4b-mb1.BhfEuJTI/50/plan.json) · [Microbatch 2 plan](experiments/experiment4/results/delta-24806277/local-checkmate/primary-4b-mb2.Xk0HgFLz/50/plan.json)
+- **Distributed runs.** Check the measured step count, elapsed time, per-rank peaks, and losses in the [ZeRO-3 baseline](experiments/experiment4/results/delta-24806277/delta/results/primary-4b-mb1.74rclss1/zero3-baseline-mb1-main/attempt-1/metrics.json), [matched ZeRO-2 run](experiments/experiment4/results/delta-24806277/delta/results/primary-4b-mb1.74rclss1/zero2-optimized-mb1-target-50-main/attempt-1/metrics.json), and [doubled-microbatch trial](experiments/experiment4/results/delta-24806277/delta/results/primary-4b-mb2.XqngmFey/zero2-capacity-mb2-target50.RchooBsO/metrics.json). The [archive index](experiments/experiment4/results/delta-24806277/README.md) links to the per-rank logs and failed capacity tests. The [Experiment 4 runbook](experiments/experiment4/README.md) records how to prepare the data, stage the environment, profile, solve, and run the comparison.
