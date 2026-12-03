@@ -1,0 +1,55 @@
+{
+  "mode": "baseline",
+  "zero_stage": 3,
+  "microbatch": 1,
+  "sequence_length": 128,
+  "world_size": 16,
+  "model": "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/smoke-model",
+  "tokens": "/scratch/bidb/arasane/checkmate-zero-24806277/fineweb_edu_qwen3_56m.npy",
+  "parameters": 19743616,
+  "attention": "kernels-community/flash-attn2@v2",
+  "loss_impl": "liger_fused_linear_cross_entropy",
+  "replay_layers": [],
+  "steps": 2,
+  "warmup": 1,
+  "saved_operator_count": 0,
+  "replayed_candidate_count": 0,
+  "checkmate_plan_status": null,
+  "checkmate_retained_activation_bytes": null,
+  "checkpoint_granularity": "disabled",
+  "seconds": 0.23288861522451043,
+  "tokens_per_second": 17587.806926720543,
+  "peak_allocated_bytes_per_rank": 1157296128,
+  "peak_reserved_bytes_per_rank": 1266679808,
+  "end_external_cuda_bytes_per_rank": 520355840,
+  "device": "NVIDIA A40",
+  "device_memory_bytes": 47699722240,
+  "max_rank_step_ms": [
+    124.35148620605469,
+    107.81446075439453
+  ],
+  "rank_step_spread_ms": [
+    0.2058258056640625,
+    0.627227783203125
+  ],
+  "max_rank_phase_ms": {
+    "input_and_forward": [
+      82.94297790527344,
+      68.76012420654297
+    ],
+    "backward": [
+      35.34233474731445,
+      29.528064727783203
+    ],
+    "optimizer": [
+      13.476863861083984,
+      17.18988800048828
+    ]
+  },
+  "loss_by_step": [
+    11.955864667892456,
+    11.966126918792725
+  ],
+  "torch_version": "2.12.1+cu130",
+  "deepspeed_version": "0.17.6"
+}

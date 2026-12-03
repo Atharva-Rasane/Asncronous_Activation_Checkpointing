@@ -1,0 +1,8 @@
+
+[2026-12-02 01:18:35] gpub032:277183:277183 [3] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:18:35] gpub032:277181:277181 [1] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:18:35] gpub032:277180:277180 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:18:35] gpub032:277182:277182 [2] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.

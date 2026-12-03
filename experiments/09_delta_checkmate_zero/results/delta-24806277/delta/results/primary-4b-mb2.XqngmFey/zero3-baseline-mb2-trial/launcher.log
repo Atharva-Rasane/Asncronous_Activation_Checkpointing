@@ -1,0 +1,5 @@
+srun: error: gpub001: task 0: Exited with exit code 1
+srun: Terminating StepId=24806277.13
+srun: error: gpub030: task 1: Exited with exit code 1
+srun: error: gpub080: task 3: Exited with exit code 1
+srun: error: gpub032: task 2: Exited with exit code 1

@@ -1,0 +1,220 @@
+gpub080:1417050:1417050 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub080:1417051:1417051 [2] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub080:1417049:1417049 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub080:1417052:1417052 [3] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub080:1417050:1417050 [1] NCCL INFO cudaDriverVersion 13020
+gpub080:1417051:1417051 [2] NCCL INFO cudaDriverVersion 13020
+gpub080:1417049:1417049 [0] NCCL INFO cudaDriverVersion 13020
+gpub080:1417052:1417052 [3] NCCL INFO cudaDriverVersion 13020
+gpub080:1417050:1417050 [1] NCCL INFO NCCL_SOCKET_IFNAME set to =hsn0
+gpub080:1417051:1417051 [2] NCCL INFO NCCL_SOCKET_IFNAME set to =hsn0
+gpub080:1417049:1417049 [0] NCCL INFO NCCL_SOCKET_IFNAME set to =hsn0
+gpub080:1417052:1417052 [3] NCCL INFO NCCL_SOCKET_IFNAME set to =hsn0
+gpub080:1417050:1417050 [1] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub080:1417050:1417050 [1] NCCL INFO NCCL git version stable b81d6a5a3
+gpub080:1417051:1417051 [2] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub080:1417051:1417051 [2] NCCL INFO NCCL git version stable b81d6a5a3
+gpub080:1417052:1417052 [3] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub080:1417049:1417049 [0] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub080:1417052:1417052 [3] NCCL INFO NCCL git version stable b81d6a5a3
+gpub080:1417049:1417049 [0] NCCL INFO NCCL git version stable b81d6a5a3
+gpub080:1417052:1417052 [3] NCCL INFO NCCL_NET_PLUGIN set by environment to /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417050:1417050 [1] NCCL INFO NCCL_NET_PLUGIN set by environment to /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417049:1417049 [0] NCCL INFO NCCL_NET_PLUGIN set by environment to /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417051:1417051 [2] NCCL INFO NCCL_NET_PLUGIN set by environment to /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417051:1417051 [2] NCCL INFO NET/Plugin: Loaded net plugin Libfabric (v11)
+gpub080:1417050:1417050 [1] NCCL INFO NET/Plugin: Loaded net plugin Libfabric (v11)
+gpub080:1417051:1417051 [2] NCCL INFO Successfully loaded external network plugin /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417049:1417049 [0] NCCL INFO NET/Plugin: Loaded net plugin Libfabric (v11)
+gpub080:1417050:1417050 [1] NCCL INFO Successfully loaded external network plugin /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417052:1417052 [3] NCCL INFO NET/Plugin: Loaded net plugin Libfabric (v11)
+gpub080:1417049:1417049 [0] NCCL INFO Successfully loaded external network plugin /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417052:1417052 [3] NCCL INFO Successfully loaded external network plugin /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Initializing aws-ofi-nccl 1.19.2
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Initializing aws-ofi-nccl 1.19.2
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Initializing aws-ofi-nccl 1.19.2
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Initializing aws-ofi-nccl 1.19.2
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Using Libfabric version 2.3
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Using Libfabric version 2.3
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Using Libfabric version 2.3
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Using Libfabric version 2.3
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Using CUDA driver version 13020 with runtime 13020
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Using CUDA driver version 13020 with runtime 13020
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Using CUDA driver version 13020 with runtime 13020
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Using CUDA driver version 13020 with runtime 13020
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Plugin selected platform: Default
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Plugin selected platform: Default
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Plugin selected platform: Default
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Plugin selected platform: Default
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI No eligible providers were found
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI No eligible providers were found
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI No eligible providers were found
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI No eligible providers were found
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Selected provider is cxi, fabric is cxi (found 1 nics)
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Selected provider is cxi, fabric is cxi (found 1 nics)
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Using transport protocol SENDRECV
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Using transport protocol SENDRECV
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Selected provider is cxi, fabric is cxi (found 1 nics)
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Selected provider is cxi, fabric is cxi (found 1 nics)
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Using transport protocol SENDRECV
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Using transport protocol SENDRECV
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Could not disable CUDA API usage for HMEM, disabling GDR
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Could not disable CUDA API usage for HMEM, disabling GDR
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Could not disable CUDA API usage for HMEM, disabling GDR
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Could not disable CUDA API usage for HMEM, disabling GDR
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Support for global registrations: false
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Support for DMA-BUF registrations: false
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Support for global registrations: false
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Support for DMA-BUF registrations: false
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Support for global registrations: false
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Support for DMA-BUF registrations: false
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Support for global registrations: false
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Support for DMA-BUF registrations: false
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI MR cache 0 hits 0 misses
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Need to force simple protocol: GDR not supported
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI Adding NCCL_PROTO=simple to environment
+gpub080:1417050:1417050 [1] NCCL INFO Initialized NET plugin Libfabric
+gpub080:1417050:1417050 [1] NCCL INFO Assigned NET plugin Libfabric to comm
+gpub080:1417050:1417050 [1] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub080:1417050:1417050 [1] NCCL INFO NET/Plugin: Loaded gin plugin Libfabric (v11)
+gpub080:1417050:1417050 [1] NCCL INFO Successfully loaded external gin plugin /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417050:1417050 [1] NCCL INFO NET/OFI gin: Initializing
+
+[2026-12-02 01:15:39] gpub080:1417050:1417050 [1] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI MR cache 0 hits 0 misses
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Need to force simple protocol: GDR not supported
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI Adding NCCL_PROTO=simple to environment
+gpub080:1417049:1417049 [0] NCCL INFO Initialized NET plugin Libfabric
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI MR cache 0 hits 0 misses
+gpub080:1417049:1417049 [0] NCCL INFO Assigned NET plugin Libfabric to comm
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Need to force simple protocol: GDR not supported
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI MR cache 0 hits 0 misses
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI Adding NCCL_PROTO=simple to environment
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Need to force simple protocol: GDR not supported
+gpub080:1417052:1417052 [3] NCCL INFO Initialized NET plugin Libfabric
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI Adding NCCL_PROTO=simple to environment
+gpub080:1417051:1417051 [2] NCCL INFO Initialized NET plugin Libfabric
+gpub080:1417052:1417052 [3] NCCL INFO Assigned NET plugin Libfabric to comm
+gpub080:1417051:1417051 [2] NCCL INFO Assigned NET plugin Libfabric to comm
+gpub080:1417049:1417049 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub080:1417049:1417049 [0] NCCL INFO NET/Plugin: Loaded gin plugin Libfabric (v11)
+gpub080:1417049:1417049 [0] NCCL INFO Successfully loaded external gin plugin /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417049:1417049 [0] NCCL INFO NET/OFI gin: Initializing
+
+[2026-12-02 01:15:39] gpub080:1417049:1417049 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+gpub080:1417052:1417052 [3] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub080:1417051:1417051 [2] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub080:1417052:1417052 [3] NCCL INFO NET/Plugin: Loaded gin plugin Libfabric (v11)
+gpub080:1417051:1417051 [2] NCCL INFO NET/Plugin: Loaded gin plugin Libfabric (v11)
+gpub080:1417052:1417052 [3] NCCL INFO Successfully loaded external gin plugin /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417051:1417051 [2] NCCL INFO Successfully loaded external gin plugin /scratch/bidb/arasane/checkmate-zero-24806277/ofi-probe.FcA2yNNz/libnccl-net-ofi.so
+gpub080:1417051:1417051 [2] NCCL INFO NET/OFI gin: Initializing
+gpub080:1417052:1417052 [3] NCCL INFO NET/OFI gin: Initializing
+
+[2026-12-02 01:15:39] gpub080:1417052:1417052 [3] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:15:39] gpub080:1417051:1417051 [2] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+gpub080:1417052:1417052 [3] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub080:1417051:1417051 [2] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub080:1417050:1417050 [1] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub080:1417052:1417052 [3] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub080:1417049:1417049 [0] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub080:1417051:1417051 [2] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub080:1417050:1417050 [1] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub080:1417049:1417049 [0] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub080:1417052:1417052 [3] NCCL INFO NET/IB : No device found.
+gpub080:1417050:1417050 [1] NCCL INFO NET/IB : No device found.
+gpub080:1417049:1417049 [0] NCCL INFO NET/IB : No device found.
+gpub080:1417051:1417051 [2] NCCL INFO NET/IB : No device found.
+gpub080:1417052:1417052 [3] NCCL INFO NET/IB : Using [RO]; OOB hsn0:172.28.86.180<0>
+gpub080:1417050:1417050 [1] NCCL INFO NET/IB : Using [RO]; OOB hsn0:172.28.86.180<0>
+gpub080:1417049:1417049 [0] NCCL INFO NET/IB : Using [RO]; OOB hsn0:172.28.86.180<0>
+gpub080:1417051:1417051 [2] NCCL INFO NET/IB : Using [RO]; OOB hsn0:172.28.86.180<0>
+gpub080:1417052:1417052 [3] NCCL INFO Failed to initialize any GIN plugin
+gpub080:1417050:1417050 [1] NCCL INFO Failed to initialize any GIN plugin
+gpub080:1417049:1417049 [0] NCCL INFO Failed to initialize any GIN plugin
+gpub080:1417051:1417051 [2] NCCL INFO Failed to initialize any GIN plugin
+gpub080:1417052:1417052 [3] NCCL INFO Using network Libfabric
+gpub080:1417050:1417050 [1] NCCL INFO Using network Libfabric
+gpub080:1417049:1417049 [0] NCCL INFO Using network Libfabric
+gpub080:1417051:1417051 [2] NCCL INFO Using network Libfabric
+gpub080:1417052:1417052 [3] NCCL INFO [Rank 15] ncclCommInitRankConfig comm 0x55829df604c0 rank 15 nranks 16 cudaDev 3 nvmlDev 3 busId c7000 commId 0xa7a3588731bd6179 - Init START
+gpub080:1417051:1417051 [2] NCCL INFO [Rank 14] ncclCommInitRankConfig comm 0x55fcd01d2600 rank 14 nranks 16 cudaDev 2 nvmlDev 2 busId 85000 commId 0xa7a3588731bd6179 - Init START
+gpub080:1417049:1417049 [0] NCCL INFO [Rank 12] ncclCommInitRankConfig comm 0x55ce49324b00 rank 12 nranks 16 cudaDev 0 nvmlDev 0 busId 7000 commId 0xa7a3588731bd6179 - Init START
+gpub080:1417050:1417050 [1] NCCL INFO [Rank 13] ncclCommInitRankConfig comm 0x5594f1af4f10 rank 13 nranks 16 cudaDev 1 nvmlDev 1 busId 46000 commId 0xa7a3588731bd6179 - Init START
+gpub080:1417050:1417050 [1] NCCL INFO RAS client listening socket at ::1<28028>
+gpub080:1417051:1417051 [2] NCCL INFO RAS client listening socket at ::1<28028>
+gpub080:1417052:1417052 [3] NCCL INFO RAS client listening socket at ::1<28028>
+gpub080:1417049:1417049 [0] NCCL INFO RAS client listening socket at ::1<28028>
+gpub080:1417050:1417050 [1] NCCL INFO NET/Libfabric : GPU Direct RDMA Disabled for HCA 0 'cxi0'
+gpub080:1417049:1417049 [0] NCCL INFO NET/Libfabric : GPU Direct RDMA Disabled for HCA 0 'cxi0'
+gpub080:1417051:1417051 [2] NCCL INFO NET/Libfabric : GPU Direct RDMA Disabled for HCA 0 'cxi0'
+gpub080:1417052:1417052 [3] NCCL INFO NET/Libfabric : GPU Direct RDMA Disabled for HCA 0 'cxi0'
+gpub080:1417051:1417051 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is empty, ignoring. (GPU affinity = 16-31 ; CPU affinity = 0-15).
+gpub080:1417051:1417051 [2] NCCL INFO NVLS multicast support is not available on dev 2 (NVLS_NCHANNELS 0)
+gpub080:1417050:1417050 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is empty, ignoring. (GPU affinity = 32-47 ; CPU affinity = 0-15).
+gpub080:1417052:1417052 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-15. (GPU affinity = 0-15 ; CPU affinity = 0-15).
+gpub080:1417050:1417050 [1] NCCL INFO NVLS multicast support is not available on dev 1 (NVLS_NCHANNELS 0)
+gpub080:1417052:1417052 [3] NCCL INFO NVLS multicast support is not available on dev 3 (NVLS_NCHANNELS 0)
+gpub080:1417049:1417049 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity = 48-63 ; CPU affinity = 0-15).
+gpub080:1417049:1417049 [0] NCCL INFO NVLS multicast support is not available on dev 0 (NVLS_NCHANNELS 0)
+gpub080:1417052:1417052 [3] NCCL INFO comm 0x55829df604c0 rank 15 nRanks 16 nNodes 4 localRanks 4 localRank 3 MNNVL 0
+gpub080:1417052:1417052 [3] NCCL INFO Trees [0] 13/-1/-1->15->11 [1] 13/7/-1->15->-1
+gpub080:1417051:1417051 [2] NCCL INFO comm 0x55fcd01d2600 rank 14 nRanks 16 nNodes 4 localRanks 4 localRank 2 MNNVL 0
+gpub080:1417050:1417050 [1] NCCL INFO comm 0x5594f1af4f10 rank 13 nRanks 16 nNodes 4 localRanks 4 localRank 1 MNNVL 0
+gpub080:1417049:1417049 [0] NCCL INFO comm 0x55ce49324b00 rank 12 nRanks 16 nNodes 4 localRanks 4 localRank 0 MNNVL 0
+gpub080:1417052:1417052 [3] NCCL INFO P2P Chunksize set to 131072
+gpub080:1417051:1417051 [2] NCCL INFO Trees [0] 12/-1/-1->14->13 [1] 12/-1/-1->14->13
+gpub080:1417050:1417050 [1] NCCL INFO Trees [0] 14/-1/-1->13->15 [1] 14/-1/-1->13->15
+gpub080:1417049:1417049 [0] NCCL INFO Trees [0] -1/-1/-1->12->14 [1] -1/-1/-1->12->14
+gpub080:1417051:1417051 [2] NCCL INFO P2P Chunksize set to 131072
+gpub080:1417050:1417050 [1] NCCL INFO P2P Chunksize set to 131072
+gpub080:1417049:1417049 [0] NCCL INFO P2P Chunksize set to 131072
+gpub080:1417051:1417051 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub080:1417052:1417052 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub080:1417051:1417051 [2] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub080:1417052:1417052 [3] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub080:1417049:1417049 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub080:1417050:1417050 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub080:1417049:1417049 [0] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub080:1417050:1417050 [1] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub080:1417051:1417271 [0] NCCL INFO [Proxy Service] Device 2 CPU core 13
+gpub080:1417052:1417272 [0] NCCL INFO [Proxy Service] Device 3 CPU core 1
+gpub080:1417051:1417273 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 9
+gpub080:1417049:1417275 [0] NCCL INFO [Proxy Service] Device 0 CPU core 6
+gpub080:1417052:1417274 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 3
+gpub080:1417050:1417278 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 13
+gpub080:1417049:1417277 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 11
+gpub080:1417050:1417276 [0] NCCL INFO [Proxy Service] Device 1 CPU core 9
+gpub080:1417051:1417051 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub080:1417050:1417050 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub080:1417049:1417049 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub080:1417052:1417052 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub080:1417051:1417051 [2] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub080:1417050:1417050 [1] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub080:1417049:1417049 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub080:1417051:1417051 [2] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub080:1417052:1417052 [3] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub080:1417050:1417050 [1] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub080:1417049:1417049 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub080:1417051:1417051 [2] NCCL INFO Symmetric VA size=48GB
+gpub080:1417052:1417052 [3] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub080:1417049:1417049 [0] NCCL INFO Symmetric VA size=48GB
+gpub080:1417050:1417050 [1] NCCL INFO Symmetric VA size=48GB
+gpub080:1417052:1417052 [3] NCCL INFO Symmetric VA size=48GB
+gpub080:1417051:1417051 [2] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub080:1417049:1417049 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub080:1417050:1417050 [1] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub080:1417052:1417052 [3] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub080:1417049:1417049 [0] NCCL INFO ncclCommInitRankConfig comm 0x55ce49324b00 rank 12 nranks 16 cudaDev 0 nvmlDev 0 busId 7000 commId 0xa7a3588731bd6179 - Init COMPLETE
+gpub080:1417051:1417051 [2] NCCL INFO ncclCommInitRankConfig comm 0x55fcd01d2600 rank 14 nranks 16 cudaDev 2 nvmlDev 2 busId 85000 commId 0xa7a3588731bd6179 - Init COMPLETE
+gpub080:1417052:1417052 [3] NCCL INFO ncclCommInitRankConfig comm 0x55829df604c0 rank 15 nranks 16 cudaDev 3 nvmlDev 3 busId c7000 commId 0xa7a3588731bd6179 - Init COMPLETE
+gpub080:1417050:1417050 [1] NCCL INFO ncclCommInitRankConfig comm 0x5594f1af4f10 rank 13 nranks 16 cudaDev 1 nvmlDev 1 busId 46000 commId 0xa7a3588731bd6179 - Init COMPLETE
+gpub080:1417049:1417049 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 12 nranks 16 total 2.06 (kernels 0.40, alloc 1.61, bootstrap 0.03, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub080:1417051:1417051 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 14 nranks 16 total 2.06 (kernels 0.40, alloc 1.61, bootstrap 0.03, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub080:1417052:1417052 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 15 nranks 16 total 2.06 (kernels 0.40, alloc 1.61, bootstrap 0.03, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub080:1417050:1417050 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 13 nranks 16 total 2.06 (kernels 0.40, alloc 1.61, bootstrap 0.03, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+Rank 13: entering DeepSpeed initializationRank 15: entering DeepSpeed initialization
+Rank 12: entering DeepSpeed initialization
+Rank 14: entering DeepSpeed initialization
+

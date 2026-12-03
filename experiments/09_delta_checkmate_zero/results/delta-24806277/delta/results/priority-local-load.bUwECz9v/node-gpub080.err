@@ -1,0 +1,95 @@
+[rank15]: Traceback (most recent call last):
+[rank15]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 449, in <module>
+[rank15]:     main()
+[rank15]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 195, in main
+[rank15]:     model = AutoModelForCausalLM.from_pretrained(
+[rank15]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank15]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+[rank15]:     return model_class.from_pretrained(
+[rank15]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank15]:   File "/usr/local/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4291, in from_pretrained
+[rank15]:     device_map = check_and_set_device_map(device_map)  # warn, error and fix the device map
+[rank15]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank15]:   File "/usr/local/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 135, in check_and_set_device_map
+[rank15]:     raise ValueError(
+[rank15]: ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`
+[rank12]: Traceback (most recent call last):
+[rank12]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 449, in <module>
+[rank12]:     main()
+[rank12]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 195, in main
+[rank12]:     model = AutoModelForCausalLM.from_pretrained(
+[rank12]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank12]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+[rank12]:     return model_class.from_pretrained(
+[rank12]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank12]:   File "/usr/local/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4291, in from_pretrained
+[rank12]:     device_map = check_and_set_device_map(device_map)  # warn, error and fix the device map
+[rank12]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank12]:   File "/usr/local/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 135, in check_and_set_device_map
+[rank12]:     raise ValueError(
+[rank12]: ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`
+[rank13]: Traceback (most recent call last):
+[rank13]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 449, in <module>
+[rank13]:     main()
+[rank13]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 195, in main
+[rank13]:     model = AutoModelForCausalLM.from_pretrained(
+[rank13]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank13]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+[rank13]:     return model_class.from_pretrained(
+[rank13]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank13]:   File "/usr/local/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4291, in from_pretrained
+[rank13]:     device_map = check_and_set_device_map(device_map)  # warn, error and fix the device map
+[rank13]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank13]:   File "/usr/local/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 135, in check_and_set_device_map
+[rank13]:     raise ValueError(
+[rank13]: ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`
+[rank14]: Traceback (most recent call last):
+[rank14]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 449, in <module>
+[rank14]:     main()
+[rank14]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 195, in main
+[rank14]:     model = AutoModelForCausalLM.from_pretrained(
+[rank14]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank14]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+[rank14]:     return model_class.from_pretrained(
+[rank14]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank14]:   File "/usr/local/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4291, in from_pretrained
+[rank14]:     device_map = check_and_set_device_map(device_map)  # warn, error and fix the device map
+[rank14]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank14]:   File "/usr/local/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 135, in check_and_set_device_map
+[rank14]:     raise ValueError(
+[rank14]: ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`
+[rank12]:[W1202 01:18:35.289302202 ProcessGroupNCCL.cpp:1647] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W1202 01:18:40.685000 1419125 site-packages/torch/distributed/elastic/agent/server/api.py:753] Received 15 death signal, shutting down workers
+W1202 01:18:40.687000 1419125 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1419170 closing signal SIGTERM
+W1202 01:18:40.688000 1419125 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1419171 closing signal SIGTERM
+W1202 01:18:40.688000 1419125 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1419172 closing signal SIGTERM
+W1202 01:18:40.688000 1419125 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1419173 closing signal SIGTERM
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/run.py", line 1020, in <module>
+    main()
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/run.py", line 1016, in main
+    run(args)
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/run.py", line 1007, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 191, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 362, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 745, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 923, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 1419125 got signal: 15

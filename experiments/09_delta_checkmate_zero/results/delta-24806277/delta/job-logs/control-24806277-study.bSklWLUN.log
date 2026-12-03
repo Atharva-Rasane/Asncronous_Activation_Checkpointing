@@ -1,0 +1,8 @@
+Results: /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/results/job-24806277-pipeline.h4c2i1Zx
+Starting zero3-baseline-mb3-trial attempt 1 at step zero.
+attempt-1: timeout (exit 124)
+Starting zero3-baseline-mb3-trial attempt 2 at step zero.
+attempt-2: stopped (exit 137)
+zero3-baseline-mb3-trial: stopped (exit 137)
+Manual stop requested. Preserved results in /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/results/job-24806277-pipeline.h4c2i1Zx.
+Summary: /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/results/job-24806277-pipeline.h4c2i1Zx/summary.tsv

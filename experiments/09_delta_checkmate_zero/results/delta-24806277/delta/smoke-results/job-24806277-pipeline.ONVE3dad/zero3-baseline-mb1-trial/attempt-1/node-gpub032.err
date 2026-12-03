@@ -1,0 +1,122 @@
+df: /u/arasane/.triton/autotunedf: : No such file or directorydf: /u/arasane/.triton/autotunedf: 
+/u/arasane/.triton/autotune: No such file or directory/u/arasane/.triton/autotune: No such file or directory
+
+: No such file or directory
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 12, in <module>
+  File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 12, in <module>
+  File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 12, in <module>
+  File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 12, in <module>
+    import deepspeed        
+import deepspeedimport deepspeed
+
+  File "/opt/checkmate/deps/deepspeed/__init__.py", line 25, in <module>
+  File "/opt/checkmate/deps/deepspeed/__init__.py", line 25, in <module>
+  File "/opt/checkmate/deps/deepspeed/__init__.py", line 25, in <module>
+    import deepspeed
+    from . import ops        
+  File "/opt/checkmate/deps/deepspeed/__init__.py", line 25, in <module>
+from . import opsfrom . import ops
+
+  File "/opt/checkmate/deps/deepspeed/ops/__init__.py", line 15, in <module>
+  File "/opt/checkmate/deps/deepspeed/ops/__init__.py", line 15, in <module>
+  File "/opt/checkmate/deps/deepspeed/ops/__init__.py", line 15, in <module>
+    from . import ops
+    from ..git_version_info import compatible_ops as __compatible_ops__      File "/opt/checkmate/deps/deepspeed/ops/__init__.py", line 15, in <module>
+
+    from ..git_version_info import compatible_ops as __compatible_ops__from ..git_version_info import compatible_ops as __compatible_ops__
+  File "/opt/checkmate/deps/deepspeed/git_version_info.py", line 29, in <module>
+
+  File "/opt/checkmate/deps/deepspeed/git_version_info.py", line 29, in <module>
+    from ..git_version_info import compatible_ops as __compatible_ops__  File "/opt/checkmate/deps/deepspeed/git_version_info.py", line 29, in <module>
+
+    op_compatible = builder.is_compatible()      File "/opt/checkmate/deps/deepspeed/git_version_info.py", line 29, in <module>
+
+op_compatible = builder.is_compatible()
+    op_compatible = builder.is_compatible()  
+        op_compatible = builder.is_compatible()   
+                                                              ^  ^^  ^^  ^^ ^^^ ^^^ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+^^^^  File "/opt/checkmate/deps/deepspeed/ops/op_builder/fp_quantizer.py", line 35, in is_compatible
+  File "/opt/checkmate/deps/deepspeed/ops/op_builder/fp_quantizer.py", line 35, in is_compatible
+^
+^^  File "/opt/checkmate/deps/deepspeed/ops/op_builder/fp_quantizer.py", line 35, in is_compatible
+
+    sys_cuda_major, _ = installed_cuda_version()      File "/opt/checkmate/deps/deepspeed/ops/op_builder/fp_quantizer.py", line 35, in is_compatible
+
+sys_cuda_major, _ = installed_cuda_version()
+    sys_cuda_major, _ = installed_cuda_version()  
+        sys_cuda_major, _ = installed_cuda_version()   
+                                                                            ^ ^ ^ ^ ^ ^ ^ ^ ^^^ ^^^ ^^^ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^
+^^  File "/opt/checkmate/deps/deepspeed/ops/op_builder/builder.py", line 51, in installed_cuda_version
+^^  File "/opt/checkmate/deps/deepspeed/ops/op_builder/builder.py", line 51, in installed_cuda_version
+^^^^
+^^      File "/opt/checkmate/deps/deepspeed/ops/op_builder/builder.py", line 51, in installed_cuda_version
+
+raise MissingCUDAException("CUDA_HOME does not exist, unable to compile CUDA op(s)")    
+raise MissingCUDAException("CUDA_HOME does not exist, unable to compile CUDA op(s)")  File "/opt/checkmate/deps/deepspeed/ops/op_builder/builder.py", line 51, in installed_cuda_version
+
+    deepspeed.ops.op_builder.builderraise MissingCUDAException("CUDA_HOME does not exist, unable to compile CUDA op(s)").deepspeed.ops.op_builder.builder
+MissingCUDAException.:     MissingCUDAExceptionCUDA_HOME does not exist, unable to compile CUDA op(s)raise MissingCUDAException("CUDA_HOME does not exist, unable to compile CUDA op(s)")deepspeed.ops.op_builder.builder: 
+
+.CUDA_HOME does not exist, unable to compile CUDA op(s)MissingCUDAException
+: deepspeed.ops.op_builder.builderCUDA_HOME does not exist, unable to compile CUDA op(s).
+MissingCUDAException: CUDA_HOME does not exist, unable to compile CUDA op(s)
+E1202 01:02:17.601000 263880 site-packages/torch/distributed/elastic/multiprocessing/api.py:988] failed (exitcode: 1) local_rank: 0 (pid: 263929) of binary: /usr/local/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/run.py", line 1020, in <module>
+    main()
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/run.py", line 1016, in main
+    run(args)
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/run.py", line 1007, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 191, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 371, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-02_01:02:17
+  host      : gpub032.delta.ncsa.illinois.edu
+  rank      : 9 (local_rank: 1)
+  exitcode  : 1 (pid: 263930) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-02_01:02:17
+  host      : gpub032.delta.ncsa.illinois.edu
+  rank      : 10 (local_rank: 2)
+  exitcode  : 1 (pid: 263931) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-02_01:02:17
+  host      : gpub032.delta.ncsa.illinois.edu
+  rank      : 11 (local_rank: 3)
+  exitcode  : 1 (pid: 263932) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-02_01:02:17
+  host      : gpub032.delta.ncsa.illinois.edu
+  rank      : 8 (local_rank: 0)
+  exitcode  : 1 (pid: 263929) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

@@ -1,0 +1,5 @@
+Results: /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/smoke-results/job-24806277-pipeline.ONVE3dad
+Starting zero3-baseline-mb1-trial attempt 1 at step zero.
+attempt-1: failed (exit 1)
+zero3-baseline-mb1-trial: failed (exit 1)
+Summary: /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/smoke-results/job-24806277-pipeline.ONVE3dad/summary.tsv

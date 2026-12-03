@@ -1,0 +1,3 @@
+case	stage	microbatch	target_percent	status	steps	activation_budget_bytes	retained_activation_bytes	peak_allocated_bytes_per_rank	peak_reserved_bytes_per_rank	tokens_per_second	allocated_delta_bytes	reserved_delta_bytes	throughput_delta_tokens_per_second	throughput_delta_percent	pareto_frontier	note
+zero3-baseline-mb1-trial	3	1		ok	2			1157296128	1266679808	17587.806926720543						
+zero2-optimized-mb1-target-100-trial	2	1	100	ok	2	43880118272	3220546	1151764480	1166016512	8214.221308417613	-5531648	-100663296	-9373.58561830293	-53.29593199059951	True	

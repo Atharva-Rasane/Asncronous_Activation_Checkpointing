@@ -1,0 +1,469 @@
+gpub030:2883851:2883851 [3] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub030:2883850:2883850 [2] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub030:2883851:2883851 [3] NCCL INFO cudaDriverVersion 13020
+gpub030:2883849:2883849 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub030:2883850:2883850 [2] NCCL INFO cudaDriverVersion 13020
+gpub030:2883848:2883848 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub030:2883849:2883849 [1] NCCL INFO cudaDriverVersion 13020
+gpub030:2883848:2883848 [0] NCCL INFO cudaDriverVersion 13020
+gpub030:2883848:2883848 [0] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub030:2883851:2883851 [3] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub030:2883849:2883849 [1] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub030:2883850:2883850 [2] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub030:2883848:2883848 [0] NCCL INFO NCCL git version stable b81d6a5a3
+gpub030:2883851:2883851 [3] NCCL INFO NCCL git version stable b81d6a5a3
+gpub030:2883849:2883849 [1] NCCL INFO NCCL git version stable b81d6a5a3
+gpub030:2883850:2883850 [2] NCCL INFO NCCL git version stable b81d6a5a3
+gpub030:2883851:2883851 [3] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+gpub030:2883849:2883849 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+gpub030:2883848:2883848 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+gpub030:2883850:2883850 [2] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+gpub030:2883850:2883850 [2] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub030:2883848:2883848 [0] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub030:2883849:2883849 [1] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub030:2883851:2883851 [3] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub030:2883850:2883850 [2] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub030:2883848:2883848 [0] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub030:2883849:2883849 [1] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub030:2883851:2883851 [3] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub030:2883851:2883851 [3] NCCL INFO NET/IB : No device found.
+gpub030:2883849:2883849 [1] NCCL INFO NET/IB : No device found.
+gpub030:2883848:2883848 [0] NCCL INFO NET/IB : No device found.
+gpub030:2883850:2883850 [2] NCCL INFO NET/IB : No device found.
+gpub030:2883851:2883851 [3] NCCL INFO NET/IB : Using [RO]; OOB eth1:172.28.23.130<0>
+gpub030:2883849:2883849 [1] NCCL INFO NET/IB : Using [RO]; OOB eth1:172.28.23.130<0>
+gpub030:2883848:2883848 [0] NCCL INFO NET/IB : Using [RO]; OOB eth1:172.28.23.130<0>
+gpub030:2883850:2883850 [2] NCCL INFO NET/IB : Using [RO]; OOB eth1:172.28.23.130<0>
+gpub030:2883851:2883851 [3] NCCL INFO Failed to initialize NET plugin IB
+gpub030:2883849:2883849 [1] NCCL INFO Failed to initialize NET plugin IB
+gpub030:2883848:2883848 [0] NCCL INFO Failed to initialize NET plugin IB
+gpub030:2883850:2883850 [2] NCCL INFO Failed to initialize NET plugin IB
+gpub030:2883851:2883851 [3] NCCL INFO NET/Socket : Using [0]eth1:172.28.23.130<0> [1]hsn0:172.28.86.130<0> [2]hsn0.561:141.142.254.130<0>
+gpub030:2883849:2883849 [1] NCCL INFO NET/Socket : Using [0]eth1:172.28.23.130<0> [1]hsn0:172.28.86.130<0> [2]hsn0.561:141.142.254.130<0>
+gpub030:2883848:2883848 [0] NCCL INFO NET/Socket : Using [0]eth1:172.28.23.130<0> [1]hsn0:172.28.86.130<0> [2]hsn0.561:141.142.254.130<0>
+gpub030:2883850:2883850 [2] NCCL INFO NET/Socket : Using [0]eth1:172.28.23.130<0> [1]hsn0:172.28.86.130<0> [2]hsn0.561:141.142.254.130<0>
+gpub030:2883851:2883851 [3] NCCL INFO Initialized NET plugin Socket
+gpub030:2883849:2883849 [1] NCCL INFO Initialized NET plugin Socket
+gpub030:2883848:2883848 [0] NCCL INFO Initialized NET plugin Socket
+gpub030:2883850:2883850 [2] NCCL INFO Initialized NET plugin Socket
+gpub030:2883851:2883851 [3] NCCL INFO Assigned NET plugin Socket to comm
+gpub030:2883849:2883849 [1] NCCL INFO Assigned NET plugin Socket to comm
+gpub030:2883848:2883848 [0] NCCL INFO Assigned NET plugin Socket to comm
+gpub030:2883850:2883850 [2] NCCL INFO Assigned NET plugin Socket to comm
+gpub030:2883851:2883851 [3] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub030:2883849:2883849 [1] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub030:2883850:2883850 [2] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub030:2883848:2883848 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub030:2883851:2883851 [3] NCCL INFO Failed to initialize any GIN plugin
+gpub030:2883849:2883849 [1] NCCL INFO Failed to initialize any GIN plugin
+gpub030:2883850:2883850 [2] NCCL INFO Failed to initialize any GIN plugin
+gpub030:2883848:2883848 [0] NCCL INFO Failed to initialize any GIN plugin
+gpub030:2883851:2883851 [3] NCCL INFO Using network Socket
+gpub030:2883849:2883849 [1] NCCL INFO Using network Socket
+gpub030:2883850:2883850 [2] NCCL INFO Using network Socket
+gpub030:2883848:2883848 [0] NCCL INFO Using network Socket
+gpub030:2883849:2883849 [1] NCCL INFO [Rank 5] ncclCommInitRankConfig comm 0x55d9d8b50690 rank 5 nranks 16 cudaDev 1 nvmlDev 1 busId 46000 commId 0xc40ace10901b3cc9 - Init START
+gpub030:2883851:2883851 [3] NCCL INFO [Rank 7] ncclCommInitRankConfig comm 0x55e71c94a710 rank 7 nranks 16 cudaDev 3 nvmlDev 3 busId c7000 commId 0xc40ace10901b3cc9 - Init START
+gpub030:2883850:2883850 [2] NCCL INFO [Rank 6] ncclCommInitRankConfig comm 0x55c3bbbae430 rank 6 nranks 16 cudaDev 2 nvmlDev 2 busId 85000 commId 0xc40ace10901b3cc9 - Init START
+gpub030:2883848:2883848 [0] NCCL INFO [Rank 4] ncclCommInitRankConfig comm 0x562ee2ffb240 rank 4 nranks 16 cudaDev 0 nvmlDev 0 busId 7000 commId 0xc40ace10901b3cc9 - Init START
+gpub030:2883849:2883849 [1] NCCL INFO RAS client listening socket at ::1<28028>
+gpub030:2883851:2883851 [3] NCCL INFO RAS client listening socket at ::1<28028>
+gpub030:2883848:2883848 [0] NCCL INFO RAS client listening socket at ::1<28028>
+gpub030:2883850:2883850 [2] NCCL INFO RAS client listening socket at ::1<28028>
+gpub030:2883848:2883848 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'eth1'
+gpub030:2883849:2883849 [1] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'eth1'
+gpub030:2883850:2883850 [2] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'eth1'
+gpub030:2883848:2883848 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 1 'hsn0'
+gpub030:2883848:2883848 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 2 'hsn0.561'
+gpub030:2883851:2883851 [3] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'eth1'
+gpub030:2883849:2883849 [1] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 1 'hsn0'
+gpub030:2883850:2883850 [2] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 1 'hsn0'
+gpub030:2883849:2883849 [1] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 2 'hsn0.561'
+gpub030:2883850:2883850 [2] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 2 'hsn0.561'
+gpub030:2883851:2883851 [3] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 1 'hsn0'
+gpub030:2883851:2883851 [3] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 2 'hsn0.561'
+gpub030:2883851:2883851 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-15. (GPU affinity = 0-15 ; CPU affinity = 0-15).
+gpub030:2883851:2883851 [3] NCCL INFO NVLS multicast support is not available on dev 3 (NVLS_NCHANNELS 0)
+gpub030:2883848:2883848 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity = 48-63 ; CPU affinity = 0-15).
+gpub030:2883848:2883848 [0] NCCL INFO NVLS multicast support is not available on dev 0 (NVLS_NCHANNELS 0)
+gpub030:2883849:2883849 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is empty, ignoring. (GPU affinity = 32-47 ; CPU affinity = 0-15).
+gpub030:2883849:2883849 [1] NCCL INFO NVLS multicast support is not available on dev 1 (NVLS_NCHANNELS 0)
+gpub030:2883850:2883850 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is empty, ignoring. (GPU affinity = 16-31 ; CPU affinity = 0-15).
+gpub030:2883850:2883850 [2] NCCL INFO NVLS multicast support is not available on dev 2 (NVLS_NCHANNELS 0)
+gpub030:2883851:2883851 [3] NCCL INFO comm 0x55e71c94a710 rank 7 nRanks 16 nNodes 4 localRanks 4 localRank 3 MNNVL 0
+gpub030:2883851:2883851 [3] NCCL INFO Trees [0] 6/-1/-1->7->5 [1] 6/-1/-1->7->5
+gpub030:2883851:2883851 [3] NCCL INFO P2P Chunksize set to 131072
+gpub030:2883850:2883850 [2] NCCL INFO comm 0x55c3bbbae430 rank 6 nRanks 16 nNodes 4 localRanks 4 localRank 2 MNNVL 0
+gpub030:2883850:2883850 [2] NCCL INFO Trees [0] -1/-1/-1->6->7 [1] -1/-1/-1->6->7
+gpub030:2883850:2883850 [2] NCCL INFO P2P Chunksize set to 131072
+gpub030:2883849:2883849 [1] NCCL INFO comm 0x55d9d8b50690 rank 5 nRanks 16 nNodes 4 localRanks 4 localRank 1 MNNVL 0
+gpub030:2883848:2883848 [0] NCCL INFO comm 0x562ee2ffb240 rank 4 nRanks 16 nNodes 4 localRanks 4 localRank 0 MNNVL 0
+gpub030:2883849:2883849 [1] NCCL INFO Trees [0] 7/-1/-1->5->4 [1] 7/8/-1->5->4
+gpub030:2883849:2883849 [1] NCCL INFO P2P Chunksize set to 131072
+gpub030:2883848:2883848 [0] NCCL INFO Trees [0] 5/-1/-1->4->9 [1] 5/0/-1->4->12
+gpub030:2883848:2883848 [0] NCCL INFO P2P Chunksize set to 131072
+gpub030:2883851:2883851 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub030:2883850:2883850 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub030:2883851:2883851 [3] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub030:2883850:2883850 [2] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub030:2883849:2883849 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub030:2883849:2883849 [1] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub030:2883848:2883848 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub030:2883848:2883848 [0] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub030:2883851:2884038 [0] NCCL INFO [Proxy Service] Device 3 CPU core 2
+gpub030:2883850:2884039 [0] NCCL INFO [Proxy Service] Device 2 CPU core 12
+gpub030:2883849:2884042 [0] NCCL INFO [Proxy Service] Device 1 CPU core 1
+gpub030:2883851:2884040 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 0
+gpub030:2883850:2884041 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 14
+gpub030:2883849:2884044 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 4
+gpub030:2883848:2884043 [0] NCCL INFO [Proxy Service] Device 0 CPU core 15
+gpub030:2883848:2884045 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 0
+gpub030:2883848:2883848 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub030:2883851:2883851 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub030:2883850:2883850 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub030:2883848:2883848 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub030:2883849:2883849 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub030:2883851:2883851 [3] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub030:2883850:2883850 [2] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub030:2883848:2883848 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub030:2883849:2883849 [1] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub030:2883851:2883851 [3] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub030:2883850:2883850 [2] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub030:2883848:2883848 [0] NCCL INFO Symmetric VA size=48GB
+gpub030:2883849:2883849 [1] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub030:2883851:2883851 [3] NCCL INFO Symmetric VA size=48GB
+gpub030:2883850:2883850 [2] NCCL INFO Symmetric VA size=48GB
+gpub030:2883848:2883848 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub030:2883849:2883849 [1] NCCL INFO Symmetric VA size=48GB
+gpub030:2883851:2883851 [3] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub030:2883850:2883850 [2] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub030:2883849:2883849 [1] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub030:2883848:2883848 [0] NCCL INFO ncclCommInitRankConfig comm 0x562ee2ffb240 rank 4 nranks 16 cudaDev 0 nvmlDev 0 busId 7000 commId 0xc40ace10901b3cc9 - Init COMPLETE
+gpub030:2883849:2883849 [1] NCCL INFO ncclCommInitRankConfig comm 0x55d9d8b50690 rank 5 nranks 16 cudaDev 1 nvmlDev 1 busId 46000 commId 0xc40ace10901b3cc9 - Init COMPLETE
+gpub030:2883850:2883850 [2] NCCL INFO ncclCommInitRankConfig comm 0x55c3bbbae430 rank 6 nranks 16 cudaDev 2 nvmlDev 2 busId 85000 commId 0xc40ace10901b3cc9 - Init COMPLETE
+gpub030:2883851:2883851 [3] NCCL INFO ncclCommInitRankConfig comm 0x55e71c94a710 rank 7 nranks 16 cudaDev 3 nvmlDev 3 busId c7000 commId 0xc40ace10901b3cc9 - Init COMPLETE
+gpub030:2883848:2883848 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 4 nranks 16 total 0.23 (kernels 0.18, alloc 0.01, bootstrap 0.00, allgathers 0.00, topo 0.03, graphs 0.00, connections 0.00, rest 0.00)
+gpub030:2883849:2883849 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 5 nranks 16 total 0.23 (kernels 0.18, alloc 0.01, bootstrap 0.00, allgathers 0.00, topo 0.03, graphs 0.00, connections 0.00, rest 0.00)
+gpub030:2883850:2883850 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 6 nranks 16 total 0.23 (kernels 0.18, alloc 0.01, bootstrap 0.00, allgathers 0.00, topo 0.03, graphs 0.00, connections 0.00, rest 0.00)
+gpub030:2883851:2883851 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 7 nranks 16 total 0.23 (kernels 0.18, alloc 0.01, bootstrap 0.00, allgathers 0.01, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub030:2883848:2883848 [0] NCCL INFO Initialized NET plugin Socket
+gpub030:2883849:2883849 [1] NCCL INFO Initialized NET plugin Socket
+gpub030:2883848:2883848 [0] NCCL INFO Assigned NET plugin Socket to comm
+gpub030:2883851:2883851 [3] NCCL INFO Initialized NET plugin Socket
+gpub030:2883850:2883850 [2] NCCL INFO Initialized NET plugin Socket
+gpub030:2883848:2883848 [0] NCCL INFO Failed to initialize any GIN plugin
+gpub030:2883849:2883849 [1] NCCL INFO Assigned NET plugin Socket to comm
+gpub030:2883851:2883851 [3] NCCL INFO Assigned NET plugin Socket to comm
+gpub030:2883848:2883848 [0] NCCL INFO Using network Socket
+gpub030:2883850:2883850 [2] NCCL INFO Assigned NET plugin Socket to comm
+gpub030:2883849:2883849 [1] NCCL INFO Failed to initialize any GIN plugin
+gpub030:2883851:2883851 [3] NCCL INFO Failed to initialize any GIN plugin
+gpub030:2883850:2883850 [2] NCCL INFO Failed to initialize any GIN plugin
+gpub030:2883849:2883849 [1] NCCL INFO Using network Socket
+gpub030:2883851:2883851 [3] NCCL INFO Using network Socket
+gpub030:2883850:2883850 [2] NCCL INFO Using network Socket
+gpub030:2883848:2883848 [0] NCCL INFO ncclCommSplit comm 0x562ee7f904b0 rank 4 nranks 16 cudaDev 0 nvmlDev 0 busId 7000 parent 0x562ee2ffb240 childCount 1 color 1734919490 key 4- Init START
+gpub030:2883849:2883849 [1] NCCL INFO ncclCommSplit comm 0x55d9ddae9680 rank 5 nranks 16 cudaDev 1 nvmlDev 1 busId 46000 parent 0x55d9d8b50690 childCount 1 color 1734919490 key 5- Init START
+gpub030:2883851:2883851 [3] NCCL INFO ncclCommSplit comm 0x55e7218734e0 rank 7 nranks 16 cudaDev 3 nvmlDev 3 busId c7000 parent 0x55e71c94a710 childCount 1 color 1734919490 key 7- Init START
+gpub030:2883850:2883850 [2] NCCL INFO ncclCommSplit comm 0x55c3c0b98030 rank 6 nranks 16 cudaDev 2 nvmlDev 2 busId 85000 parent 0x55c3bbbae430 childCount 1 color 1734919490 key 6- Init START
+gpub030:2883849:2883849 [1] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'eth1'
+gpub030:2883851:2883851 [3] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'eth1'
+gpub030:2883848:2883848 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'eth1'
+gpub030:2883851:2883851 [3] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 1 'hsn0'
+gpub030:2883849:2883849 [1] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 1 'hsn0'
+gpub030:2883851:2883851 [3] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 2 'hsn0.561'
+gpub030:2883849:2883849 [1] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 2 'hsn0.561'
+gpub030:2883850:2883850 [2] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'eth1'
+gpub030:2883848:2883848 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 1 'hsn0'
+gpub030:2883848:2883848 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 2 'hsn0.561'
+gpub030:2883850:2883850 [2] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 1 'hsn0'
+gpub030:2883850:2883850 [2] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 2 'hsn0.561'
+gpub030:2883851:2883851 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-15. (GPU affinity = 0-15 ; CPU affinity = 0-15).
+gpub030:2883851:2883851 [3] NCCL INFO NVLS multicast support is not available on dev 3 (NVLS_NCHANNELS 0)
+gpub030:2883850:2883850 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is empty, ignoring. (GPU affinity = 16-31 ; CPU affinity = 0-15).
+gpub030:2883850:2883850 [2] NCCL INFO NVLS multicast support is not available on dev 2 (NVLS_NCHANNELS 0)
+gpub030:2883848:2883848 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity = 48-63 ; CPU affinity = 0-15).
+gpub030:2883848:2883848 [0] NCCL INFO NVLS multicast support is not available on dev 0 (NVLS_NCHANNELS 0)
+gpub030:2883849:2883849 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is empty, ignoring. (GPU affinity = 32-47 ; CPU affinity = 0-15).
+gpub030:2883849:2883849 [1] NCCL INFO NVLS multicast support is not available on dev 1 (NVLS_NCHANNELS 0)
+gpub030:2883851:2883851 [3] NCCL INFO comm 0x55e7218734e0 rank 7 nRanks 16 nNodes 4 localRanks 4 localRank 3 MNNVL 0
+gpub030:2883851:2883851 [3] NCCL INFO Trees [0] 6/-1/-1->7->5 [1] 6/-1/-1->7->5
+gpub030:2883851:2883851 [3] NCCL INFO P2P Chunksize set to 131072
+gpub030:2883851:2883851 [3] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub030:2883850:2883850 [2] NCCL INFO comm 0x55c3c0b98030 rank 6 nRanks 16 nNodes 4 localRanks 4 localRank 2 MNNVL 0
+gpub030:2883850:2883850 [2] NCCL INFO Trees [0] -1/-1/-1->6->7 [1] -1/-1/-1->6->7
+gpub030:2883850:2883850 [2] NCCL INFO P2P Chunksize set to 131072
+gpub030:2883851:2884078 [0] NCCL INFO [Proxy Service] Device 3 CPU core 2
+gpub030:2883850:2883850 [2] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub030:2883851:2884079 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 12
+gpub030:2883850:2884080 [0] NCCL INFO [Proxy Service] Device 2 CPU core 0
+gpub030:2883849:2883849 [1] NCCL INFO comm 0x55d9ddae9680 rank 5 nRanks 16 nNodes 4 localRanks 4 localRank 1 MNNVL 0
+gpub030:2883848:2883848 [0] NCCL INFO comm 0x562ee7f904b0 rank 4 nRanks 16 nNodes 4 localRanks 4 localRank 0 MNNVL 0
+gpub030:2883849:2883849 [1] NCCL INFO Trees [0] 7/-1/-1->5->4 [1] 7/8/-1->5->4
+gpub030:2883850:2884081 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 13
+gpub030:2883848:2883848 [0] NCCL INFO Trees [0] 5/-1/-1->4->9 [1] 5/0/-1->4->12
+gpub030:2883849:2883849 [1] NCCL INFO P2P Chunksize set to 131072
+gpub030:2883848:2883848 [0] NCCL INFO P2P Chunksize set to 131072
+gpub030:2883849:2883849 [1] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub030:2883848:2883848 [0] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub030:2883849:2884082 [0] NCCL INFO [Proxy Service] Device 1 CPU core 7
+gpub030:2883848:2884083 [0] NCCL INFO [Proxy Service] Device 0 CPU core 10
+gpub030:2883849:2884084 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 4
+gpub030:2883848:2884085 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 9
+gpub030:2883851:2883851 [3] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub030:2883851:2883851 [3] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub030:2883851:2883851 [3] NCCL INFO Symmetric VA size=48GB
+gpub030:2883851:2883851 [3] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub030:2883850:2883850 [2] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub030:2883850:2883850 [2] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub030:2883850:2883850 [2] NCCL INFO Symmetric VA size=48GB
+gpub030:2883850:2883850 [2] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub030:2883849:2883849 [1] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub030:2883849:2883849 [1] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub030:2883849:2883849 [1] NCCL INFO Symmetric VA size=48GB
+gpub030:2883849:2883849 [1] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub030:2883848:2883848 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub030:2883848:2883848 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub030:2883848:2883848 [0] NCCL INFO Symmetric VA size=48GB
+gpub030:2883848:2883848 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub030:2883848:2883848 [0] NCCL INFO ncclCommSplit comm 0x562ee7f904b0 rank 4 nranks 16 cudaDev 0 nvmlDev 0 busId 7000 parent 0x562ee2ffb240 childCount 1 color 1734919490 key 4 - Init COMPLETE
+gpub030:2883850:2883850 [2] NCCL INFO ncclCommSplit comm 0x55c3c0b98030 rank 6 nranks 16 cudaDev 2 nvmlDev 2 busId 85000 parent 0x55c3bbbae430 childCount 1 color 1734919490 key 6 - Init COMPLETE
+gpub030:2883851:2883851 [3] NCCL INFO ncclCommSplit comm 0x55e7218734e0 rank 7 nranks 16 cudaDev 3 nvmlDev 3 busId c7000 parent 0x55e71c94a710 childCount 1 color 1734919490 key 7 - Init COMPLETE
+gpub030:2883848:2883848 [0] NCCL INFO Init timings - ncclCommSplit: rank 4 nranks 16 total 0.03 (kernels 0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub030:2883849:2883849 [1] NCCL INFO ncclCommSplit comm 0x55d9ddae9680 rank 5 nranks 16 cudaDev 1 nvmlDev 1 busId 46000 parent 0x55d9d8b50690 childCount 1 color 1734919490 key 5 - Init COMPLETE
+gpub030:2883850:2883850 [2] NCCL INFO Init timings - ncclCommSplit: rank 6 nranks 16 total 0.03 (kernels 0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub030:2883851:2883851 [3] NCCL INFO Init timings - ncclCommSplit: rank 7 nranks 16 total 0.03 (kernels 0.00, alloc 0.00, bootstrap 0.00, allgathers 0.01, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub030:2883849:2883849 [1] NCCL INFO Init timings - ncclCommSplit: rank 5 nranks 16 total 0.03 (kernels 0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub030:2883851:2884078 [3] NCCL INFO New proxy recv connection 0 from local rank 3, transport 1
+gpub030:2883849:2884082 [1] NCCL INFO New proxy recv connection 0 from local rank 1, transport 1
+gpub030:2883848:2884083 [0] NCCL INFO New proxy send connection 0 from local rank 0, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000bfc0
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400bfc0
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400d5d0
+gpub030:2883848:2883848 [0] NCCL INFO Channel 00 : 4[0] -> 5[1] via SHM/direct/direct
+gpub030:2883848:2884083 [0] NCCL INFO New proxy send connection 1 from local rank 0, transport 1
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400d658
+gpub030:2883849:2884082 [1] NCCL INFO New proxy recv connection 1 from local rank 1, transport 1
+gpub030:2883851:2884078 [3] NCCL INFO New proxy recv connection 1 from local rank 3, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c048
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000c048
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01 : 4[0] -> 5[1] via SHM/direct/direct
+gpub030:2883849:2884082 [1] NCCL INFO New proxy send connection 2 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c0d0
+gpub030:2883849:2883849 [1] NCCL INFO Channel 00 : 5[1] -> 7[3] via SHM/direct/direct
+gpub030:2883849:2884082 [1] NCCL INFO New proxy send connection 3 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c158
+gpub030:2883849:2883849 [1] NCCL INFO Channel 01 : 5[1] -> 7[3] via SHM/direct/direct
+gpub030:2883851:2884078 [3] NCCL INFO New proxy send connection 2 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000c0d0
+gpub030:2883851:2883851 [3] NCCL INFO Channel 00 : 7[3] -> 6[2] via SHM/direct/direct
+gpub030:2883851:2884078 [3] NCCL INFO New proxy send connection 3 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000c158
+gpub030:2883851:2883851 [3] NCCL INFO Channel 01 : 7[3] -> 6[2] via SHM/direct/direct
+gpub030:2883850:2884080 [2] NCCL INFO New proxy send connection 0 from local rank 2, transport 2
+gpub030:2883850:2884086 [0] NCCL INFO [Proxy Progress] Device 2 CPU core 0
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607800d7a0
+gpub030:2883850:2883850 [2] NCCL INFO Channel 00/0 : 6[2] -> 8[0] [send] via NET/Socket/2
+gpub030:2883850:2884080 [2] NCCL INFO New proxy send connection 1 from local rank 2, transport 2
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607800d828
+gpub030:2883850:2883850 [2] NCCL INFO Channel 01/0 : 6[2] -> 8[0] [send] via NET/Socket/2
+gpub030:2883850:2884080 [2] NCCL INFO New proxy recv connection 2 from local rank 2, transport 1
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607800d8b0
+gpub030:2883848:2884083 [0] NCCL INFO New proxy recv connection 2 from local rank 0, transport 2
+gpub030:2883848:2884087 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 0
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400d6e0
+gpub030:2883848:2884083 [0] NCCL INFO New proxy send connection 3 from local rank 1, transport 0
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400d768
+gpub030:2883848:2883848 [0] NCCL INFO Channel 00/0 : 2[2] -> 4[0] [receive] via NET/Socket/2
+gpub030:2883848:2884083 [0] NCCL INFO New proxy recv connection 4 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400d7f0
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01/0 : 2[2] -> 4[0] [receive] via NET/Socket/2
+gpub030:2883849:2884082 [1] NCCL INFO New proxy send connection 4 from local rank 0, transport 0
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c1e0
+gpub030:2883850:2884080 [2] NCCL INFO New proxy recv connection 3 from local rank 2, transport 1
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607800d938
+gpub030:2883849:2884082 [1] NCCL INFO New proxy send connection 5 from local rank 3, transport 0
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c268
+gpub030:2883851:2884078 [3] NCCL INFO New proxy send connection 4 from local rank 2, transport 0
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000c1e0
+gpub030:2883851:2884078 [3] NCCL INFO New proxy send connection 5 from local rank 1, transport 0
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000c268
+gpub030:2883850:2884080 [2] NCCL INFO New proxy send connection 4 from local rank 3, transport 0
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607800d9c0
+gpub030:2883849:2883849 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+gpub030:2883850:2883850 [2] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+gpub030:2883848:2883848 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+gpub030:2883851:2883851 [3] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+gpub030:2883848:2884083 [0] NCCL INFO New proxy recv connection 5 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400d878
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01/0 : 0[0] -> 4[0] [receive] via NET/Socket/2
+gpub030:2883851:2884078 [3] NCCL INFO New proxy recv connection 6 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000c2f0
+gpub030:2883848:2884083 [0] NCCL INFO New proxy send connection 6 from local rank 0, transport 2
+gpub030:2883850:2884080 [2] NCCL INFO New proxy send connection 5 from local rank 2, transport 1
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400d900
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607800da48
+gpub030:2883848:2883848 [0] NCCL INFO Channel 00/0 : 4[0] -> 9[1] [send] via NET/Socket/2
+gpub030:2883850:2883850 [2] NCCL INFO Channel 00 : 6[2] -> 7[3] via SHM/direct/direct
+gpub030:2883850:2884080 [2] NCCL INFO New proxy send connection 6 from local rank 2, transport 1
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607800dad0
+gpub030:2883851:2884078 [3] NCCL INFO New proxy recv connection 7 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000c378
+gpub030:2883850:2883850 [2] NCCL INFO Channel 01 : 6[2] -> 7[3] via SHM/direct/direct
+gpub030:2883851:2884078 [3] NCCL INFO New proxy send connection 8 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000c400
+gpub030:2883851:2883851 [3] NCCL INFO Channel 00 : 7[3] -> 5[1] via SHM/direct/direct
+gpub030:2883851:2884078 [3] NCCL INFO New proxy send connection 9 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f79f000c488
+gpub030:2883851:2883851 [3] NCCL INFO Channel 01 : 7[3] -> 5[1] via SHM/direct/direct
+gpub030:2883848:2884083 [0] NCCL INFO New proxy recv connection 7 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400d988
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01/0 : 12[0] -> 4[0] [receive] via NET/Socket/2
+gpub030:2883848:2884083 [0] NCCL INFO New proxy send connection 8 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400da10
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01/0 : 4[0] -> 12[0] [send] via NET/Socket/2
+gpub030:2883849:2884082 [1] NCCL INFO New proxy send connection 6 from local rank 1, transport 2
+gpub030:2883849:2884177 [0] NCCL INFO [Proxy Progress] Device 1 CPU core 0
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c2f0
+gpub030:2883849:2883849 [1] NCCL INFO Channel 01/0 : 5[1] -> 8[0] [send] via NET/Socket/2
+gpub030:2883849:2884082 [1] NCCL INFO New proxy recv connection 7 from local rank 1, transport 2
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c378
+gpub030:2883849:2883849 [1] NCCL INFO Channel 01/0 : 8[0] -> 5[1] [receive] via NET/Socket/2
+gpub030:2883848:2884083 [0] NCCL INFO New proxy recv connection 9 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400da98
+gpub030:2883848:2883848 [0] NCCL INFO Channel 00/0 : 9[1] -> 4[0] [receive] via NET/Socket/2
+gpub030:2883848:2884083 [0] NCCL INFO New proxy send connection 10 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400db20
+gpub030:2883849:2884082 [1] NCCL INFO New proxy recv connection 8 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c400
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01/0 : 4[0] -> 0[0] [send] via NET/Socket/2
+gpub030:2883848:2884083 [0] NCCL INFO New proxy recv connection 11 from local rank 0, transport 1
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400dba8
+gpub030:2883849:2884082 [1] NCCL INFO New proxy recv connection 9 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c488
+gpub030:2883848:2884083 [0] NCCL INFO New proxy recv connection 12 from local rank 0, transport 1
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20a400dc30
+gpub030:2883849:2884082 [1] NCCL INFO New proxy send connection 10 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c510
+gpub030:2883849:2883849 [1] NCCL INFO Channel 00 : 5[1] -> 4[0] via SHM/direct/direct
+gpub030:2883849:2884082 [1] NCCL INFO New proxy send connection 11 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e1400c598
+gpub030:2883849:2883849 [1] NCCL INFO Channel 01 : 5[1] -> 4[0] via SHM/direct/direct
+gpub030:2883850:2883850 [2] NCCL INFO Connected all trees
+gpub030:2883851:2883851 [3] NCCL INFO Connected all trees
+gpub030:2883848:2883848 [0] NCCL INFO Connected all trees
+gpub030:2883849:2883849 [1] NCCL INFO Connected all trees
+gpub030:2883851:2884038 [3] NCCL INFO New proxy recv connection 0 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c004fa0
+gpub030:2883848:2884043 [0] NCCL INFO New proxy send connection 0 from local rank 0, transport 1
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec004fa0
+gpub030:2883848:2883848 [0] NCCL INFO Channel 00 : 4[0] -> 5[1] via SHM/direct/direct
+gpub030:2883848:2884043 [0] NCCL INFO New proxy send connection 1 from local rank 0, transport 1
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec005028
+gpub030:2883851:2884038 [3] NCCL INFO New proxy recv connection 1 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c005028
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01 : 4[0] -> 5[1] via SHM/direct/direct
+gpub030:2883849:2884042 [1] NCCL INFO New proxy recv connection 0 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e64004fa0
+gpub030:2883850:2884039 [2] NCCL INFO New proxy send connection 0 from local rank 2, transport 1
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607c004fa0
+gpub030:2883850:2883850 [2] NCCL INFO Channel 00 : 6[2] -> 7[3] via SHM/direct/direct
+gpub030:2883850:2884039 [2] NCCL INFO New proxy send connection 1 from local rank 2, transport 1
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607c005028
+gpub030:2883849:2884042 [1] NCCL INFO New proxy recv connection 1 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e64005028
+gpub030:2883850:2883850 [2] NCCL INFO Channel 01 : 6[2] -> 7[3] via SHM/direct/direct
+gpub030:2883851:2884038 [3] NCCL INFO New proxy recv connection 2 from local rank 3, transport 1
+gpub030:2883850:2884039 [2] NCCL INFO New proxy recv connection 2 from local rank 2, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c0050b0
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607c0050b0
+gpub030:2883849:2884042 [1] NCCL INFO New proxy send connection 2 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e640050b0
+gpub030:2883849:2883849 [1] NCCL INFO Channel 00 : 5[1] -> 7[3] via SHM/direct/direct
+gpub030:2883849:2884042 [1] NCCL INFO New proxy send connection 3 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e64005138
+gpub030:2883851:2884038 [3] NCCL INFO New proxy recv connection 3 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c005138
+gpub030:2883850:2884039 [2] NCCL INFO New proxy recv connection 3 from local rank 2, transport 1
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607c005138
+gpub030:2883849:2883849 [1] NCCL INFO Channel 01 : 5[1] -> 7[3] via SHM/direct/direct
+gpub030:2883851:2884038 [3] NCCL INFO New proxy send connection 4 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c0051c0
+gpub030:2883851:2883851 [3] NCCL INFO Channel 00 : 7[3] -> 5[1] via SHM/direct/direct
+gpub030:2883851:2884038 [3] NCCL INFO New proxy send connection 5 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c005248
+gpub030:2883851:2883851 [3] NCCL INFO Channel 01 : 7[3] -> 5[1] via SHM/direct/direct
+gpub030:2883848:2884043 [0] NCCL INFO New proxy recv connection 2 from local rank 0, transport 2
+gpub030:2883848:2884179 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 8
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec0050b0
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01/0 : 0[0] -> 4[0] [receive] via NET/Socket/2
+gpub030:2883849:2884042 [1] NCCL INFO New proxy send connection 4 from local rank 1, transport 2
+gpub030:2883849:2884180 [0] NCCL INFO [Proxy Progress] Device 1 CPU core 15
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e640051c0
+gpub030:2883849:2883849 [1] NCCL INFO Channel 01/0 : 5[1] -> 8[0] [send] via NET/Socket/2
+gpub030:2883849:2884042 [1] NCCL INFO New proxy recv connection 5 from local rank 1, transport 2
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e64005248
+gpub030:2883849:2883849 [1] NCCL INFO Channel 01/0 : 8[0] -> 5[1] [receive] via NET/Socket/2
+gpub030:2883848:2884043 [0] NCCL INFO New proxy send connection 3 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec005138
+gpub030:2883848:2883848 [0] NCCL INFO Channel 00/0 : 4[0] -> 9[1] [send] via NET/Socket/2
+gpub030:2883848:2884043 [0] NCCL INFO New proxy recv connection 4 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec0051c0
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01/0 : 12[0] -> 4[0] [receive] via NET/Socket/2
+gpub030:2883848:2884043 [0] NCCL INFO New proxy send connection 5 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec005248
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01/0 : 4[0] -> 12[0] [send] via NET/Socket/2
+gpub030:2883848:2884043 [0] NCCL INFO New proxy recv connection 6 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec0052d0
+gpub030:2883848:2883848 [0] NCCL INFO Channel 00/0 : 9[1] -> 4[0] [receive] via NET/Socket/2
+gpub030:2883848:2884043 [0] NCCL INFO New proxy send connection 7 from local rank 0, transport 2
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec005358
+gpub030:2883848:2883848 [0] NCCL INFO Channel 01/0 : 4[0] -> 0[0] [send] via NET/Socket/2
+gpub030:2883849:2884042 [1] NCCL INFO New proxy recv connection 6 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e640052d0
+gpub030:2883848:2884043 [0] NCCL INFO New proxy recv connection 8 from local rank 0, transport 1
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec0053e0
+gpub030:2883849:2884042 [1] NCCL INFO New proxy recv connection 7 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e64005358
+gpub030:2883848:2884043 [0] NCCL INFO New proxy recv connection 9 from local rank 0, transport 1
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec005468
+gpub030:2883849:2884042 [1] NCCL INFO New proxy send connection 8 from local rank 1, transport 1
+gpub030:2883851:2884038 [3] NCCL INFO New proxy send connection 6 from local rank 3, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e640053e0
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c0052d0
+gpub030:2883849:2883849 [1] NCCL INFO Channel 00 : 5[1] -> 4[0] via SHM/direct/direct
+gpub030:2883851:2883851 [3] NCCL INFO Channel 00 : 7[3] -> 6[2] via SHM/direct/direct
+gpub030:2883849:2884042 [1] NCCL INFO New proxy send connection 9 from local rank 1, transport 1
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e64005468
+gpub030:2883851:2884038 [3] NCCL INFO New proxy send connection 7 from local rank 3, transport 1
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c005358
+gpub030:2883849:2883849 [1] NCCL INFO Channel 01 : 5[1] -> 4[0] via SHM/direct/direct
+gpub030:2883851:2883851 [3] NCCL INFO Channel 01 : 7[3] -> 6[2] via SHM/direct/direct
+gpub030:2883849:2884042 [1] NCCL INFO New proxy send connection 10 from local rank 0, transport 0
+gpub030:2883848:2884043 [0] NCCL INFO New proxy send connection 10 from local rank 1, transport 0
+gpub030:2883851:2884038 [3] NCCL INFO New proxy send connection 8 from local rank 2, transport 0
+gpub030:2883850:2884039 [2] NCCL INFO New proxy send connection 4 from local rank 3, transport 0
+gpub030:2883848:2883848 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e640054f0
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f20ec0054f0
+gpub030:2883850:2883850 [2] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c0053e0
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 2 -> connection 0x7f607c0051c0
+gpub030:2883849:2884042 [1] NCCL INFO New proxy send connection 11 from local rank 3, transport 0
+gpub030:2883851:2883851 [3] NCCL INFO Connected to proxy localRank 1 -> connection 0x7f5e64005578
+gpub030:2883851:2884038 [3] NCCL INFO New proxy send connection 9 from local rank 1, transport 0
+gpub030:2883849:2883849 [1] NCCL INFO Connected to proxy localRank 3 -> connection 0x7f7a3c005468
+gpub030:2883848:2883848 [0] NCCL INFO Connected all trees
+gpub030:2883849:2883849 [1] NCCL INFO Connected all trees
+gpub030:2883850:2883850 [2] NCCL INFO Connected all trees
+gpub030:2883851:2883851 [3] NCCL INFO Connected all trees
+gpub030:2883850:2883850 [2] NCCL INFO comm 0x55c3c0b98030 rank 6 nranks 16 cudaDev 2 busId 85000 - Destroy COMPLETE
+gpub030:2883851:2883851 [3] NCCL INFO comm 0x55e7218734e0 rank 7 nranks 16 cudaDev 3 busId c7000 - Destroy COMPLETE
+gpub030:2883848:2883848 [0] NCCL INFO comm 0x562ee7f904b0 rank 4 nranks 16 cudaDev 0 busId 7000 - Destroy COMPLETE
+gpub030:2883849:2883849 [1] NCCL INFO comm 0x55d9ddae9680 rank 5 nranks 16 cudaDev 1 busId 46000 - Destroy COMPLETE
+gpub030:2883850:2883850 [2] NCCL INFO comm 0x55c3bbbae430 rank 6 nranks 16 cudaDev 2 busId 85000 - Destroy COMPLETE
+gpub030:2883851:2883851 [3] NCCL INFO comm 0x55e71c94a710 rank 7 nranks 16 cudaDev 3 busId c7000 - Destroy COMPLETE
+gpub030:2883848:2883848 [0] NCCL INFO comm 0x562ee2ffb240 rank 4 nranks 16 cudaDev 0 busId 7000 - Destroy COMPLETE
+gpub030:2883849:2883849 [1] NCCL INFO comm 0x55d9d8b50690 rank 5 nranks 16 cudaDev 1 busId 46000 - Destroy COMPLETE
+gpub030:2883851:2883851 [3] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+gpub030:2883848:2883848 [0] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+gpub030:2883850:2883850 [2] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+gpub030:2883849:2883849 [1] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault

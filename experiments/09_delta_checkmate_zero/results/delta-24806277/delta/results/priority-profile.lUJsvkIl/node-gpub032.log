@@ -1,0 +1,144 @@
+gpub032:273591:273591 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub032:273590:273590 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub032:273593:273593 [3] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub032:273592:273592 [2] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+gpub032:273592:273592 [2] NCCL INFO cudaDriverVersion 13020
+gpub032:273591:273591 [1] NCCL INFO cudaDriverVersion 13020
+gpub032:273590:273590 [0] NCCL INFO cudaDriverVersion 13020
+gpub032:273593:273593 [3] NCCL INFO cudaDriverVersion 13020
+gpub032:273590:273590 [0] NCCL INFO NCCL_SOCKET_IFNAME set to =hsn0
+gpub032:273592:273592 [2] NCCL INFO NCCL_SOCKET_IFNAME set to =hsn0
+gpub032:273591:273591 [1] NCCL INFO NCCL_SOCKET_IFNAME set to =hsn0
+gpub032:273593:273593 [3] NCCL INFO NCCL_SOCKET_IFNAME set to =hsn0
+gpub032:273592:273592 [2] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub032:273591:273591 [1] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub032:273590:273590 [0] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub032:273593:273593 [3] NCCL INFO NCCL version 2.29.7+cuda13.2
+gpub032:273592:273592 [2] NCCL INFO NCCL git version stable b81d6a5a3
+gpub032:273591:273591 [1] NCCL INFO NCCL git version stable b81d6a5a3
+gpub032:273590:273590 [0] NCCL INFO NCCL git version stable b81d6a5a3
+gpub032:273593:273593 [3] NCCL INFO NCCL git version stable b81d6a5a3
+gpub032:273592:273592 [2] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+gpub032:273590:273590 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+gpub032:273593:273593 [3] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+gpub032:273591:273591 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+gpub032:273593:273593 [3] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub032:273590:273590 [0] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub032:273592:273592 [2] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub032:273591:273591 [1] NCCL INFO dlvsym failed on mlx5dv_get_data_direct_sysfs_path - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_get_data_direct_sysfs_path, version MLX5_1.25 version MLX5_1.25
+gpub032:273593:273593 [3] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub032:273590:273590 [0] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub032:273592:273592 [2] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub032:273591:273591 [1] NCCL INFO dlvsym failed on mlx5dv_reg_dmabuf_mr - /lib/x86_64-linux-gnu/libmlx5.so.1: undefined symbol: mlx5dv_reg_dmabuf_mr, version MLX5_1.25 version MLX5_1.25
+gpub032:273593:273593 [3] NCCL INFO NET/IB : No device found.
+gpub032:273591:273591 [1] NCCL INFO NET/IB : No device found.
+gpub032:273590:273590 [0] NCCL INFO NET/IB : No device found.
+gpub032:273592:273592 [2] NCCL INFO NET/IB : No device found.
+gpub032:273593:273593 [3] NCCL INFO NET/IB : Using [RO]; OOB hsn0:172.28.86.132<0>
+gpub032:273591:273591 [1] NCCL INFO NET/IB : Using [RO]; OOB hsn0:172.28.86.132<0>
+gpub032:273590:273590 [0] NCCL INFO NET/IB : Using [RO]; OOB hsn0:172.28.86.132<0>
+gpub032:273592:273592 [2] NCCL INFO NET/IB : Using [RO]; OOB hsn0:172.28.86.132<0>
+gpub032:273593:273593 [3] NCCL INFO Failed to initialize NET plugin IB
+gpub032:273591:273591 [1] NCCL INFO Failed to initialize NET plugin IB
+gpub032:273590:273590 [0] NCCL INFO Failed to initialize NET plugin IB
+gpub032:273592:273592 [2] NCCL INFO Failed to initialize NET plugin IB
+gpub032:273591:273591 [1] NCCL INFO NET/Socket : Using [0]hsn0:172.28.86.132<0>
+gpub032:273593:273593 [3] NCCL INFO NET/Socket : Using [0]hsn0:172.28.86.132<0>
+gpub032:273590:273590 [0] NCCL INFO NET/Socket : Using [0]hsn0:172.28.86.132<0>
+gpub032:273592:273592 [2] NCCL INFO NET/Socket : Using [0]hsn0:172.28.86.132<0>
+gpub032:273591:273591 [1] NCCL INFO Initialized NET plugin Socket
+gpub032:273593:273593 [3] NCCL INFO Initialized NET plugin Socket
+gpub032:273590:273590 [0] NCCL INFO Initialized NET plugin Socket
+gpub032:273592:273592 [2] NCCL INFO Initialized NET plugin Socket
+gpub032:273591:273591 [1] NCCL INFO Assigned NET plugin Socket to comm
+gpub032:273593:273593 [3] NCCL INFO Assigned NET plugin Socket to comm
+gpub032:273590:273590 [0] NCCL INFO Assigned NET plugin Socket to comm
+gpub032:273592:273592 [2] NCCL INFO Assigned NET plugin Socket to comm
+gpub032:273593:273593 [3] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub032:273592:273592 [2] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub032:273590:273590 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub032:273591:273591 [1] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+gpub032:273593:273593 [3] NCCL INFO Failed to initialize any GIN plugin
+gpub032:273592:273592 [2] NCCL INFO Failed to initialize any GIN plugin
+gpub032:273590:273590 [0] NCCL INFO Failed to initialize any GIN plugin
+gpub032:273591:273591 [1] NCCL INFO Failed to initialize any GIN plugin
+gpub032:273593:273593 [3] NCCL INFO Using network Socket
+gpub032:273592:273592 [2] NCCL INFO Using network Socket
+gpub032:273590:273590 [0] NCCL INFO Using network Socket
+gpub032:273591:273591 [1] NCCL INFO Using network Socket
+gpub032:273593:273593 [3] NCCL INFO [Rank 11] ncclCommInitRankConfig comm 0x56204feaac30 rank 11 nranks 16 cudaDev 3 nvmlDev 3 busId c7000 commId 0x11106a6a41ac67b1 - Init START
+gpub032:273590:273590 [0] NCCL INFO [Rank 8] ncclCommInitRankConfig comm 0x55e4cb2effb0 rank 8 nranks 16 cudaDev 0 nvmlDev 0 busId 7000 commId 0x11106a6a41ac67b1 - Init START
+gpub032:273592:273592 [2] NCCL INFO [Rank 10] ncclCommInitRankConfig comm 0x5628158b6200 rank 10 nranks 16 cudaDev 2 nvmlDev 2 busId 85000 commId 0x11106a6a41ac67b1 - Init START
+gpub032:273591:273591 [1] NCCL INFO [Rank 9] ncclCommInitRankConfig comm 0x556869886ac0 rank 9 nranks 16 cudaDev 1 nvmlDev 1 busId 46000 commId 0x11106a6a41ac67b1 - Init START
+gpub032:273593:273593 [3] NCCL INFO RAS client listening socket at ::1<28028>
+gpub032:273592:273592 [2] NCCL INFO RAS client listening socket at ::1<28028>
+gpub032:273591:273591 [1] NCCL INFO RAS client listening socket at ::1<28028>
+gpub032:273590:273590 [0] NCCL INFO RAS client listening socket at ::1<28028>
+gpub032:273593:273593 [3] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'hsn0'
+gpub032:273592:273592 [2] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'hsn0'
+gpub032:273591:273591 [1] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'hsn0'
+gpub032:273590:273590 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 'hsn0'
+gpub032:273591:273591 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 1 is empty, ignoring. (GPU affinity = 32-47 ; CPU affinity = 0-15).
+gpub032:273591:273591 [1] NCCL INFO NVLS multicast support is not available on dev 1 (NVLS_NCHANNELS 0)
+gpub032:273593:273593 [3] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 3 is 0-15. (GPU affinity = 0-15 ; CPU affinity = 0-15).
+gpub032:273593:273593 [3] NCCL INFO NVLS multicast support is not available on dev 3 (NVLS_NCHANNELS 0)
+gpub032:273592:273592 [2] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 2 is empty, ignoring. (GPU affinity = 16-31 ; CPU affinity = 0-15).
+gpub032:273592:273592 [2] NCCL INFO NVLS multicast support is not available on dev 2 (NVLS_NCHANNELS 0)
+gpub032:273590:273590 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity = 48-63 ; CPU affinity = 0-15).
+gpub032:273590:273590 [0] NCCL INFO NVLS multicast support is not available on dev 0 (NVLS_NCHANNELS 0)
+gpub032:273591:273591 [1] NCCL INFO comm 0x556869886ac0 rank 9 nRanks 16 nNodes 4 localRanks 4 localRank 1 MNNVL 0
+gpub032:273590:273590 [0] NCCL INFO comm 0x55e4cb2effb0 rank 8 nRanks 16 nNodes 4 localRanks 4 localRank 0 MNNVL 0
+gpub032:273593:273593 [3] NCCL INFO comm 0x56204feaac30 rank 11 nRanks 16 nNodes 4 localRanks 4 localRank 3 MNNVL 0
+gpub032:273592:273592 [2] NCCL INFO comm 0x5628158b6200 rank 10 nRanks 16 nNodes 4 localRanks 4 localRank 2 MNNVL 0
+gpub032:273591:273591 [1] NCCL INFO Trees [0] 10/7/-1->9->11 [1] 10/-1/-1->9->11
+gpub032:273590:273590 [0] NCCL INFO Trees [0] -1/-1/-1->8->10 [1] -1/-1/-1->8->10
+gpub032:273593:273593 [3] NCCL INFO Trees [0] 9/15/-1->11->3 [1] 9/-1/-1->11->5
+gpub032:273591:273591 [1] NCCL INFO P2P Chunksize set to 131072
+gpub032:273592:273592 [2] NCCL INFO Trees [0] 8/-1/-1->10->9 [1] 8/-1/-1->10->9
+gpub032:273590:273590 [0] NCCL INFO P2P Chunksize set to 131072
+gpub032:273593:273593 [3] NCCL INFO P2P Chunksize set to 131072
+gpub032:273592:273592 [2] NCCL INFO P2P Chunksize set to 131072
+gpub032:273591:273591 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub032:273593:273593 [3] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub032:273592:273592 [2] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub032:273590:273590 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+gpub032:273591:273591 [1] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub032:273593:273593 [3] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub032:273592:273592 [2] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub032:273590:273590 [0] NCCL INFO Check P2P Type isAllDirectP2p 0 directMode 0 isAllCudaP2p 1
+gpub032:273593:273790 [0] NCCL INFO [Proxy Service] Device 3 CPU core 4
+gpub032:273592:273791 [0] NCCL INFO [Proxy Service] Device 2 CPU core 10
+gpub032:273591:273793 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 3
+gpub032:273590:273796 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 11
+gpub032:273592:273795 [0] NCCL INFO [Proxy Service UDS] Device 2 CPU core 11
+gpub032:273591:273789 [0] NCCL INFO [Proxy Service] Device 1 CPU core 4
+gpub032:273590:273792 [0] NCCL INFO [Proxy Service] Device 0 CPU core 10
+gpub032:273593:273794 [0] NCCL INFO [Proxy Service UDS] Device 3 CPU core 3
+gpub032:273592:273592 [2] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub032:273590:273590 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub032:273593:273593 [3] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub032:273591:273591 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+gpub032:273592:273592 [2] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub032:273590:273590 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub032:273593:273593 [3] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub032:273591:273591 [1] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+gpub032:273592:273592 [2] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub032:273590:273590 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub032:273593:273593 [3] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub032:273591:273591 [1] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 1 p2p channels per peer
+gpub032:273592:273592 [2] NCCL INFO Symmetric VA size=48GB
+gpub032:273590:273590 [0] NCCL INFO Symmetric VA size=48GB
+gpub032:273593:273593 [3] NCCL INFO Symmetric VA size=48GB
+gpub032:273591:273591 [1] NCCL INFO Symmetric VA size=48GB
+gpub032:273592:273592 [2] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub032:273590:273590 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub032:273593:273593 [3] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub032:273591:273591 [1] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+gpub032:273592:273592 [2] NCCL INFO ncclCommInitRankConfig comm 0x5628158b6200 rank 10 nranks 16 cudaDev 2 nvmlDev 2 busId 85000 commId 0x11106a6a41ac67b1 - Init COMPLETE
+gpub032:273590:273590 [0] NCCL INFO ncclCommInitRankConfig comm 0x55e4cb2effb0 rank 8 nranks 16 cudaDev 0 nvmlDev 0 busId 7000 commId 0x11106a6a41ac67b1 - Init COMPLETE
+gpub032:273591:273591 [1] NCCL INFO ncclCommInitRankConfig comm 0x556869886ac0 rank 9 nranks 16 cudaDev 1 nvmlDev 1 busId 46000 commId 0x11106a6a41ac67b1 - Init COMPLETE
+gpub032:273592:273592 [2] NCCL INFO Init timings - ncclCommInitRankConfig: rank 10 nranks 16 total 0.32 (kernels 0.18, alloc 0.01, bootstrap 0.11, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub032:273593:273593 [3] NCCL INFO ncclCommInitRankConfig comm 0x56204feaac30 rank 11 nranks 16 cudaDev 3 nvmlDev 3 busId c7000 commId 0x11106a6a41ac67b1 - Init COMPLETE
+gpub032:273590:273590 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 8 nranks 16 total 0.32 (kernels 0.18, alloc 0.01, bootstrap 0.11, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub032:273591:273591 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 9 nranks 16 total 0.32 (kernels 0.18, alloc 0.01, bootstrap 0.11, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)
+gpub032:273593:273593 [3] NCCL INFO Init timings - ncclCommInitRankConfig: rank 11 nranks 16 total 0.32 (kernels 0.18, alloc 0.01, bootstrap 0.11, allgathers 0.00, topo 0.02, graphs 0.00, connections 0.00, rest 0.00)

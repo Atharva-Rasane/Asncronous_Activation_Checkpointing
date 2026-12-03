@@ -1,0 +1,16 @@
+
+[2026-12-02 01:47:56] gpub030:2916929:2916929 [3] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:47:56] gpub030:2916926:2916926 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:47:56] gpub030:2916927:2916927 [1] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:47:56] gpub030:2916928:2916928 [2] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+Rank 5: entering DeepSpeed initializationRank 7: entering DeepSpeed initializationRank 6: entering DeepSpeed initialization
+Rank 4: entering DeepSpeed initialization
+
+
+Rank 5: DeepSpeed initialization finishedRank 6: DeepSpeed initialization finished
+
+Rank 4: DeepSpeed initialization finished
+Rank 7: DeepSpeed initialization finished

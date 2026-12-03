@@ -1,0 +1,14 @@
+INFO:    User not listed in /etc/subuid, trying root-mapped namespace
+INFO:    The %post section will be run under the fakeroot command
+INFO:    Starting build...
+INFO:    Verifying bootstrap image /work/nvme/bicu/arasane/pccheck-phase1-shared/runtime/actuary-baselines-git-ready.sif
+INFO:    Extracting local image...
+INFO:    Copying /scratch/bidb/arasane/checkmate-zero-24806277/deps to /opt/checkmate/deps
+INFO:    Copying /tmp/checkmate-runtime.Zjpwb8hm/kernel to /opt/checkmate/flash-attn2
+INFO:    Adding labels
+INFO:    Adding environment to container
+INFO:    Creating SIF file...
+INFO:    Build complete: /tmp/checkmate-runtime.Zjpwb8hm/runtime.sif
+[2026-12-01 12:45:49,787] [WARNING] [real_accelerator.py:209:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+torch=2.12.1+cu130 deepspeed=0.17.6 transformers=5.14.1
+aabb3db99772ede63431dc4d303dab9b09384a037b69a601258d4002fc543e09  /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/qwen-runtime-v1.sif

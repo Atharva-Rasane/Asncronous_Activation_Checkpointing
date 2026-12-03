@@ -1,0 +1,97 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  10%|▉         | 38/398 [00:00<00:01, 278.15it/s]Loading weights:   9%|▉         | 35/398 [00:00<00:01, 301.24it/s]Loading weights:   8%|▊         | 32/398 [00:00<00:01, 209.31it/s]Loading weights:   9%|▉         | 35/398 [00:00<00:01, 225.09it/s]Loading weights:  13%|█▎        | 53/398 [00:00<00:01, 209.25it/s]Loading weights:  15%|█▍        | 58/398 [00:00<00:01, 191.05it/s]Loading weights:  17%|█▋        | 66/398 [00:00<00:01, 229.49it/s]Loading weights:  17%|█▋        | 66/398 [00:00<00:01, 212.83it/s]Loading weights:  27%|██▋       | 108/398 [00:00<00:00, 329.94it/s]Loading weights:  30%|██▉       | 118/398 [00:00<00:00, 327.92it/s]Loading weights:  29%|██▉       | 117/398 [00:00<00:00, 324.85it/s]Loading weights:  29%|██▉       | 116/398 [00:00<00:00, 292.12it/s]Loading weights:  36%|███▌      | 142/398 [00:00<00:00, 300.54it/s]Loading weights:  38%|███▊      | 152/398 [00:00<00:00, 327.74it/s]Loading weights:  38%|███▊      | 153/398 [00:00<00:00, 327.83it/s]Loading weights:  53%|█████▎    | 209/398 [00:00<00:00, 496.57it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 690.40it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 687.96it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 687.84it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 713.25it/s]
+Timeout (0:00:50)!
+Thread 0xTimeout (0:00:50)!
+00007f81d03b36c0Timeout (0:00:50)!
+Thread 0xTimeout (0:00:50)!
+ (most recent call first):
+Thread 0x00007f57a7bb26c0Thread 0x  File 00007f06457fa6c0 (most recent call first):
+00007f28733b16c0" (most recent call first):
+  File  (most recent call first):
+/usr/local/lib/python3.12/threading.py  File "  File ""/usr/local/lib/python3.12/threading.py", line /usr/local/lib/python3.12/threading.py"/usr/local/lib/python3.12/threading.py359", line " in , line 359, line wait359 in 359
+ in wait in   File wait
+wait"
+  File 
+/usr/local/lib/python3.12/threading.py  File "  File ""/usr/local/lib/python3.12/threading.py", line /usr/local/lib/python3.12/threading.py"/usr/local/lib/python3.12/threading.py655", line " in , line 655, line wait655 in 655
+ in wait in   File wait
+wait"
+  File 
+/usr/local/lib/python3.12/site-packages/tqdm/_monitor.py  File "  File ""/usr/local/lib/python3.12/site-packages/tqdm/_monitor.py", line /usr/local/lib/python3.12/site-packages/tqdm/_monitor.py"/usr/local/lib/python3.12/site-packages/tqdm/_monitor.py69", line " in , line 69, line run69 in 69
+ in run in   File run
+run"
+  File 
+/usr/local/lib/python3.12/threading.py  File "  File ""/usr/local/lib/python3.12/threading.py", line /usr/local/lib/python3.12/threading.py"/usr/local/lib/python3.12/threading.py1075", line " in , line 1075, line _bootstrap_inner1075 in 1075
+ in _bootstrap_inner in   File _bootstrap_inner
+_bootstrap_inner"
+  File 
+/usr/local/lib/python3.12/threading.py  File "  File ""/usr/local/lib/python3.12/threading.py", line /usr/local/lib/python3.12/threading.py"/usr/local/lib/python3.12/threading.py1032", line " in , line 1032, line _bootstrap1032 in 1032
+ in _bootstrap in 
+_bootstrap
+_bootstrapThread 0x
+
+
+00007f835779ab80
+Thread 0x
+ (most recent call first):
+Thread 0x00007f592ef1db80Thread 0x  File 00007f0785378b80 (most recent call first):
+00007f29f66fbb80" (most recent call first):
+  File  (most recent call first):
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py  File "  File ""/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line /usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py"/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py1369", line " in , line 1369, line convert1369 in 1369
+ in convert in   File convert
+convert"
+  File 
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py  File "  File ""/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line /usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py"/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py964", line " in , line 964, line _apply964 in 964
+ in _apply in   File _apply
+_apply"
+  File 
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py  File "  File ""/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line /usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py"/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py933", line " in , line 933, line _apply933 in 933
+ in _apply in   File _apply
+_apply"
+  File 
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py  File "  File ""/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line /usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py"/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py933", line " in , line 933, line _apply933 in 933
+ in _apply in   File _apply
+_apply"
+  File 
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py  File "  File ""/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line /usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py"/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py933", line " in , line 933, line _apply933 in 933
+ in _apply in   File _apply
+_apply"
+  File 
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py  File "  File ""/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line /usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py"/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py933", line " in , line 933, line _apply933 in 933
+ in _apply in   File _apply
+_apply"
+  File 
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py  File "  File ""/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line /usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py"/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py933", line " in , line 933, line _apply933 in 933
+ in _apply in   File _apply
+_apply"
+  File 
+/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py  File "  File ""/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line /usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py"/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py1383", line " in , line 1383, line to1383 in 1383
+ in to in   File to
+to"
+  File 
+/usr/local/lib/python3.12/site-packages/transformers/modeling_utils.py  File "  File ""/usr/local/lib/python3.12/site-packages/transformers/modeling_utils.py", line /usr/local/lib/python3.12/site-packages/transformers/modeling_utils.py"/usr/local/lib/python3.12/site-packages/transformers/modeling_utils.py3849", line " in , line 3849, line to3849 in 3849
+ in to in   File to
+to"
+  File 
+/opt/checkmate/deps/deepspeed/runtime/engine.py  File "  File ""/opt/checkmate/deps/deepspeed/runtime/engine.py", line /opt/checkmate/deps/deepspeed/runtime/engine.py"/opt/checkmate/deps/deepspeed/runtime/engine.py1303", line " in , line 1303, line _configure_distributed_model1303 in 1303
+ in _configure_distributed_model in   File _configure_distributed_model
+_configure_distributed_model"
+  File 
+/opt/checkmate/deps/deepspeed/runtime/engine.py  File "  File ""/opt/checkmate/deps/deepspeed/runtime/engine.py", line /opt/checkmate/deps/deepspeed/runtime/engine.py"/opt/checkmate/deps/deepspeed/runtime/engine.py291", line " in , line 291, line __init__291 in 291
+ in __init__ in   File __init__
+__init__"
+  File 
+/opt/checkmate/deps/deepspeed/__init__.py  File "  File ""/opt/checkmate/deps/deepspeed/__init__.py", line /opt/checkmate/deps/deepspeed/__init__.py"/opt/checkmate/deps/deepspeed/__init__.py203", line " in , line 203, line initialize203 in 203
+ in initialize in   File initialize
+initialize"
+  File 
+/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py  File "  File ""/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py"/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py253", line " in , line 253, line main253 in 253
+ in main in   File main
+main"
+  File 
+/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py  File "  File ""/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py"/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py440", line " in , line 440, line <module>440 in 440
+ in <module> in <module>
+<module>
+
+[2026-12-02T01:17:24.790] error: *** STEP 24806277.7 ON gpub001 CANCELLED AT 2026-12-02T01:17:24 DUE to SIGNAL Killed ***

@@ -1,0 +1,17 @@
+Results: /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/smoke-results/job-24806277-pipeline.zjsRpShE
+Starting zero3-baseline-mb1-trial attempt 1 at step zero.
+attempt-1: ok (exit 0)
+zero3-baseline-mb1-trial: ok (exit 0)
+Starting zero2-profile-mb1 attempt 1 at step zero.
+attempt-1: ok (exit 0)
+zero2-profile-mb1: ok (exit 0)
+Starting zero2-optimized-mb1-target-100-trial attempt 1 at step zero.
+attempt-1: ok (exit 0)
+zero2-optimized-mb1-target-100-trial: ok (exit 0)
+Traceback (most recent call last):
+  File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/summarize_memory_trials.py", line 23, in <module>
+    class Trial:
+  File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/summarize_memory_trials.py", line 27, in Trial
+    target_percent: int | None
+TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'
+Summary: /scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/smoke-results/job-24806277-pipeline.zjsRpShE/summary.tsv

@@ -1,0 +1,4 @@
+microbatch	zero2_status	zero3_status	zero2_tokens_s	zero3_tokens_s	zero2_over_zero3	zero2_peak_allocated_gib	zero3_peak_allocated_gib	zero2_saved_tensor_ops	zero2_replay_tensor_ops	checkmate_status	checkmate_cache_gib	zero2_peak_reserved_gib	zero3_peak_reserved_gib	zero2_median_rank_spread_ms	zero3_median_rank_spread_ms
+3	unrun	unrun													
+2	unrun	unrun													
+1	unrun	unrun													

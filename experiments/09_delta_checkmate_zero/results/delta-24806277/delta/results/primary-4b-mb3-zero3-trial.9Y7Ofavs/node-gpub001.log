@@ -1,0 +1,20 @@
+NCCL version 2.29.7+cuda13.2
+
+[2026-12-02 01:23:20] gpub001:3335424:3335424 [3] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:23:20] gpub001:3335423:3335423 [2] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:23:20] gpub001:3335422:3335422 [1] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:23:20] gpub001:3335421:3335421 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+Loading model weights
+Model weights loaded on cpu
+Rank 1: entering DeepSpeed initializationRank 0: entering DeepSpeed initializationRank 2: entering DeepSpeed initialization
+
+
+Rank 3: entering DeepSpeed initialization
+Parameter Offload - Persistent parameters statistics: param_count = 145, numel = 196096
+Rank 2: DeepSpeed initialization finishedRank 1: DeepSpeed initialization finishedRank 3: DeepSpeed initialization finished
+
+
+Rank 0: DeepSpeed initialization finished

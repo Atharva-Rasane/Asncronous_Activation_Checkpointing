@@ -1,0 +1,14 @@
+{
+  "source": "HuggingFaceFW/fineweb-edu",
+  "source_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+  "source_file": "sample/10BT/013_00000.parquet",
+  "source_sha256": "b393f51fefab26cd6f4c8f65707c1924f6666c4961a0ebebe04bb57f7ec832de",
+  "tokenizer": "Qwen/Qwen3-4B-Base",
+  "tokenizer_revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "tokens": 56000000,
+  "documents": 53794,
+  "max_token_id": 151643,
+  "boundary_token_id": 151643,
+  "dtype": "int32",
+  "sha256": "5f3097af0e814b3610066a7d31616473c6706841dc28e94b52291db918f450c5"
+}

@@ -1,0 +1,441 @@
+[transformers] You do not have `flash_attn` installed, using `kernels-community/flash-attn2` from the `kernels` library instead!
+[transformers] You do not have `flash_attn` installed, using `kernels-community/flash-attn2` from the `kernels` library instead!
+[transformers] You do not have `flash_attn` installed, using `kernels-community/flash-attn2` from the `kernels` library instead!
+[transformers] You do not have `flash_attn` installed, using `kernels-community/flash-attn2` from the `kernels` library instead!
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 30870.70it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 32710.21it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 32900.39it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 31580.27it/s]
+[rank11]: Traceback (most recent call last):
+[rank11]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 449, in <module>
+[rank11]:     main()
+[rank11]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 346, in main
+[rank11]:     record = record_step(index, phase, log)
+[rank11]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 292, in record_step
+[rank11]:     loss = step(index if token_index is None else token_index, events)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 273, in step
+[rank11]:     loss = engine(batch)
+[rank11]:            ^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank11]:     return self._call_impl(*args, **kwargs)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank11]:     return forward_call(*args, **kwargs)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/opt/checkmate/deps/deepspeed/utils/nvtx.py", line 20, in wrapped_fn
+[rank11]:     ret_val = func(*args, **kwargs)
+[rank11]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/opt/checkmate/deps/deepspeed/runtime/engine.py", line 2151, in forward
+[rank11]:     loss = self.module(*inputs, **kwargs)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank11]:     return self._call_impl(*args, **kwargs)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank11]:     return inner()
+[rank11]:            ^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank11]:     result = forward_call(*args, **kwargs)
+[rank11]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 84, in model_forward
+[rank11]:     hidden = decoder(input_ids=tokens, use_cache=False).last_hidden_state
+[rank11]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank11]:     return self._call_impl(*args, **kwargs)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank11]:     return inner()
+[rank11]:            ^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank11]:     result = forward_call(*args, **kwargs)
+[rank11]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/transformers/utils/generic.py", line 1040, in wrapper
+[rank11]:     output = func(self, *args, **kwargs)
+[rank11]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 262, in wrapper
+[rank11]:     outputs = func(self, *args, **kwargs)
+[rank11]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 424, in forward
+[rank11]:     hidden_states = decoder_layer(
+[rank11]:                     ^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/transformers/modeling_layers.py", line 110, in __call__
+[rank11]:     return super().__call__(*args, **kwargs)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank11]:     return self._call_impl(*args, **kwargs)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank11]:     return inner()
+[rank11]:            ^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank11]:     result = forward_call(*args, **kwargs)
+[rank11]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 318, in forward
+[rank11]:     hidden_states, _ = self.self_attn(
+[rank11]:                        ^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank11]:     return self._call_impl(*args, **kwargs)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank11]:     return inner()
+[rank11]:            ^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank11]:     result = forward_call(*args, **kwargs)
+[rank11]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 263, in forward
+[rank11]:     query_states = self.q_norm(self.q_proj(hidden_states).view(hidden_shape)).transpose(1, 2)
+[rank11]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank11]:     return self._call_impl(*args, **kwargs)
+[rank11]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank11]:     return inner()
+[rank11]:            ^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank11]:     result = forward_call(*args, **kwargs)
+[rank11]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank11]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 63, in forward
+[rank11]:     hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)
+[rank11]:                     ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[rank11]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 128.00 MiB. GPU 3 has a total capacity of 44.42 GiB of which 127.75 MiB is free. Including non-PyTorch memory, this process has 44.29 GiB memory in use. Of the allocated memory 43.45 GiB is allocated by PyTorch, and 385.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank10]: Traceback (most recent call last):
+[rank10]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 449, in <module>
+[rank10]:     main()
+[rank10]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 346, in main
+[rank10]:     record = record_step(index, phase, log)
+[rank10]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 292, in record_step
+[rank10]:     loss = step(index if token_index is None else token_index, events)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 273, in step
+[rank10]:     loss = engine(batch)
+[rank10]:            ^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank10]:     return self._call_impl(*args, **kwargs)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank10]:     return forward_call(*args, **kwargs)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/opt/checkmate/deps/deepspeed/utils/nvtx.py", line 20, in wrapped_fn
+[rank10]:     ret_val = func(*args, **kwargs)
+[rank10]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/opt/checkmate/deps/deepspeed/runtime/engine.py", line 2151, in forward
+[rank10]:     loss = self.module(*inputs, **kwargs)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank10]:     return self._call_impl(*args, **kwargs)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank10]:     return inner()
+[rank10]:            ^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank10]:     result = forward_call(*args, **kwargs)
+[rank10]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 84, in model_forward
+[rank10]:     hidden = decoder(input_ids=tokens, use_cache=False).last_hidden_state
+[rank10]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank10]:     return self._call_impl(*args, **kwargs)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank10]:     return inner()
+[rank10]:            ^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank10]:     result = forward_call(*args, **kwargs)
+[rank10]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/transformers/utils/generic.py", line 1040, in wrapper
+[rank10]:     output = func(self, *args, **kwargs)
+[rank10]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 262, in wrapper
+[rank10]:     outputs = func(self, *args, **kwargs)
+[rank10]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 424, in forward
+[rank10]:     hidden_states = decoder_layer(
+[rank10]:                     ^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/transformers/modeling_layers.py", line 110, in __call__
+[rank10]:     return super().__call__(*args, **kwargs)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank10]:     return self._call_impl(*args, **kwargs)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank10]:     return inner()
+[rank10]:            ^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank10]:     result = forward_call(*args, **kwargs)
+[rank10]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 318, in forward
+[rank10]:     hidden_states, _ = self.self_attn(
+[rank10]:                        ^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank10]:     return self._call_impl(*args, **kwargs)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank10]:     return inner()
+[rank10]:            ^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank10]:     result = forward_call(*args, **kwargs)
+[rank10]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 263, in forward
+[rank10]:     query_states = self.q_norm(self.q_proj(hidden_states).view(hidden_shape)).transpose(1, 2)
+[rank10]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank10]:     return self._call_impl(*args, **kwargs)
+[rank10]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank10]:     return inner()
+[rank10]:            ^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank10]:     result = forward_call(*args, **kwargs)
+[rank10]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank10]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 63, in forward
+[rank10]:     hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)
+[rank10]:                     ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[rank10]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 128.00 MiB. GPU 2 has a total capacity of 44.42 GiB of which 127.75 MiB is free. Including non-PyTorch memory, this process has 44.29 GiB memory in use. Of the allocated memory 43.45 GiB is allocated by PyTorch, and 385.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank8]: Traceback (most recent call last):
+[rank8]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 449, in <module>
+[rank8]:     main()
+[rank8]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 346, in main
+[rank8]:     record = record_step(index, phase, log)
+[rank8]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 292, in record_step
+[rank8]:     loss = step(index if token_index is None else token_index, events)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 273, in step
+[rank8]:     loss = engine(batch)
+[rank8]:            ^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank8]:     return self._call_impl(*args, **kwargs)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank8]:     return forward_call(*args, **kwargs)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/opt/checkmate/deps/deepspeed/utils/nvtx.py", line 20, in wrapped_fn
+[rank8]:     ret_val = func(*args, **kwargs)
+[rank8]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/opt/checkmate/deps/deepspeed/runtime/engine.py", line 2151, in forward
+[rank8]:     loss = self.module(*inputs, **kwargs)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank8]:     return self._call_impl(*args, **kwargs)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank8]:     return inner()
+[rank8]:            ^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank8]:     result = forward_call(*args, **kwargs)
+[rank8]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 84, in model_forward
+[rank8]:     hidden = decoder(input_ids=tokens, use_cache=False).last_hidden_state
+[rank8]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank8]:     return self._call_impl(*args, **kwargs)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank8]:     return inner()
+[rank8]:            ^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank8]:     result = forward_call(*args, **kwargs)
+[rank8]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/transformers/utils/generic.py", line 1040, in wrapper
+[rank8]:     output = func(self, *args, **kwargs)
+[rank8]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 262, in wrapper
+[rank8]:     outputs = func(self, *args, **kwargs)
+[rank8]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 424, in forward
+[rank8]:     hidden_states = decoder_layer(
+[rank8]:                     ^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/transformers/modeling_layers.py", line 110, in __call__
+[rank8]:     return super().__call__(*args, **kwargs)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank8]:     return self._call_impl(*args, **kwargs)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank8]:     return inner()
+[rank8]:            ^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank8]:     result = forward_call(*args, **kwargs)
+[rank8]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 318, in forward
+[rank8]:     hidden_states, _ = self.self_attn(
+[rank8]:                        ^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank8]:     return self._call_impl(*args, **kwargs)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank8]:     return inner()
+[rank8]:            ^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank8]:     result = forward_call(*args, **kwargs)
+[rank8]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 263, in forward
+[rank8]:     query_states = self.q_norm(self.q_proj(hidden_states).view(hidden_shape)).transpose(1, 2)
+[rank8]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank8]:     return self._call_impl(*args, **kwargs)
+[rank8]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank8]:     return inner()
+[rank8]:            ^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank8]:     result = forward_call(*args, **kwargs)
+[rank8]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank8]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 63, in forward
+[rank8]:     hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)
+[rank8]:                     ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[rank8]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 128.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 127.75 MiB is free. Including non-PyTorch memory, this process has 44.29 GiB memory in use. Of the allocated memory 43.45 GiB is allocated by PyTorch, and 385.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank9]: Traceback (most recent call last):
+[rank9]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 449, in <module>
+[rank9]:     main()
+[rank9]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 346, in main
+[rank9]:     record = record_step(index, phase, log)
+[rank9]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 292, in record_step
+[rank9]:     loss = step(index if token_index is None else token_index, events)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 273, in step
+[rank9]:     loss = engine(batch)
+[rank9]:            ^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank9]:     return self._call_impl(*args, **kwargs)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+[rank9]:     return forward_call(*args, **kwargs)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/opt/checkmate/deps/deepspeed/utils/nvtx.py", line 20, in wrapped_fn
+[rank9]:     ret_val = func(*args, **kwargs)
+[rank9]:               ^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/opt/checkmate/deps/deepspeed/runtime/engine.py", line 2151, in forward
+[rank9]:     loss = self.module(*inputs, **kwargs)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank9]:     return self._call_impl(*args, **kwargs)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank9]:     return inner()
+[rank9]:            ^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank9]:     result = forward_call(*args, **kwargs)
+[rank9]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py", line 84, in model_forward
+[rank9]:     hidden = decoder(input_ids=tokens, use_cache=False).last_hidden_state
+[rank9]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank9]:     return self._call_impl(*args, **kwargs)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank9]:     return inner()
+[rank9]:            ^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank9]:     result = forward_call(*args, **kwargs)
+[rank9]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/transformers/utils/generic.py", line 1040, in wrapper
+[rank9]:     output = func(self, *args, **kwargs)
+[rank9]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 262, in wrapper
+[rank9]:     outputs = func(self, *args, **kwargs)
+[rank9]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 424, in forward
+[rank9]:     hidden_states = decoder_layer(
+[rank9]:                     ^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/transformers/modeling_layers.py", line 110, in __call__
+[rank9]:     return super().__call__(*args, **kwargs)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank9]:     return self._call_impl(*args, **kwargs)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank9]:     return inner()
+[rank9]:            ^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank9]:     result = forward_call(*args, **kwargs)
+[rank9]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 318, in forward
+[rank9]:     hidden_states, _ = self.self_attn(
+[rank9]:                        ^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank9]:     return self._call_impl(*args, **kwargs)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank9]:     return inner()
+[rank9]:            ^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank9]:     result = forward_call(*args, **kwargs)
+[rank9]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 263, in forward
+[rank9]:     query_states = self.q_norm(self.q_proj(hidden_states).view(hidden_shape)).transpose(1, 2)
+[rank9]:                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+[rank9]:     return self._call_impl(*args, **kwargs)
+[rank9]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
+[rank9]:     return inner()
+[rank9]:            ^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
+[rank9]:     result = forward_call(*args, **kwargs)
+[rank9]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank9]:   File "/usr/local/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 63, in forward
+[rank9]:     hidden_states = hidden_states * torch.rsqrt(variance + self.variance_epsilon)
+[rank9]:                     ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[rank9]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 128.00 MiB. GPU 1 has a total capacity of 44.42 GiB of which 127.75 MiB is free. Including non-PyTorch memory, this process has 44.29 GiB memory in use. Of the allocated memory 43.45 GiB is allocated by PyTorch, and 385.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+W1202 01:27:47.250000 284843 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 284886 closing signal SIGTERM
+W1202 01:27:47.252000 284843 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 284887 closing signal SIGTERM
+W1202 01:27:47.252000 284843 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 284889 closing signal SIGTERM
+E1202 01:27:47.529000 284843 site-packages/torch/distributed/elastic/multiprocessing/api.py:988] failed (exitcode: 1) local_rank: 2 (pid: 284888) of binary: /usr/local/bin/python
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/run.py", line 1020, in <module>
+    main()
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/run.py", line 1016, in main
+    run(args)
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/run.py", line 1007, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 191, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 371, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/train.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-02_01:27:47
+  host      : gpub032.delta.ncsa.illinois.edu
+  rank      : 8 (local_rank: 0)
+  exitcode  : 1 (pid: 284886) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-02_01:27:47
+  host      : gpub032.delta.ncsa.illinois.edu
+  rank      : 9 (local_rank: 1)
+  exitcode  : 1 (pid: 284887) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[3]:
+  time      : 2026-12-02_01:27:47
+  host      : gpub032.delta.ncsa.illinois.edu
+  rank      : 11 (local_rank: 3)
+  exitcode  : 1 (pid: 284889) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-02_01:27:47
+  host      : gpub032.delta.ncsa.illinois.edu
+  rank      : 10 (local_rank: 2)
+  exitcode  : 1 (pid: 284888) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

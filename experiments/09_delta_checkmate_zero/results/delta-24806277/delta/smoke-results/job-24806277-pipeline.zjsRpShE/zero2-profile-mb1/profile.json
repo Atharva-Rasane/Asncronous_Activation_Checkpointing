@@ -1,0 +1,1510 @@
+{
+  "mode": "profile",
+  "zero_stage": 2,
+  "microbatch": 1,
+  "sequence_length": 128,
+  "world_size": 16,
+  "model": "/scratch/bidb/arasane/checkmate-zero-24806277/qwen-study/smoke-model",
+  "tokens": "/scratch/bidb/arasane/checkmate-zero-24806277/fineweb_edu_qwen3_56m.npy",
+  "parameters": 19743616,
+  "attention": "kernels-community/flash-attn2@v2",
+  "loss_impl": "liger_fused_linear_cross_entropy",
+  "replay_layers": [],
+  "steps": 1,
+  "warmup": 1,
+  "saved_operator_count": 0,
+  "replayed_candidate_count": 0,
+  "checkmate_plan_status": null,
+  "checkmate_retained_activation_bytes": null,
+  "checkpoint_granularity": "operator_output",
+  "seconds": 0.1053399438969791,
+  "tokens_per_second": 19441.81783505518,
+  "peak_allocated_bytes_per_rank": 1151764480,
+  "peak_reserved_bytes_per_rank": 1163919360,
+  "end_external_cuda_bytes_per_rank": 520355840,
+  "device": "NVIDIA A40",
+  "device_memory_bytes": 47699722240,
+  "max_rank_step_ms": [
+    104.80435180664062
+  ],
+  "rank_step_spread_ms": [
+    4.849662780761719
+  ],
+  "max_rank_phase_ms": {
+    "input_and_forward": [
+      51.26655960083008
+    ],
+    "backward": [
+      41.645057678222656
+    ],
+    "optimizer": [
+      15.334400177001953
+    ]
+  },
+  "loss_by_step": [
+    11.955879211425781
+  ],
+  "torch_version": "2.12.1+cu130",
+  "deepspeed_version": "0.17.6",
+  "tensor_graph": {
+    "nodes": [
+      {
+        "id": "0:0:aten._to_copy.default",
+        "checkpoint_key": "0:0:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 0,
+        "depends_on": [],
+        "activation_bytes": 65536,
+        "replay_ms": 0.0655359998345375,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:1:aten.pow.Tensor_Scalar",
+        "checkpoint_key": "0:1:aten.pow.Tensor_Scalar",
+        "operator": "aten.pow.Tensor_Scalar",
+        "layer": 0,
+        "depends_on": [
+          "0:0:aten._to_copy.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.05427199974656105,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:2:aten.mean.dim",
+        "checkpoint_key": "0:2:aten.mean.dim",
+        "operator": "aten.mean.dim",
+        "layer": 0,
+        "depends_on": [
+          "0:1:aten.pow.Tensor_Scalar"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.6159359812736511,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:3:aten.add.Tensor",
+        "checkpoint_key": "0:3:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:2:aten.mean.dim"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.05222399905323982,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:4:aten.rsqrt.default",
+        "checkpoint_key": "0:4:aten.rsqrt.default",
+        "operator": "aten.rsqrt.default",
+        "layer": 0,
+        "depends_on": [
+          "0:3:aten.add.Tensor"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.04505600035190582,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:5:aten.mul.Tensor",
+        "checkpoint_key": "0:5:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:0:aten._to_copy.default",
+          "0:4:aten.rsqrt.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04710400104522705,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:6:aten._to_copy.default",
+        "checkpoint_key": "0:6:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 0,
+        "depends_on": [
+          "0:5:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.053247999399900436,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:7:aten.mul.Tensor",
+        "checkpoint_key": "0:7:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:6:aten._to_copy.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.044544000178575516,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:8:aten.mm.default",
+        "checkpoint_key": "0:8:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 0,
+        "depends_on": [
+          "0:7:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.07884799689054489,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:10:aten._to_copy.default",
+        "checkpoint_key": "0:10:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 0,
+        "depends_on": [
+          "0:8:aten.mm.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.056832000613212585,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:11:aten.pow.Tensor_Scalar",
+        "checkpoint_key": "0:11:aten.pow.Tensor_Scalar",
+        "operator": "aten.pow.Tensor_Scalar",
+        "layer": 0,
+        "depends_on": [
+          "0:10:aten._to_copy.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04710400104522705,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:12:aten.mean.dim",
+        "checkpoint_key": "0:12:aten.mean.dim",
+        "operator": "aten.mean.dim",
+        "layer": 0,
+        "depends_on": [
+          "0:11:aten.pow.Tensor_Scalar"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.05222399905323982,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:13:aten.add.Tensor",
+        "checkpoint_key": "0:13:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:12:aten.mean.dim"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.04761600121855736,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:14:aten.rsqrt.default",
+        "checkpoint_key": "0:14:aten.rsqrt.default",
+        "operator": "aten.rsqrt.default",
+        "layer": 0,
+        "depends_on": [
+          "0:13:aten.add.Tensor"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.03993599861860275,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:15:aten.mul.Tensor",
+        "checkpoint_key": "0:15:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:10:aten._to_copy.default",
+          "0:14:aten.rsqrt.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04403200000524521,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:16:aten._to_copy.default",
+        "checkpoint_key": "0:16:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 0,
+        "depends_on": [
+          "0:15:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.05478399991989136,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:17:aten.mul.Tensor",
+        "checkpoint_key": "0:17:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:16:aten._to_copy.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04403200000524521,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:18:aten.mm.default",
+        "checkpoint_key": "0:18:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 0,
+        "depends_on": [
+          "0:7:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.06143999844789505,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:20:aten._to_copy.default",
+        "checkpoint_key": "0:20:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 0,
+        "depends_on": [
+          "0:18:aten.mm.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.05478399991989136,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:21:aten.pow.Tensor_Scalar",
+        "checkpoint_key": "0:21:aten.pow.Tensor_Scalar",
+        "operator": "aten.pow.Tensor_Scalar",
+        "layer": 0,
+        "depends_on": [
+          "0:20:aten._to_copy.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04608000069856644,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:22:aten.mean.dim",
+        "checkpoint_key": "0:22:aten.mean.dim",
+        "operator": "aten.mean.dim",
+        "layer": 0,
+        "depends_on": [
+          "0:21:aten.pow.Tensor_Scalar"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.050175998359918594,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:23:aten.add.Tensor",
+        "checkpoint_key": "0:23:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:22:aten.mean.dim"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.04864000156521797,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:24:aten.rsqrt.default",
+        "checkpoint_key": "0:24:aten.rsqrt.default",
+        "operator": "aten.rsqrt.default",
+        "layer": 0,
+        "depends_on": [
+          "0:23:aten.add.Tensor"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.03891199827194214,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:25:aten.mul.Tensor",
+        "checkpoint_key": "0:25:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:20:aten._to_copy.default",
+          "0:24:aten.rsqrt.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04249599948525429,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:26:aten._to_copy.default",
+        "checkpoint_key": "0:26:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 0,
+        "depends_on": [
+          "0:25:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.05273599922657013,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:27:aten.mul.Tensor",
+        "checkpoint_key": "0:27:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:26:aten._to_copy.default"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.043007999658584595,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:28:aten.mm.default",
+        "checkpoint_key": "0:28:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 0,
+        "depends_on": [
+          "0:7:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.05939200147986412,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:30:aten.mul.Tensor",
+        "checkpoint_key": "0:30:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:17:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04710400104522705,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:31:aten.neg.default",
+        "checkpoint_key": "0:31:aten.neg.default",
+        "operator": "aten.neg.default",
+        "layer": 0,
+        "depends_on": [
+          "0:17:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.048128001391887665,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:32:aten.cat.default",
+        "checkpoint_key": "0:32:aten.cat.default",
+        "operator": "aten.cat.default",
+        "layer": 0,
+        "depends_on": [
+          "0:17:aten.mul.Tensor",
+          "0:31:aten.neg.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04915200173854828,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:33:aten.mul.Tensor",
+        "checkpoint_key": "0:33:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:32:aten.cat.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04403200000524521,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:34:aten.add.Tensor",
+        "checkpoint_key": "0:34:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:30:aten.mul.Tensor",
+          "0:33:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04403200000524521,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:35:aten.mul.Tensor",
+        "checkpoint_key": "0:35:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:27:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.0435199998319149,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:36:aten.neg.default",
+        "checkpoint_key": "0:36:aten.neg.default",
+        "operator": "aten.neg.default",
+        "layer": 0,
+        "depends_on": [
+          "0:27:aten.mul.Tensor"
+        ],
+        "activation_bytes": 8192,
+        "replay_ms": 0.0435199998319149,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:37:aten.cat.default",
+        "checkpoint_key": "0:37:aten.cat.default",
+        "operator": "aten.cat.default",
+        "layer": 0,
+        "depends_on": [
+          "0:27:aten.mul.Tensor",
+          "0:36:aten.neg.default"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.04556800052523613,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:38:aten.mul.Tensor",
+        "checkpoint_key": "0:38:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:37:aten.cat.default"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.04095999896526337,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:39:aten.add.Tensor",
+        "checkpoint_key": "0:39:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:35:aten.mul.Tensor",
+          "0:38:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.04095999896526337,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:40:aten.arange.default",
+        "checkpoint_key": "0:40:aten.arange.default",
+        "operator": "aten.arange.default",
+        "layer": 0,
+        "depends_on": [],
+        "activation_bytes": 1024,
+        "replay_ms": 0.05734400078654289,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:41:aten.min.default",
+        "checkpoint_key": "0:41:aten.min.default",
+        "operator": "aten.min.default",
+        "layer": 0,
+        "depends_on": [],
+        "activation_bytes": 8,
+        "replay_ms": 0.05427199974656105,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:42:aten.add.Tensor",
+        "checkpoint_key": "0:42:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:40:aten.arange.default",
+          "0:41:aten.min.default"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.04249599948525429,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:43:aten.sub.Tensor",
+        "checkpoint_key": "0:43:aten.sub.Tensor",
+        "operator": "aten.sub.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:42:aten.add.Tensor"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.04505600035190582,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:44:aten.abs.default",
+        "checkpoint_key": "0:44:aten.abs.default",
+        "operator": "aten.abs.default",
+        "layer": 0,
+        "depends_on": [
+          "0:43:aten.sub.Tensor"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.6359039843082428,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:45:aten.sum.default",
+        "checkpoint_key": "0:45:aten.sum.default",
+        "operator": "aten.sum.default",
+        "layer": 0,
+        "depends_on": [
+          "0:44:aten.abs.default"
+        ],
+        "activation_bytes": 8,
+        "replay_ms": 0.062463998794555664,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:46:aten._to_copy.default",
+        "checkpoint_key": "0:46:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 0,
+        "depends_on": [
+          "0:45:aten.sum.default"
+        ],
+        "activation_bytes": 1,
+        "replay_ms": 0.053247999399900436,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:48:_flash_attn2_cuda_8a730d9._flash_attn_forward.default",
+        "checkpoint_key": "0:48:_flash_attn2_cuda_8a730d9._flash_attn_forward.default",
+        "operator": "_flash_attn2_cuda_8a730d9._flash_attn_forward.default",
+        "layer": 0,
+        "depends_on": [
+          "0:28:aten.mm.default",
+          "0:34:aten.add.Tensor",
+          "0:39:aten.add.Tensor"
+        ],
+        "activation_bytes": 33808,
+        "replay_ms": 0.1005919985473156,
+        "opaque_fused": true
+      },
+      {
+        "id": "0:49:aten.mm.default",
+        "checkpoint_key": "0:49:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 0,
+        "depends_on": [
+          "0:48:_flash_attn2_cuda_8a730d9._flash_attn_forward.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.06092800013720989,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:51:aten.add.Tensor",
+        "checkpoint_key": "0:51:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:49:aten.mm.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.0435199998319149,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:52:aten._to_copy.default",
+        "checkpoint_key": "0:52:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 0,
+        "depends_on": [
+          "0:51:aten.add.Tensor"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.05222399905323982,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:53:aten.pow.Tensor_Scalar",
+        "checkpoint_key": "0:53:aten.pow.Tensor_Scalar",
+        "operator": "aten.pow.Tensor_Scalar",
+        "layer": 0,
+        "depends_on": [
+          "0:52:aten._to_copy.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04505600035190582,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:54:aten.mean.dim",
+        "checkpoint_key": "0:54:aten.mean.dim",
+        "operator": "aten.mean.dim",
+        "layer": 0,
+        "depends_on": [
+          "0:53:aten.pow.Tensor_Scalar"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.050175998359918594,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:55:aten.add.Tensor",
+        "checkpoint_key": "0:55:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:54:aten.mean.dim"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.04710400104522705,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:56:aten.rsqrt.default",
+        "checkpoint_key": "0:56:aten.rsqrt.default",
+        "operator": "aten.rsqrt.default",
+        "layer": 0,
+        "depends_on": [
+          "0:55:aten.add.Tensor"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.03788800165057182,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:57:aten.mul.Tensor",
+        "checkpoint_key": "0:57:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:52:aten._to_copy.default",
+          "0:56:aten.rsqrt.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.043007999658584595,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:58:aten._to_copy.default",
+        "checkpoint_key": "0:58:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 0,
+        "depends_on": [
+          "0:57:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.05119999870657921,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:59:aten.mul.Tensor",
+        "checkpoint_key": "0:59:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:58:aten._to_copy.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04198399931192398,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:60:aten.mm.default",
+        "checkpoint_key": "0:60:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 0,
+        "depends_on": [
+          "0:59:aten.mul.Tensor"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.05939200147986412,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:62:aten.silu.default",
+        "checkpoint_key": "0:62:aten.silu.default",
+        "operator": "aten.silu.default",
+        "layer": 0,
+        "depends_on": [
+          "0:60:aten.mm.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.048128001391887665,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:63:aten.mm.default",
+        "checkpoint_key": "0:63:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 0,
+        "depends_on": [
+          "0:59:aten.mul.Tensor"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.058368001133203506,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:65:aten.mul.Tensor",
+        "checkpoint_key": "0:65:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 0,
+        "depends_on": [
+          "0:62:aten.silu.default",
+          "0:63:aten.mm.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04198399931192398,
+        "opaque_fused": false
+      },
+      {
+        "id": "0:66:aten.mm.default",
+        "checkpoint_key": "0:66:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 0,
+        "depends_on": [
+          "0:65:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.0578560009598732,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:0:aten._to_copy.default",
+        "checkpoint_key": "1:0:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 1,
+        "depends_on": [],
+        "activation_bytes": 65536,
+        "replay_ms": 0.056832000613212585,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:1:aten.pow.Tensor_Scalar",
+        "checkpoint_key": "1:1:aten.pow.Tensor_Scalar",
+        "operator": "aten.pow.Tensor_Scalar",
+        "layer": 1,
+        "depends_on": [
+          "1:0:aten._to_copy.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04608000069856644,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:2:aten.mean.dim",
+        "checkpoint_key": "1:2:aten.mean.dim",
+        "operator": "aten.mean.dim",
+        "layer": 1,
+        "depends_on": [
+          "1:1:aten.pow.Tensor_Scalar"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.050175998359918594,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:3:aten.add.Tensor",
+        "checkpoint_key": "1:3:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:2:aten.mean.dim"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.04761600121855736,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:4:aten.rsqrt.default",
+        "checkpoint_key": "1:4:aten.rsqrt.default",
+        "operator": "aten.rsqrt.default",
+        "layer": 1,
+        "depends_on": [
+          "1:3:aten.add.Tensor"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.03891199827194214,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:5:aten.mul.Tensor",
+        "checkpoint_key": "1:5:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:0:aten._to_copy.default",
+          "1:4:aten.rsqrt.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04249599948525429,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:6:aten._to_copy.default",
+        "checkpoint_key": "1:6:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 1,
+        "depends_on": [
+          "1:5:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.0506879985332489,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:7:aten.mul.Tensor",
+        "checkpoint_key": "1:7:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:6:aten._to_copy.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.043007999658584595,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:8:aten.mm.default",
+        "checkpoint_key": "1:8:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 1,
+        "depends_on": [
+          "1:7:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.058368001133203506,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:10:aten._to_copy.default",
+        "checkpoint_key": "1:10:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 1,
+        "depends_on": [
+          "1:8:aten.mm.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.05375999957323074,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:11:aten.pow.Tensor_Scalar",
+        "checkpoint_key": "1:11:aten.pow.Tensor_Scalar",
+        "operator": "aten.pow.Tensor_Scalar",
+        "layer": 1,
+        "depends_on": [
+          "1:10:aten._to_copy.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04505600035190582,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:12:aten.mean.dim",
+        "checkpoint_key": "1:12:aten.mean.dim",
+        "operator": "aten.mean.dim",
+        "layer": 1,
+        "depends_on": [
+          "1:11:aten.pow.Tensor_Scalar"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.050175998359918594,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:13:aten.add.Tensor",
+        "checkpoint_key": "1:13:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:12:aten.mean.dim"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.04710400104522705,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:14:aten.rsqrt.default",
+        "checkpoint_key": "1:14:aten.rsqrt.default",
+        "operator": "aten.rsqrt.default",
+        "layer": 1,
+        "depends_on": [
+          "1:13:aten.add.Tensor"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.03788800165057182,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:15:aten.mul.Tensor",
+        "checkpoint_key": "1:15:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:10:aten._to_copy.default",
+          "1:14:aten.rsqrt.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.043007999658584595,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:16:aten._to_copy.default",
+        "checkpoint_key": "1:16:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 1,
+        "depends_on": [
+          "1:15:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.05119999870657921,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:17:aten.mul.Tensor",
+        "checkpoint_key": "1:17:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:16:aten._to_copy.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04249599948525429,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:18:aten.mm.default",
+        "checkpoint_key": "1:18:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 1,
+        "depends_on": [
+          "1:7:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.0578560009598732,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:20:aten._to_copy.default",
+        "checkpoint_key": "1:20:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 1,
+        "depends_on": [
+          "1:18:aten.mm.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.05273599922657013,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:21:aten.pow.Tensor_Scalar",
+        "checkpoint_key": "1:21:aten.pow.Tensor_Scalar",
+        "operator": "aten.pow.Tensor_Scalar",
+        "layer": 1,
+        "depends_on": [
+          "1:20:aten._to_copy.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04403200000524521,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:22:aten.mean.dim",
+        "checkpoint_key": "1:22:aten.mean.dim",
+        "operator": "aten.mean.dim",
+        "layer": 1,
+        "depends_on": [
+          "1:21:aten.pow.Tensor_Scalar"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.04915200173854828,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:23:aten.add.Tensor",
+        "checkpoint_key": "1:23:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:22:aten.mean.dim"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.046592000871896744,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:24:aten.rsqrt.default",
+        "checkpoint_key": "1:24:aten.rsqrt.default",
+        "operator": "aten.rsqrt.default",
+        "layer": 1,
+        "depends_on": [
+          "1:23:aten.add.Tensor"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.03891199827194214,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:25:aten.mul.Tensor",
+        "checkpoint_key": "1:25:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:20:aten._to_copy.default",
+          "1:24:aten.rsqrt.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04198399931192398,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:26:aten._to_copy.default",
+        "checkpoint_key": "1:26:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 1,
+        "depends_on": [
+          "1:25:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.050175998359918594,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:27:aten.mul.Tensor",
+        "checkpoint_key": "1:27:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:26:aten._to_copy.default"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.043007999658584595,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:28:aten.mm.default",
+        "checkpoint_key": "1:28:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 1,
+        "depends_on": [
+          "1:7:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.05734400078654289,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:30:aten.mul.Tensor",
+        "checkpoint_key": "1:30:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:17:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04608000069856644,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:31:aten.neg.default",
+        "checkpoint_key": "1:31:aten.neg.default",
+        "operator": "aten.neg.default",
+        "layer": 1,
+        "depends_on": [
+          "1:17:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.043007999658584595,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:32:aten.cat.default",
+        "checkpoint_key": "1:32:aten.cat.default",
+        "operator": "aten.cat.default",
+        "layer": 1,
+        "depends_on": [
+          "1:17:aten.mul.Tensor",
+          "1:31:aten.neg.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04556800052523613,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:33:aten.mul.Tensor",
+        "checkpoint_key": "1:33:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:32:aten.cat.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.043007999658584595,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:34:aten.add.Tensor",
+        "checkpoint_key": "1:34:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:30:aten.mul.Tensor",
+          "1:33:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.04198399931192398,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:35:aten.mul.Tensor",
+        "checkpoint_key": "1:35:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:27:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.03993599861860275,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:36:aten.neg.default",
+        "checkpoint_key": "1:36:aten.neg.default",
+        "operator": "aten.neg.default",
+        "layer": 1,
+        "depends_on": [
+          "1:27:aten.mul.Tensor"
+        ],
+        "activation_bytes": 8192,
+        "replay_ms": 0.043007999658584595,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:37:aten.cat.default",
+        "checkpoint_key": "1:37:aten.cat.default",
+        "operator": "aten.cat.default",
+        "layer": 1,
+        "depends_on": [
+          "1:27:aten.mul.Tensor",
+          "1:36:aten.neg.default"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.04608000069856644,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:38:aten.mul.Tensor",
+        "checkpoint_key": "1:38:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:37:aten.cat.default"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.04044799879193306,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:39:aten.add.Tensor",
+        "checkpoint_key": "1:39:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:35:aten.mul.Tensor",
+          "1:38:aten.mul.Tensor"
+        ],
+        "activation_bytes": 16384,
+        "replay_ms": 0.03993599861860275,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:40:aten.arange.default",
+        "checkpoint_key": "1:40:aten.arange.default",
+        "operator": "aten.arange.default",
+        "layer": 1,
+        "depends_on": [],
+        "activation_bytes": 1024,
+        "replay_ms": 0.05119999870657921,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:41:aten.min.default",
+        "checkpoint_key": "1:41:aten.min.default",
+        "operator": "aten.min.default",
+        "layer": 1,
+        "depends_on": [],
+        "activation_bytes": 8,
+        "replay_ms": 0.048128001391887665,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:42:aten.add.Tensor",
+        "checkpoint_key": "1:42:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:40:aten.arange.default",
+          "1:41:aten.min.default"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.0435199998319149,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:43:aten.sub.Tensor",
+        "checkpoint_key": "1:43:aten.sub.Tensor",
+        "operator": "aten.sub.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:42:aten.add.Tensor"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.04095999896526337,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:44:aten.abs.default",
+        "checkpoint_key": "1:44:aten.abs.default",
+        "operator": "aten.abs.default",
+        "layer": 1,
+        "depends_on": [
+          "1:43:aten.sub.Tensor"
+        ],
+        "activation_bytes": 1024,
+        "replay_ms": 0.044544000178575516,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:45:aten.sum.default",
+        "checkpoint_key": "1:45:aten.sum.default",
+        "operator": "aten.sum.default",
+        "layer": 1,
+        "depends_on": [
+          "1:44:aten.abs.default"
+        ],
+        "activation_bytes": 8,
+        "replay_ms": 0.04608000069856644,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:46:aten._to_copy.default",
+        "checkpoint_key": "1:46:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 1,
+        "depends_on": [
+          "1:45:aten.sum.default"
+        ],
+        "activation_bytes": 1,
+        "replay_ms": 0.053247999399900436,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:48:_flash_attn2_cuda_8a730d9._flash_attn_forward.default",
+        "checkpoint_key": "1:48:_flash_attn2_cuda_8a730d9._flash_attn_forward.default",
+        "operator": "_flash_attn2_cuda_8a730d9._flash_attn_forward.default",
+        "layer": 1,
+        "depends_on": [
+          "1:28:aten.mm.default",
+          "1:34:aten.add.Tensor",
+          "1:39:aten.add.Tensor"
+        ],
+        "activation_bytes": 33808,
+        "replay_ms": 0.0934239998459816,
+        "opaque_fused": true
+      },
+      {
+        "id": "1:49:aten.mm.default",
+        "checkpoint_key": "1:49:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 1,
+        "depends_on": [
+          "1:48:_flash_attn2_cuda_8a730d9._flash_attn_forward.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.06092800013720989,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:51:aten.add.Tensor",
+        "checkpoint_key": "1:51:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:49:aten.mm.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.043007999658584595,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:52:aten._to_copy.default",
+        "checkpoint_key": "1:52:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 1,
+        "depends_on": [
+          "1:51:aten.add.Tensor"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.05222399905323982,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:53:aten.pow.Tensor_Scalar",
+        "checkpoint_key": "1:53:aten.pow.Tensor_Scalar",
+        "operator": "aten.pow.Tensor_Scalar",
+        "layer": 1,
+        "depends_on": [
+          "1:52:aten._to_copy.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04403200000524521,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:54:aten.mean.dim",
+        "checkpoint_key": "1:54:aten.mean.dim",
+        "operator": "aten.mean.dim",
+        "layer": 1,
+        "depends_on": [
+          "1:53:aten.pow.Tensor_Scalar"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.050175998359918594,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:55:aten.add.Tensor",
+        "checkpoint_key": "1:55:aten.add.Tensor",
+        "operator": "aten.add.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:54:aten.mean.dim"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.04710400104522705,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:56:aten.rsqrt.default",
+        "checkpoint_key": "1:56:aten.rsqrt.default",
+        "operator": "aten.rsqrt.default",
+        "layer": 1,
+        "depends_on": [
+          "1:55:aten.add.Tensor"
+        ],
+        "activation_bytes": 512,
+        "replay_ms": 0.039423998445272446,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:57:aten.mul.Tensor",
+        "checkpoint_key": "1:57:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:52:aten._to_copy.default",
+          "1:56:aten.rsqrt.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04198399931192398,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:58:aten._to_copy.default",
+        "checkpoint_key": "1:58:aten._to_copy.default",
+        "operator": "aten._to_copy.default",
+        "layer": 1,
+        "depends_on": [
+          "1:57:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.051711998879909515,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:59:aten.mul.Tensor",
+        "checkpoint_key": "1:59:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:58:aten._to_copy.default"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.046592000871896744,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:60:aten.mm.default",
+        "checkpoint_key": "1:60:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 1,
+        "depends_on": [
+          "1:59:aten.mul.Tensor"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.0578560009598732,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:62:aten.silu.default",
+        "checkpoint_key": "1:62:aten.silu.default",
+        "operator": "aten.silu.default",
+        "layer": 1,
+        "depends_on": [
+          "1:60:aten.mm.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04198399931192398,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:63:aten.mm.default",
+        "checkpoint_key": "1:63:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 1,
+        "depends_on": [
+          "1:59:aten.mul.Tensor"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.0578560009598732,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:65:aten.mul.Tensor",
+        "checkpoint_key": "1:65:aten.mul.Tensor",
+        "operator": "aten.mul.Tensor",
+        "layer": 1,
+        "depends_on": [
+          "1:62:aten.silu.default",
+          "1:63:aten.mm.default"
+        ],
+        "activation_bytes": 65536,
+        "replay_ms": 0.04198399931192398,
+        "opaque_fused": false
+      },
+      {
+        "id": "1:66:aten.mm.default",
+        "checkpoint_key": "1:66:aten.mm.default",
+        "operator": "aten.mm.default",
+        "layer": 1,
+        "depends_on": [
+          "1:65:aten.mul.Tensor"
+        ],
+        "activation_bytes": 32768,
+        "replay_ms": 0.060416001826524734,
+        "opaque_fused": false
+      }
+    ],
+    "scope": "block-internal dispatched operators with owned output storage"
+  },
+  "profile_samples_per_rank": 1,
+  "first_profile_sample_iteration": 3,
+  "incremental_activation_headroom_bytes": 43880118272,
+  "activation_budget_bytes": 43880118272
+}

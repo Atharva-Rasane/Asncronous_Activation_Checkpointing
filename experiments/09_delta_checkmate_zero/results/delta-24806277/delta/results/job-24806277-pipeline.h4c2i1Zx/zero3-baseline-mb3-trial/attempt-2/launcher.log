@@ -1,0 +1,9 @@
+srun: forcing job termination
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: got SIGCONT
+srun: error: gpub032: task 2: Killed
+srun: Terminating StepId=24806277.5
+srun: error: gpub030: task 1: Killed
+srun: error: gpub080: task 3: Killed
+srun: error: gpub001: task 0: Killed

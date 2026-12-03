@@ -1,0 +1,74 @@
+{
+  "hostname": "gpub032.delta.ncsa.illinois.edu",
+  "started_monotonic_ns": 2452940145525501,
+  "ended_monotonic_ns": 2452960280078346,
+  "measured_steps": 3,
+  "before": {
+    "eth0": {
+      "rx_bytes": 118607,
+      "tx_bytes": 13467
+    },
+    "eth1": {
+      "rx_bytes": 13252133019,
+      "tx_bytes": 12621479482
+    },
+    "eth2": {
+      "rx_bytes": 0,
+      "tx_bytes": 0
+    },
+    "eth3": {
+      "rx_bytes": 0,
+      "tx_bytes": 0
+    },
+    "eth4": {
+      "rx_bytes": 0,
+      "tx_bytes": 0
+    },
+    "hsn0": {
+      "rx_bytes": 4273638091951,
+      "tx_bytes": 2962442060019
+    },
+    "hsn0.561": {
+      "rx_bytes": 2850819139848,
+      "tx_bytes": 507682890277
+    },
+    "cxi:cxi0": {
+      "rx_bytes": 25059680149570,
+      "tx_bytes": 8851967400590
+    }
+  },
+  "after": {
+    "eth0": {
+      "rx_bytes": 118607,
+      "tx_bytes": 13467
+    },
+    "eth1": {
+      "rx_bytes": 13252200332,
+      "tx_bytes": 12621481468
+    },
+    "eth2": {
+      "rx_bytes": 0,
+      "tx_bytes": 0
+    },
+    "eth3": {
+      "rx_bytes": 0,
+      "tx_bytes": 0
+    },
+    "eth4": {
+      "rx_bytes": 0,
+      "tx_bytes": 0
+    },
+    "hsn0": {
+      "rx_bytes": 4273638395059,
+      "tx_bytes": 2962442247986
+    },
+    "hsn0.561": {
+      "rx_bytes": 2850819174762,
+      "tx_bytes": 507682908793
+    },
+    "cxi:cxi0": {
+      "rx_bytes": 25130784412906,
+      "tx_bytes": 8923070556729
+    }
+  }
+}

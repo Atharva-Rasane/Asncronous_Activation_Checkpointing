@@ -1,0 +1,20 @@
+NCCL version 2.29.7+cuda13.2
+
+[2026-12-02 01:20:24] gpub001:3333173:3333173 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:20:24] gpub001:3333175:3333175 [2] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:20:24] gpub001:3333176:3333176 [3] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-02 01:20:24] gpub001:3333174:3333174 [1] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):37 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+Loading model weights
+Model weights loaded on cpu
+Rank 2: entering DeepSpeed initializationRank 1: entering DeepSpeed initialization
+Rank 3: entering DeepSpeed initialization
+
+Rank 0: entering DeepSpeed initialization
+Rank 2: DeepSpeed initialization finished
+Rank 1: DeepSpeed initialization finished
+Rank 3: DeepSpeed initialization finished
+Rank 0: DeepSpeed initialization finished
+profile ZeRO-2 mb3: 21945.6 tokens/s
