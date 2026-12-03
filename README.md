@@ -34,13 +34,15 @@ PaReprop demonstrated this kind of overlap in reversible networks. Our proposal 
 
 Ma et al.’s Async-Checkpoint studies asynchronous execution as a way to reduce the overhead of gradient checkpointing. We tested the same broad idea in native CUDA on comparable workloads. We did not reproduce the paper’s experiments directly. A separate stream recomputes an earlier transformer block while the main stream computes gradients for a later block. Both checkpointed modes replay the same blocks. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
 
-**The two-stream method worked, but the measured speedup was modest and workload-dependent.** In the controlled repeated-layer benchmark, overlap saved only **0.18 ms per step (0.65%)** over 240 measured steps per mode. Both modes replayed the same layers with the same kernels, and all tested gradients matched exactly. [Repeated-layer benchmark](experiments/experiment1/notes/identical_layers.md)
+In the native CUDA screen at 128 tokens, the observed gain fell from **7.20%** for the smallest GPT-2 configuration to **2.59%** for the wider 24-layer configuration. At each shape, both modes replayed the same blocks with the same kernels. The screen used 36 measured steps per mode, and a separate confirmation of the smallest shape had a confidence interval that included zero. [Shape sweep and confirmation](experiments/experiment1/notes/shape_fit.md)
 
-| Controlled workload | Synchronous checkpointing | Asynchronous checkpointing |
-| --- | ---: | ---: |
-| 16 repeated 2,048-wide Dense → GELU layers, alternating-layer replay | 27.065 ms | 26.888 ms |
+| GPT-2 workload at 128 tokens | Synchronous step | Asynchronous step | Reduction |
+| --- | ---: | ---: | ---: |
+| 6 layers | 4.740 ms | 4.399 ms | 7.20% |
+| 12 layers | 9.474 ms | 8.896 ms | 6.11% |
+| 24 layers, width 1,024 | 20.237 ms | 19.713 ms | 2.59% |
 
-The earlier GPT-2 timings include implementation changes, so we report them separately and use the repeated-layer benchmark to assess the effect of overlapping replay and backward. A separate 774M Nsight trace showed that backward kernels took longer while running alongside replay, illustrating why overlapping work can yield little improvement in step time. [Earlier GPT-2 timings](experiments/experiment1/README.md) · [Backward kernel analysis](experiments/experiment1/notes/backward_diagnosis.md)
+In a separate 2,048-wide Dense → GELU benchmark, the benefit was negligible. Synchronous took **27.065 ms** per step and asynchronous took **26.888 ms**, a **0.65%** reduction over 240 measured steps per mode. Both modes replayed the same layers, and all tested gradients matched exactly. The GPT-2 sweep changed depth as well as width, and the 2,048-wide benchmark used a different architecture. These runs show the benefit tapering off in the selected workloads. [Repeated-layer benchmark](experiments/experiment1/notes/identical_layers.md)
 
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
