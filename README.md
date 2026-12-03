@@ -28,8 +28,12 @@ PaReprop demonstrated this kind of overlap in reversible networks. Our proposal 
 
 ## Results
 
-### Experiment 1 · Asynchronous activation checkpointing
+### Goal 1 · Implement and verify asynchronous activation checkpointing
 
 Ma et al.’s Async-Checkpoint studies asynchronous execution as a way to reduce the overhead of gradient checkpointing. Experiment 1 tests the same broad idea in native CUDA. A separate stream recomputes an earlier transformer block while the main stream computes gradients for a later block. Both checkpointed modes replay the same blocks. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
 
 On GPT-2 124M at 128 tokens, asynchronous replay reduced mean step time from **10.08 ms to 9.54 ms**, a modest **5.4% reduction** relative to synchronous replay over 120 measured steps per mode. The no-checkpoint baseline took **8.68 ms** per step. Nsight Systems confirmed that recomputation and backward kernels overlapped. [Experiment 1 benchmark and profiler details](experiments/experiment1/README.md)
+
+### Goal 2 · Adapt Checkmate for asynchronous recomputation
+
+### Goal 3 · Compare ZeRO-2 with activation checkpointing against ZeRO-3
