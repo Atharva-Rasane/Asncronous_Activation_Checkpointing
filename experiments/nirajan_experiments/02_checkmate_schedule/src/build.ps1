@@ -8,7 +8,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not initialize C++ build environment.' }
 foreach ($line in $environmentLines) {
     if ($line -match '^([^=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') }
 }
-$thirdParty = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../third_party'))
+$thirdParty = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../../third_party'))
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../build'))
 New-Item -ItemType Directory -Force -Path $buildRoot | Out-Null
 Push-Location $buildRoot

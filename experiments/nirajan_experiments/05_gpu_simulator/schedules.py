@@ -2,7 +2,7 @@
 
 * `even_blocks_program`: experiments/01_native_cuda_checkpointing/src/benchmark.cu Runner::step
   (even blocks checkpointed, full replay, 2 slots, recover(l-2) after backward(l)).
-* `plan_program`: experiments/02_checkmate_schedule/src/benchmark.cu ScheduledRunner::enqueue,
+* `plan_program`: experiments/nirajan_experiments/02_checkmate_schedule/src/benchmark.cu ScheduledRunner::enqueue,
   executing a Checkmate *.plan file (task list F/H/D/B with slots and replay flags).
 
 Both return (Program, forward_ready_event). Backward time = makespan - time(forward_ready),

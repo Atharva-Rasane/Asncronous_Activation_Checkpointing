@@ -1,6 +1,6 @@
 """Two-stream PyTorch forward/backward overlap experiment.
 
-Run: python experiments/03_pytorch_stream_overlap/run.py
+Run: python experiments/nirajan_experiments/03_pytorch_stream_overlap/run.py
 """
 import argparse
 import csv

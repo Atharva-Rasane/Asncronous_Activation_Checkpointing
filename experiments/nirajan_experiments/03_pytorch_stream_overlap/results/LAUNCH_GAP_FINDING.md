@@ -22,4 +22,4 @@ As a focused check, separate CUDA graphs for the Small MLP pair reduced median p
 
 The graph-order test uses independent forward and backward workloads. It is not a valid dependency schedule for a backward pass that requires the *same* forward pass to finish first.
 
-Reproduce the launch-gap classification with `python experiments/03_pytorch_stream_overlap/diagnose_launch_gaps.py`, and the graph-order check with `python experiments/03_pytorch_stream_overlap/diagnose_graph_replay.py`.
+Reproduce the launch-gap classification with `python experiments/nirajan_experiments/03_pytorch_stream_overlap/diagnose_launch_gaps.py`, and the graph-order check with `python experiments/nirajan_experiments/03_pytorch_stream_overlap/diagnose_graph_replay.py`.

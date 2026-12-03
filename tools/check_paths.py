@@ -18,7 +18,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 THIRD = ROOT / "third_party"
-# Mirrors the -I flags in experiments/01_native_cuda_checkpointing/build.ps1 and experiments/02_checkmate_schedule/src/build.ps1.
+# Mirrors the -I flags in experiments/01_native_cuda_checkpointing/build.ps1 and experiments/nirajan_experiments/02_checkmate_schedule/src/build.ps1.
 INCLUDE_DIRS = [THIRD / "llm.c" / "dev", THIRD / "llm.c", THIRD, THIRD / "cutlass" / "include"]
 # Packages installed with pip, so they are not expected as local files.
 PIP_PACKAGES = {"numpy", "matplotlib", "plotly", "torch", "cvxpy", "pandas", "scipy", "checkmate", "pytest"}

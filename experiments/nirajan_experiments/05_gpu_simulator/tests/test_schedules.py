@@ -7,7 +7,7 @@ from gpusim import simulate
 from schedules import base_plan, even_blocks_program, plan_program, read_plan
 from workload import Hardware, config
 
-PLANS = Path(__file__).resolve().parents[3] / "02_checkmate_schedule/results/context_1024_d36_early_stop"
+PLANS = Path(__file__).resolve().parents[2] / "02_checkmate_schedule/results/context_1024_d36_early_stop"
 
 
 def backward_ms(result):

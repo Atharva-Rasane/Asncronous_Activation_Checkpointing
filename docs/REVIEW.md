@@ -60,5 +60,5 @@ The Nsight `.nsys-rep`/`.sqlite` files are no longer tracked, but they remain in
 
 ```bash
 # Writes the files to disk without re-adding them to git (run from the repo root)
-git archive 5002cc2:experiments/experiment3/results | tar -x -C experiments/03_pytorch_stream_overlap/results
+git archive 5002cc2:experiments/experiment3/results | tar -x -C experiments/nirajan_experiments/03_pytorch_stream_overlap/results
 ```

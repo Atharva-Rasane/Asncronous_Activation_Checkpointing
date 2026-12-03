@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 os.environ['DEBUG_SCHEDULER_RAM'] = '1'
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'third_party' / 'checkmate'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'third_party' / 'checkmate'))
 import numpy as np
 # Local compatibility shim for the pinned Checkmate checkout's NumPy 1.19 API.
 np.int = int

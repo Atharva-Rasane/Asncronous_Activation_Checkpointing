@@ -9,8 +9,8 @@ Atharva Rasane and Nirajan Paudel
 | [Project proposal](Project_Proposal.pdf) and [presentation](Presentation.pdf) | The original research question, approach, and goals |
 | [LiteratureSurvey/Links.md](LiteratureSurvey/Links.md) | References and papers we consulted during the project |
 | [Experiment 1 · Asynchronous checkpointing](experiments/01_native_cuda_checkpointing/README.md) | Implements activation recomputation on a separate CUDA stream so it can overlap with backward computation. |
-| [Experiment 2 · Checkmate scheduling](experiments/02_checkmate_schedule/README.md) | Gets the Checkmate solver ready to generate schedules that decide which activations to save and which to recompute. |
-| [Experiment 3 · Kernel fusion](experiments/03_pytorch_stream_overlap/README.md) | Explores overlapping independent forward recomputation and backward work inside one fused CUDA kernel. |
+| [Experiment 2 · Checkmate scheduling](experiments/nirajan_experiments/02_checkmate_schedule/README.md) | Prepares Checkmate to decide which activations to save or recompute. Nirajan reorganized this original experiment. |
+| [Experiment 3 · Kernel fusion](experiments/nirajan_experiments/03_pytorch_stream_overlap/README.md) | Explores overlap inside one fused CUDA kernel. Nirajan reorganized this original experiment. |
 | [Experiment 4 · ZeRO-2 vs. ZeRO-3](experiments/09_delta_checkmate_zero/README.md) | Runs the main distributed comparison on Delta between Checkmate-optimized ZeRO-2 with synchronous activation checkpointing and a ZeRO-3 baseline. |
 | [Experiment 5 · Weight prefetch](experiments/10_delta_zero_replay/README.md) | An untested follow-up that explores prefetching sharded model weights for activation recomputation. |
 | [Nirajan's experiments](experiments/nirajan_experiments/README.md) | CPU reference, GPU simulation, checkpoint benchmarks, and ZeRO implementations. |

@@ -45,15 +45,15 @@ bash experiments/build-linux.sh checkmate "$sm" "$run/checkmate"
 common=(--model d6 --sequence-length 64 --steps 2 --replay-early-stop)
 results="$run/experiment2"
 "$run/checkmate" --mode base "${common[@]}" --output "$results/base"
-"$python" experiments/02_checkmate_schedule/src/solve.py --costs "$results/base/costs.csv" \
+"$python" experiments/nirajan_experiments/02_checkmate_schedule/src/solve.py --costs "$results/base/costs.csv" \
     --output "$results" --pool-slots 3 --separate-pools
 for mode in sync async; do
     "$run/checkmate" --mode "$mode" "${common[@]}" --plan "$results/$mode.plan" --output "$results/$mode"
 done
-"$python" experiments/02_checkmate_schedule/src/analyze.py --results "$results"
+"$python" experiments/nirajan_experiments/02_checkmate_schedule/src/analyze.py --results "$results"
 
-"$python" experiments/03_pytorch_stream_overlap/run.py --warmup 1 --repeats 3 --output "$run/experiment3"
-"$python" experiments/03_pytorch_stream_overlap/render_async_sync.py --output "$run/experiment3"
+"$python" experiments/nirajan_experiments/03_pytorch_stream_overlap/run.py --warmup 1 --repeats 3 --output "$run/experiment3"
+"$python" experiments/nirajan_experiments/03_pytorch_stream_overlap/render_async_sync.py --output "$run/experiment3"
 bash experiments/build-linux.sh fused "$sm" "$run/fused"
 "$run/fused" --warmup 1 --repeats 3 --output "$run/experiment3/fused.csv"
 echo 'Delta smoke passed.'

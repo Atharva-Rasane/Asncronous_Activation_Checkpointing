@@ -10,7 +10,7 @@
 #include <fstream>
 #include <string>
 #include <vector>
-#include "../01_native_cuda_checkpointing/src/fused_pair.cuh"
+#include "../../01_native_cuda_checkpointing/src/fused_pair.cuh"
 
 // One independent FP16 linear forward and one FP16 linear backward (dX,dW).
 // All paths produce FP32 outputs, and all use WMMA Tensor Core arithmetic.
@@ -74,7 +74,7 @@ static double med(std::vector<double> x) {
 int main(int argc,char** argv) {
     int repeats=51,warmup=10;
     bool profile=false;
-    std::string output="experiments/03_pytorch_stream_overlap/results/fused_mlp_comparison.csv";
+    std::string output="experiments/nirajan_experiments/03_pytorch_stream_overlap/results/fused_mlp_comparison.csv";
     for(int i=1;i<argc;++i) {
         if(!strcmp(argv[i],"--repeats")&&i+1<argc) repeats=atoi(argv[++i]);
         else if(!strcmp(argv[i],"--warmup")&&i+1<argc) warmup=atoi(argv[++i]);

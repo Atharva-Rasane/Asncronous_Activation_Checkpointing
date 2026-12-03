@@ -17,7 +17,7 @@ static cudaError_t tracked_free(void* p) {
 #define cudaMalloc tracked_malloc
 #define cudaFree tracked_free
 #define main experiment1_main
-#include "../../01_native_cuda_checkpointing/src/benchmark.cu"
+#include "../../../01_native_cuda_checkpointing/src/benchmark.cu"
 #undef main
 #undef cudaMalloc
 #undef cudaFree
@@ -138,7 +138,7 @@ struct ScheduledRunner : Runner {
 };
 
 int main(int argc,char** argv) {
-    std::string mode="base",descriptor="d36";std::filesystem::path output="experiments/02_checkmate_schedule/results/native/base",plan_file,compare_plan;
+    std::string mode="base",descriptor="d36";std::filesystem::path output="experiments/nirajan_experiments/02_checkmate_schedule/results/native/base",plan_file,compare_plan;
     int steps=120,sequence_length=1024;bool profile=false,use_graph=false,early_stop=false,priority=false;
     for(int i=1;i<argc;++i) {
         if(!strcmp(argv[i],"--mode") && i+1<argc) mode=argv[++i];

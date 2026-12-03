@@ -2,7 +2,7 @@
 
 Archived report of the initial 50% pool experiment. Current results and commands are in [README.md](README.md). The default `run.ps1` now runs the smaller-pool configuration; the reproduction section below records the earlier workflow.
 
-Uses [Experiment 1 CUDA](../01_native_cuda_checkpointing/README.md)'s forward/backward kernels. Model execution is native CUDA. Python runs Checkmate and analyzes outputs. Previous PyTorch results are archived in `results/legacy_pytorch/` and are superseded.
+Uses [Experiment 1 CUDA](../../01_native_cuda_checkpointing/README.md)'s forward/backward kernels. Model execution is native CUDA. Python runs Checkmate and analyzes outputs. Previous PyTorch results are archived in `results/legacy_pytorch/` and are superseded.
 
 ## Results
 
@@ -46,8 +46,8 @@ Local Nsight reports/SQLite exports are in ignored `build/{sync,async}_overlap.{
 From the repository root with the existing CUDA 12.4 / Visual Studio 2022 setup:
 
 ```powershell
-python -m venv experiments/02_checkmate_schedule/.venv
-.\experiments\02_checkmate_schedule\.venv\Scripts\python.exe -m pip install -r experiments/02_checkmate_schedule/src/requirements.txt
+python -m venv experiments/nirajan_experiments/02_checkmate_schedule/.venv
+.\experiments\02_checkmate_schedule\.venv\Scripts\python.exe -m pip install -r experiments/nirajan_experiments/02_checkmate_schedule/src/requirements.txt
 .\experiments\02_checkmate_schedule\src\run.ps1
 ```
 
@@ -57,7 +57,7 @@ Capture separate profiles after solving:
 
 ```powershell
 foreach ($mode in @('sync', 'async')) {
-    & 'C:/Program Files/NVIDIA Corporation/Nsight Systems 2026.5.1/target-windows-x64/nsys.exe' profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi --capture-range-end=stop --force-overwrite=true --export=sqlite --output="experiments/02_checkmate_schedule/build/${mode}_overlap" .\experiments\02_checkmate_schedule\build\benchmark.exe --mode $mode --plan "experiments/02_checkmate_schedule/results/native/$mode.plan" --steps 2 --profile --output "experiments/02_checkmate_schedule/results/native/profile/$mode"
+    & 'C:/Program Files/NVIDIA Corporation/Nsight Systems 2026.5.1/target-windows-x64/nsys.exe' profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi --capture-range-end=stop --force-overwrite=true --export=sqlite --output="experiments/nirajan_experiments/02_checkmate_schedule/build/${mode}_overlap" .\experiments\02_checkmate_schedule\build\benchmark.exe --mode $mode --plan "experiments/nirajan_experiments/02_checkmate_schedule/results/native/$mode.plan" --steps 2 --profile --output "experiments/nirajan_experiments/02_checkmate_schedule/results/native/profile/$mode"
 }
-.\experiments\02_checkmate_schedule\.venv\Scripts\python.exe experiments/02_checkmate_schedule/src/analyze.py
+.\experiments\02_checkmate_schedule\.venv\Scripts\python.exe experiments/nirajan_experiments/02_checkmate_schedule/src/analyze.py
 ```

@@ -68,9 +68,9 @@ This defaults to two total slots, separate policy pools and 4-MiB workspaces. Us
 Capture current profiles without overwriting the timing samples:
 
 ```powershell
-New-Item -ItemType Directory -Force -Path experiments/02_checkmate_schedule/build/min_memory | Out-Null
+New-Item -ItemType Directory -Force -Path experiments/nirajan_experiments/02_checkmate_schedule/build/min_memory | Out-Null
 foreach ($mode in @('sync', 'async')) {
-    & 'C:/Program Files/NVIDIA Corporation/Nsight Systems 2026.5.1/target-windows-x64/nsys.exe' profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi --capture-range-end=stop --force-overwrite=true --export=sqlite --output="experiments/02_checkmate_schedule/build/min_memory/${mode}_overlap" .\experiments\02_checkmate_schedule\build\benchmark.exe --mode $mode --compact --workspace-mib 4 --plan "experiments/02_checkmate_schedule/results/min_memory/$mode.plan" --steps 2 --profile --output "experiments/02_checkmate_schedule/build/memory_probe/profile_$mode"
+    & 'C:/Program Files/NVIDIA Corporation/Nsight Systems 2026.5.1/target-windows-x64/nsys.exe' profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --capture-range=cudaProfilerApi --capture-range-end=stop --force-overwrite=true --export=sqlite --output="experiments/nirajan_experiments/02_checkmate_schedule/build/min_memory/${mode}_overlap" .\experiments\02_checkmate_schedule\build\benchmark.exe --mode $mode --compact --workspace-mib 4 --plan "experiments/nirajan_experiments/02_checkmate_schedule/results/min_memory/$mode.plan" --steps 2 --profile --output "experiments/nirajan_experiments/02_checkmate_schedule/build/memory_probe/profile_$mode"
 }
-.\experiments\02_checkmate_schedule\.venv\Scripts\python.exe experiments/02_checkmate_schedule/src/analyze.py --results experiments/02_checkmate_schedule/results/min_memory --traces experiments/02_checkmate_schedule/build/min_memory
+.\experiments\02_checkmate_schedule\.venv\Scripts\python.exe experiments/nirajan_experiments/02_checkmate_schedule/src/analyze.py --results experiments/nirajan_experiments/02_checkmate_schedule/results/min_memory --traces experiments/nirajan_experiments/02_checkmate_schedule/build/min_memory
 ```
