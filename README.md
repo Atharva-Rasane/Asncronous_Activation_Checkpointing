@@ -30,9 +30,13 @@ PaReprop demonstrated this kind of overlap in reversible networks. Our proposal 
 
 ### Goal 1 · Implement and verify asynchronous activation checkpointing
 
-Ma et al.’s Async-Checkpoint studies asynchronous execution as a way to reduce the overhead of gradient checkpointing. Experiment 1 tests the same broad idea in native CUDA. A separate stream recomputes an earlier transformer block while the main stream computes gradients for a later block. Both checkpointed modes replay the same blocks. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
+#### Two-stream method
+
+Ma et al.’s Async-Checkpoint studies asynchronous execution as a way to reduce the overhead of gradient checkpointing. We tested the same broad idea in native CUDA on comparable workloads. We did not reproduce the paper’s experiments directly. A separate stream recomputes an earlier transformer block while the main stream computes gradients for a later block. Both checkpointed modes replay the same blocks. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
 
 On GPT-2 124M at 128 tokens, asynchronous replay reduced mean step time from **10.08 ms to 9.54 ms**, a modest **5.4% reduction** relative to synchronous replay over 120 measured steps per mode. The no-checkpoint baseline took **8.68 ms** per step. Nsight Systems confirmed that recomputation and backward kernels overlapped. [Experiment 1 benchmark and profiler details](experiments/experiment1/README.md)
+
+The gain shrank to **1.53%** on a heavier workload, GPT-2 774M at 1,024 tokens with a Checkmate replay schedule. Mean step time fell from **234.89 ms to 231.31 ms**. The larger model still showed a **4.48%** improvement at 128 tokens in a separate run, so the smaller gain applies to the longer-context configuration. A separate 774M Nsight trace showed that backward kernels themselves took longer during overlap, which helps explain why overlap can yield only a small net gain. [Long-context timings](experiments/nirajan_experiments/02_checkmate_schedule/performance_tuning.md) · [Model scaling](experiments/experiment1/notes/model_scaling.md) · [Backward kernel analysis](experiments/experiment1/notes/backward_diagnosis.md)
 
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
