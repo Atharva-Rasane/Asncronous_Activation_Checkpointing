@@ -14,6 +14,7 @@ Atharva Rasane and Nirajan Paudel
 | [Experiment 4 · ZeRO-2 vs. ZeRO-3](experiments/experiment4/README.md) | Runs the main distributed comparison on Delta between Checkmate-optimized ZeRO-2 with synchronous activation checkpointing and a ZeRO-3 baseline. |
 | [Experiment 5 · Weight prefetch](experiments/experiment5/README.md) | An untested follow-up that explores prefetching sharded model weights for activation recomputation. |
 | [Nirajan's experiments](experiments/nirajan_experiments/README.md) | CPU reference, GPU simulation, checkpoint benchmarks, and ZeRO implementations. |
+| [Poster](poster/) | Poster panels, figures, and text cutouts |
 
 ### Output files
 
@@ -25,6 +26,31 @@ Atharva Rasane and Nirajan Paudel
 Activation checkpointing saves GPU memory by discarding some forward-pass activations and recomputing them during backpropagation. In a synchronous schedule, backward waits for those activations to be reconstructed. We set out to see whether the GPU could recompute an earlier segment while calculating gradients for a later one, reducing the cost of checkpointing while preserving its memory savings and gradient correctness.
 
 PaReprop demonstrated this kind of overlap in reversible networks. Our proposal asked whether it could work in ordinary networks, where recomputation starts from a saved activation. The project explored CUDA streams and kernel fusion as ways to overlap the work, and prepared Checkmate to choose what to save and recompute under a memory budget. The distributed part of the project asked how checkpointed ZeRO-2 compares with ZeRO-3 in throughput and peak GPU memory. [Project proposal](Project_Proposal.pdf) · [Presentation](Presentation.pdf)
+
+## Project at a glance
+
+### Goals and outcomes
+
+| Goal | Status | Short answer |
+| --- | --- | --- |
+| 1 · Implement async checkpointing, verify it, and find the conditions under which it helps | Done; no reliable speedup | Gradients are bitwise identical to standard checkpointing. Async is often slightly faster than sync (**0.2–7%**), sometimes slower, and the gain shrinks as kernels grow. Recompute can only use GPU capacity that backward leaves idle. |
+| 2 · Adapt Checkmate for async recomputation, and solve it faster | Not needed; solver speed tested | An async-aware scheduler only pays off if async hides a large share of the recompute. Async hid only 2–42% of the recompute, typically 10–20%, so an async-aware scheduler would have little to gain. Unmodified Checkmate plans did run under both schedules (24% less peak memory at 774M), and Qwen3-4B plans with about 2,100 operators solve to **optimal in 16–21 s**, compared with Checkmate's reported solve times of up to an hour. |
+| 3 · Compare ZeRO-2 with checkpointing against ZeRO-3 | Done with synchronous checkpointing; async measured on ZeRO-3 | ZeRO-2 + Checkmate fits twice the microbatch and reaches **5.3% more throughput** than ZeRO-3 with **8.8 GiB less** memory per GPU (short trial). Async recompute on ZeRO-3 helps without weight prefetch but is **up to 2.2% slower** with it, because recompute competes with NCCL communication. |
+
+### What we built, data, compute, and validation
+
+All timing comparisons run the same work in every mode and differ only in scheduling. Single-GPU benchmarks use synthetic inputs, because step time does not depend on the data values. Experiment 4 trains a real model on real text.
+
+| Experiment | What we built | Model and size | Data | Compute | Validation |
+| --- | --- | --- | --- | --- | --- |
+| [1 · Native CUDA async checkpointing](experiments/experiment1/README.md) | Two-stream recompute in llm.c's native CUDA GPT-2 (recovery stream, ready/consumed events, reusable slots), SM partitioning, and a fused CUDA-core + Tensor Core kernel | GPT-2 124M (12 layers), 6/24/36-layer variants up to 774M, 16 Dense → GELU layers at width 2,048, fused prototype at width 512 | Randomly initialized weights, deterministic synthetic token IDs, 128–1,024 tokens | RTX 4070 Laptop GPU (8 GB, 36 SMs) | Sync and async gradients bitwise identical to no checkpointing (124M and 774M, every element); 36–240 timed steps per mode; Nsight confirms kernel overlap |
+| [02 · Checkmate schedule](experiments/nirajan_experiments/02_checkmate_schedule/README.md) | Checkmate MILP (HiGHS) plan executed by the native sync and async pipelines | GPT-2 774M (36 layers), 1,024 tokens, batch 1, BF16 | Synthetic token IDs, fixed weights | RTX 4070 Laptop GPU | All 774M gradient elements match bit for bit; 12 alternating paired rounds, 95% CI |
+| [04 · CPU reference](experiments/nirajan_experiments/04_cpu_reference/README.md) | Same schedule as Experiment 1, with threads standing in for streams | GPT-2-style MLP blocks with a hand-written backward | Random tensors | Laptop CPU | 25 unit tests; negative control: removing the `consumed` wait corrupts gradients in 20 of 20 runs |
+| [05 · GPU simulator](experiments/nirajan_experiments/05_gpu_simulator/README.md) | Discrete-event model of the 36-SM GPU running Experiments 1 and 02's exact schedules | Same as 1 and 02 | Measured kernel times | CPU | Predicts the measured 774M backward within 3% (124M is off by about 20%) |
+| [06 · ZeRO from scratch](experiments/nirajan_experiments/06_zero_cpu/README.md) | ZeRO stages 0–3 on `torch.distributed` | Small model, float64 | Random tensors | CPU, 2–4 processes (gloo) | Weights match single-process training to 1e-14 |
+| [07 · Async vs sync sweep](experiments/nirajan_experiments/07_checkpoint_bench/README.md) | PyTorch two-stream checkpointing benchmark with paired, interleaved timing | 24–48 GPT-2-style MLP blocks, width 768–2,048, 2k–16k tokens, BF16 | Random tensors | NCSA Delta: A100-SXM4-40GB and A40 (48 GB), one GPU per job | Sync and async bitwise identical to no checkpointing at full size; small copy within 8.3e-3 of FP32 autograd; 20 interleaved rounds, 95% CI |
+| [08 · ZeRO + async recompute](experiments/nirajan_experiments/08_zero_async/README.md) | GPU ZeRO 0–3 trainer with weight prefetch and base/sync/async recompute | 100M, 805M, 2.4B parameters; BF16 compute, FP32 master weights and Adam | Random tensors | NCSA Delta: one node, 4 × A100-SXM4-40GB, NCCL | Weights within 3.5e-7 of single-process training on every rank; communication volume matches ZeRO theory; 3–4 shuffled repeat jobs, paired 95% CI; Nsight + NVTX |
+| [4 · ZeRO-2 + Checkmate vs ZeRO-3](experiments/experiment4/README.md) | DeepSpeed training with Checkmate-planned selective checkpointing, profiled on Delta and solved on a workstation | Qwen3-4B-Base, 4.02B parameters, all trainable; BF16, FlashAttention-2, AdamW | FineWeb-Edu, about 56M pretokenized IDs in 4,096-token sequences, the same slices in both runs | NCSA Delta: 16 × A40 on 4 nodes, 16 data-parallel ranks | All-rank smoke test; finite losses on all ranks; matched-step loss difference at most 0.000551; 5 warmup + 30 measured steps |
 
 ## Results
 
@@ -50,6 +76,35 @@ Several implementation attempts also ran slower with asynchronous checkpointing.
 | 16 Dense → GELU layers, width 2,048 | 27.065 ms | 26.888 ms | 0.65% |
 
 The GPT-2 sweep used 36 measured steps per mode. A separate confirmation of the smallest configuration had a confidence interval that included zero. The wide-layer benchmark used 240 measured steps per mode.
+
+#### Correctness: async gives exactly the same gradients
+
+Running recompute on a second stream must not change the math. Sync and async gradients are **bitwise identical** to no checkpointing in every async implementation we built (Experiment 4 used synchronous DeepSpeed checkpointing and was validated by losses instead; see Goal 3):
+
+- **Native CUDA (Experiment 1 and 02):** every gradient element at GPT-2 124M and 774M.
+- **CPU reference (04):** 25 tests. A **negative control** shows the check is sensitive: removing the single `consumed` wait, which stops a slot from being overwritten before backward has read it, corrupts the gradients in 20 of 20 runs. [CPU reference](experiments/nirajan_experiments/04_cpu_reference/README.md)
+- **PyTorch benchmark on Delta (07):** every reported config at full size, and a small copy within 8.3e-3 of FP32 autograd. The check also caught a real stream race in our own check code, which we fixed before taking any measurements. [Findings](experiments/nirajan_experiments/07_checkpoint_bench/results/FINDINGS.md)
+- **ZeRO trainer (08):** weights within 3.5e-7 of single-process training on every rank and every variant. [Findings](experiments/nirajan_experiments/08_zero_async/results/FINDINGS.md)
+
+#### Statistical sweep on A100 and A40: small gains that shrink with kernel size
+
+To check that the single-GPU trend holds beyond one laptop GPU, we swept a PyTorch implementation on NCSA Delta (24 GPT-2-style MLP blocks, every other block checkpointed, 2 async slots, BF16). Each mode ran 20 interleaved timed rounds after 3 warmups. *Saves* is the median paired `(sync − async) / sync` with a bootstrap 95% CI. *Hidden* is the share of the recompute cost that async removed, `(sync − async) / (sync − no checkpointing)`.
+
+| Width C | Tokens T | A100 saves | A100 hidden | A40 saves | A40 hidden |
+| ---: | ---: | --- | ---: | --- | ---: |
+| 768 | 2,048 | +3.88% (3.79 – 3.94) | 42% | +3.30% (3.05 – 3.61) | 30% |
+| 1,024 | 8,192 | +1.96% (1.81 – 2.22) | 21% | +1.40% (1.30 – 1.54) | 14% |
+| 1,600 | 8,192 | +1.30% (1.16 – 1.68) | 14% | **−0.33%** (−0.51 – −0.11) | −3% |
+| 1,600 | 16,384 | +0.89% (0.77 – 1.10) | 10% | +0.27% (0.20 – 0.42) | 2% |
+| 2,048 | 16,384 | +0.26% (0.14 – 0.54) | 3% | +0.19% (0.04 – 0.25) | 2% |
+
+*Selected rows. The full table has 26 size × GPU configs plus 2 scheduling variants, with the CI above zero in 27 of 28.* [Full findings and raw data](experiments/nirajan_experiments/07_checkpoint_bench/results/FINDINGS.md)
+
+- **The gain shrinks as each kernel grows.** At C=2,048 and T=16,384, every GEMM fills the GPU and async hides only 2–3% of the recompute.
+- **Depth does not matter.** 48 blocks at C=1,600, T=8,192 save +1.25%, about the same as 24 blocks (+1.30%).
+- **Giving the recovery stream priority hurts** (+1.34% instead of +1.96%), because backward is on the critical path. **Four slots instead of two help a little** (+2.26%) and cost 256 MiB more memory.
+- This matches the native CUDA results above and on Experiment 02's 774M model: two independent implementations show the same trend.
+- **How this fits the conclusion above.** In this benchmark the gain was usually statistically above zero, but it is small (mostly 0.2–2% at realistic sizes) and occasionally negative. Together with the slowdowns in the native GPT-2 shape screen and the SM-partitioning tests, that is why we do not call async a reliable speedup. It helps a little in some shapes and can hurt in others.
 
 #### Why overlap saved little time
 
@@ -91,9 +146,40 @@ We also tested whether a **single CUDA kernel** could make better use of the SM 
 
 ![Measured iteration times comparing fused CUDA-core replay, fused Tensor Core replay, and synchronous Tensor Core replay](experiments/experiment1/results/fp16_fused_pair_small_trace/fused-kernel-vs-serial.png)
 
+#### How our results compare with the Async-Checkpoint paper
+
+Our results support the paper's **mechanism** but not the **size** of its gains.
+
+| | Async-Checkpoint (Ma et al., ICPP 2026) | This project |
+| --- | --- | --- |
+| Hardware and models | One RTX 3060 (12 GB), PyTorch 1.12; BERT, ResNet, U-Net, RRT-MVS | RTX 4070 Laptop, A100, A40; GPT-2 124M–774M, MLP stacks up to width 2,048, ZeRO models up to 2.4B |
+| Share of recompute overhead removed | 53% (BERT), 63% (RRT-MVS) | 2–42%, typically 10–20% |
+| Step-time gain over sync | About 10% (BERT), up to 1.14× (RRT-MVS) | 0.2–7% |
+| Correctness evidence | Loss and accuracy curves | Bitwise-identical gradients and a negative control |
+| Statistics | Single values | Paired 95% CIs over repeated, interleaved runs |
+| Multi-GPU | Left as future work | Measured under ZeRO-3 (Goal 3): async can be slower when weight prefetch is on |
+
+**Why the gains differ.** Async can only use GPU capacity that backward leaves idle. The paper reports its baseline GPU at about 52% utilization, while our larger GEMMs keep the GPU busy, as the A100/A40 sweep shows. Their synchronous overhead (20–31% of step time) was also larger than ours (about 10%), so there was more to hide. Their utilization figure comes from a monitoring tool that only shows whether *any* kernel is running. Our Nsight traces show that overlapping kernels slow each other down (774M backward kernels ran 11.9% longer), so the headroom such a tool suggests can be smaller in practice. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
+
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
 Goal 1 demonstrated that asynchronous replay could overlap with backward, but it did not deliver a reliable speedup across workloads. We therefore did not adapt Checkmate to schedule asynchronous recomputation.
+
+We did run Checkmate's plans under both schedules. We also measured how fast the solver is at our model sizes, since Checkmate reports solve times of up to an hour, which would limit its use for large models.
+
+**Checkmate plan, sync vs async, GPT-2 774M (1,024 tokens, RTX 4070 Laptop).** The MILP (HiGHS) chose 19 of 36 blocks to replay under an 18-slot budget. Async received one extra lookahead slot. [Experiment 02](experiments/nirajan_experiments/02_checkmate_schedule/README.md)
+
+| Mode | Peak tracked memory | Mean iteration |
+| --- | ---: | ---: |
+| No checkpointing | 6.055 GiB | 198.8 ms |
+| Checkmate, sync | 4.617 GiB (−23.7%) | 226.1 ms |
+| Checkmate, async | 4.693 GiB (−22.5%) | 221.1 ms |
+
+Over 12 alternating paired rounds, async was **1.53% faster** than sync (95% CI 1.03–1.94%) and used 77.5 MiB more memory for the extra slot. All 774M gradient elements matched bit for bit.
+
+**Solver speed at 4B scale.** For Experiment 4 we turned Qwen3-4B into operator graphs with 2,016–2,160 operators, 36 of them fused attention operators treated as opaque. All **14 plans** (microbatch 1–3, budgets 0–100%) solved to **optimal in 16–21 s each** on a workstation with the upstream Checkmate solver and HiGHS. [Solver logs](experiments/experiment4/results/delta-24806277/local-checkmate/)
+
+**Why an async-aware Checkmate was not needed.** An async-aware cost model would let the solver treat hidden recompute as cheaper and choose to recompute more. But async hid only a small share of the recompute (Goal 1), and on Experiment 02's 774M plan async ran just 1.5% faster than sync. A cost model built on that small and workload-dependent saving would barely change the plans. It becomes worthwhile only on hardware or workloads that leave backward with substantial idle capacity.
 
 ### Goal 3 · Compare ZeRO-2 with activation checkpointing against ZeRO-3
 
@@ -150,3 +236,36 @@ A tiny Qwen smoke test on all 16 ranks passed ZeRO-3 training, ZeRO-2 profiling,
 ![Aggregate tokens per second for the two matched runs and the microbatch-2 trial](experiments/experiment4/results/goal3-throughput.png)
 
 The short uncheckpointed ZeRO-2 control adds context. At microbatch 1, it peaked at **35.60 GiB allocated per GPU**, within **0.93 GiB** of uncheckpointed ZeRO-3, over two measured steps. The practical advantage we measured came from using selective replay to make a larger microbatch fit. The matched-microbatch result still favors ZeRO-3 for throughput. [Uncheckpointed ZeRO-2 metrics](experiments/experiment4/results/delta-24806277/delta/results/zero2-mb1-no-checkpoint.z0jsGTn0/metrics.json)
+
+**Why ZeRO-3 is faster at the same microbatch.** Per-step phase times (median over steps of the slowest rank) show where ZeRO-2's extra 1.3 s goes:
+
+| Phase | ZeRO-3, no checkpointing | ZeRO-2 + Checkmate 50% |
+| --- | ---: | ---: |
+| Forward | 1.30 s | 0.68 s |
+| Backward (incl. replay for ZeRO-2) | 1.93 s | 3.03 s |
+| Optimizer step | 0.10 s | 0.93 s |
+
+ZeRO-2's forward is faster because it does not gather weights. Its backward includes replay, and its optimizer step is about 0.83 s slower. That optimizer cost is the same at every microbatch, so doubling the microbatch spreads it over twice as many tokens. This is why microbatch 2 overtakes ZeRO-3. [ZeRO-3 metrics](experiments/experiment4/results/delta-24806277/delta/results/primary-4b-mb1.74rclss1/zero3-baseline-mb1-main/attempt-1/metrics.json) · [ZeRO-2 metrics](experiments/experiment4/results/delta-24806277/delta/results/primary-4b-mb1.74rclss1/zero2-optimized-mb1-target-50-main/attempt-1/metrics.json)
+
+#### Async recompute under ZeRO-3: it competes with communication
+
+Goal 3 also asks how ZeRO behaves with *async* checkpointing. We measured that on our own GPU ZeRO trainer on one Delta node (4 × A100-SXM4-40GB, NCCL). The table shows async vs sync recompute on ZeRO-3, paired per job with 95% CIs. **Negative means async is faster.** [Findings and raw data](experiments/nirajan_experiments/08_zero_async/results/FINDINGS.md)
+
+| ZeRO-3 weight prefetch | 100M (3 jobs) | 805M (4 jobs) | 2.4B (3 jobs) |
+| --- | --- | --- | --- |
+| None | **−6.27% ± 1.23%** | **−1.79% ± 0.26%** | **−2.11% ± 0.35%** |
+| 1 block ahead | −1.32% ± 0.73% | +0.46% ± 0.27% | +1.11% ± 0.45% |
+| 2 blocks ahead | −1.04% ± 6.87% (noisy) | **+2.24% ± 0.22%** | **+2.21% ± 0.54%** |
+
+- **Each optimization helps on its own.** Prefetching one block ahead makes ZeRO-3 3.6% faster at 805M and 6.9% faster at 2.4B. Without prefetch, async recompute is 1.8–6.3% faster than sync.
+- **Together they interfere.** In an Nsight + NVTX capture (805M, prefetch 2), gradient reduce-scatter kernels took **921 µs** each with async recompute versus **454 µs** without it, and about half of their time overlapped recompute GEMMs. NCCL collectives are ordinary CUDA kernels that need SMs, and backward waits for every reduce-scatter, so the slowdown lands on the critical path.
+- **Memory follows ZeRO theory.** At 805M, peak per GPU was 19.3 / 12.4 / 11.3 / 10.2 GiB for stages 0–3. At 2.4B, stage 0 ran out of memory.
+
+**Pending:** a 9-job Delta run of ZeRO-2 vs ZeRO-3 × {none, sync, async} recompute × prefetch {0, 1, 2} on 4 × A100 was queued and is not in this repository yet.
+
+## Summary
+
+1. **Async checkpointing works and is correct, but it is bounded by idle GPU capacity.** Gradients are bitwise identical. On one GPU, async is typically 1–4% faster than sync and up to 7% on the smallest workloads. The gain falls toward zero as kernels grow and is occasionally negative.
+2. **We reproduce the paper's mechanism, not its magnitude.** The paper removed 53–63% of the recompute overhead on an under-utilized GPU. We removed 2–42% on GPUs that backward already keeps busy.
+3. **Checkmate solves fast enough to be practical.** 4B-scale plans solved to optimal in about 20 s, and a 774M plan cut peak memory by 24%. An async-aware cost model remains future work.
+4. **With ZeRO, checkpointing pays off through the memory it frees, not through overlap.** ZeRO-2 + Checkmate fit twice the microbatch where ZeRO-3 ran out of memory, and was 5.3% faster in a short trial. Async recompute on ZeRO-3 competes with NCCL for SMs and can be up to 2.2% slower when prefetch is on.
