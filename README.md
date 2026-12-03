@@ -36,6 +36,15 @@ Async-Checkpoint studies how asynchronous execution can reduce gradient checkpoi
 
 We could not reproduce the paper’s exact implementation or make a one-to-one comparison. In our native CUDA tests, some smaller, narrower configurations showed modest speedups over synchronous checkpointing. The benefit generally diminished on the larger configurations we tested and was negligible in the 2,048-wide benchmark. We did not reproduce a meaningful speedup on that wider workload. [GPT-2 shape sweep](experiments/experiment1/notes/shape_fit.md) · [Wide-layer benchmark](experiments/experiment1/notes/identical_layers.md)
 
+| Workload | Synchronous step | Asynchronous step | Reduction |
+| --- | ---: | ---: | ---: |
+| GPT-2, 6 layers, 128 tokens | 4.740 ms | 4.399 ms | 7.20% |
+| GPT-2, 12 layers, 128 tokens | 9.474 ms | 8.896 ms | 6.11% |
+| GPT-2, 24 layers, width 1,024, 128 tokens | 20.237 ms | 19.713 ms | 2.59% |
+| 16 Dense → GELU layers, width 2,048 | 27.065 ms | 26.888 ms | 0.65% |
+
+The GPT-2 sweep used 36 measured steps per mode. A separate confirmation of the smallest configuration had a confidence interval that included zero. The wide-layer benchmark used 240 measured steps per mode.
+
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
 ### Goal 3 · Compare ZeRO-2 with activation checkpointing against ZeRO-3
