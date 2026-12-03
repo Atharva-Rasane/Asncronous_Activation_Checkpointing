@@ -1,4 +1,4 @@
-"""Baseline / sync / async checkpointing schedules, mirroring experiments/01_native_cuda_checkpointing/src/benchmark.cu.
+"""Baseline / sync / async checkpointing schedules, mirroring experiments/experiment1/src/benchmark.cu.
 
     base   keep every block's (u, h); no recomputation.
     sync   discard (u, h) of checkpointed blocks; recompute each one on the compute stream

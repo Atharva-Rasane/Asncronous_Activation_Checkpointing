@@ -11,7 +11,7 @@ llmc="$root/../third_party/llm.c"
 flags=(-O3 --use_fast_math -std=c++17 "-arch=sm_$2")
 libraries=()
 case "$1" in
-    native) source="$root/01_native_cuda_checkpointing/src/benchmark.cu" ;;
+    native) source="$root/experiment1/src/benchmark.cu" ;;
     checkmate) source="$root/02_checkmate_schedule/src/benchmark.cu" ;;
     fused) source="$root/03_pytorch_stream_overlap/fused_mlp_probe.cu" ;;
     *) echo "Unknown build target: $1" >&2; exit 2 ;;

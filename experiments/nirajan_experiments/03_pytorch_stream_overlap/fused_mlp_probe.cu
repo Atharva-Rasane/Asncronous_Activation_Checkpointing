@@ -10,7 +10,7 @@
 #include <fstream>
 #include <string>
 #include <vector>
-#include "../../01_native_cuda_checkpointing/src/fused_pair.cuh"
+#include "../../experiment1/src/fused_pair.cuh"
 
 // One independent FP16 linear forward and one FP16 linear backward (dX,dW).
 // All paths produce FP32 outputs, and all use WMMA Tensor Core arithmetic.

@@ -6,7 +6,7 @@ available. Line numbers refer to commit `5002cc2` (file paths are given in the c
 
 ## Summary
 
-- The core async schedule in `01_native_cuda_checkpointing/src/benchmark.cu` (GPT-2) is correct. I traced it
+- The core async schedule in `experiment1/src/benchmark.cu` (GPT-2) is correct. I traced it
   buffer by buffer: the `ready`/`consumed` events give a proper double-buffered
   producer/consumer pipeline, each stream has its own cuBLASLt handle, workspace and scratch,
   and the recovery count is asserted.

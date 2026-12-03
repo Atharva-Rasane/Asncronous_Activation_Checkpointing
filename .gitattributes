@@ -1,2 +1,4 @@
 experiments/build-linux.sh text eol=lf
 experiments/delta-smoke.sbatch text eol=lf
+experiments/experiment4/**/*.sh text eol=lf
+experiments/experiment5/**/*.sh text eol=lf

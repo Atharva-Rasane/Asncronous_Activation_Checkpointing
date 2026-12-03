@@ -2,7 +2,7 @@
 
 Archived report of the initial 50% pool experiment. Current results and commands are in [README.md](README.md). The default `run.ps1` now runs the smaller-pool configuration; the reproduction section below records the earlier workflow.
 
-Uses [Experiment 1 CUDA](../../01_native_cuda_checkpointing/README.md)'s forward/backward kernels. Model execution is native CUDA. Python runs Checkmate and analyzes outputs. Previous PyTorch results are archived in `results/legacy_pytorch/` and are superseded.
+Uses [Experiment 1 CUDA](../../experiment1/README.md)'s forward/backward kernels. Model execution is native CUDA. Python runs Checkmate and analyzes outputs. Previous PyTorch results are archived in `results/legacy_pytorch/` and are superseded.
 
 ## Results
 

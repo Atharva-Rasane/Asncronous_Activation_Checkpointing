@@ -17,7 +17,7 @@ static cudaError_t tracked_free(void* p) {
 #define cudaMalloc tracked_malloc
 #define cudaFree tracked_free
 #define main experiment1_main
-#include "../../../01_native_cuda_checkpointing/src/benchmark.cu"
+#include "../../../experiment1/src/benchmark.cu"
 #undef main
 #undef cudaMalloc
 #undef cudaFree

@@ -1,7 +1,7 @@
 # 04: CPU reference implementation (no GPU needed)
 
 This is a from-scratch async activation checkpointing implementation that runs on a laptop CPU. Its schedule
-mirrors [`01_native_cuda_checkpointing/src/benchmark.cu`](../../01_native_cuda_checkpointing/src/benchmark.cu)
+mirrors [`experiment1/src/benchmark.cu`](../../experiment1/src/benchmark.cu)
 one-to-one, so the CUDA design can be read, tested and modified without CUDA.
 
 ```bash

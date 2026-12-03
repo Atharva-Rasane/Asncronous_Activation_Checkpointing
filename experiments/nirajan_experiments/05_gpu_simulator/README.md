@@ -36,7 +36,7 @@ uv run pytest experiments/nirajan_experiments/05_gpu_simulator                # 
    dominated by fixed overheads that the model only approximates (2 µs per kernel).
 2. **At small scale, idle SMs explain more overlap than actually happens.** Pure SM sharing predicts
    58% hidden versus 35% measured. A 10–25% slowdown of co-running blocks reproduces the measurement.
-   This is consistent with the kernel stretching measured in `01_native_cuda_checkpointing/notes/backward_diagnosis.md`.
+   This is consistent with the kernel stretching measured in `experiment1/notes/backward_diagnosis.md`.
 3. **At large scale, SM-slot sharing cannot explain the measured overlap.** The model says the GPU is full
    (4% hidden), yet 18% was hidden in reality. The likely missing mechanism: an SM has *separate* budgets
    for registers, shared memory and threads. A GEMM block limited by shared memory still leaves room for
@@ -47,7 +47,7 @@ uv run pytest experiments/nirajan_experiments/05_gpu_simulator                # 
 
 - **One resource per SM.** Next step: use the per-resource occupancy limits that Nsight Compute already
   reports (`launch__occupancy_limit_{registers,shared_mem,warps,blocks}` in
-  `01_native_cuda_checkpointing/results/shape_sweep/launches/*_raw.txt`).
+  `experiment1/results/shape_sweep/launches/*_raw.txt`).
 - **DRAM bandwidth** is a fixed per-SM share rather than a shared pool. A fluid bandwidth model would
   capture memory-bound kernels speeding up when alone and slowing down together.
 - **Block counts are approximate.** Against Nsight data for d6/T=128, the model has 5.8 vs 7.8 forward

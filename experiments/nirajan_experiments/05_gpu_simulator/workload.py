@@ -1,7 +1,7 @@
 """Kernels of llm.c's GPT-2 forward/backward, sized from tensor shapes.
 
 This is an analytic model. Kernel order and kinds follow the Nsight Compute launch lists in
-experiments/01_native_cuda_checkpointing/results/shape_sweep/kernel_launches.csv. Sizes are
+experiments/experiment1/results/shape_sweep/kernel_launches.csv. Sizes are
 approximations:
 
 * GEMM: cuBLASLt picks a tile. We take the largest of 128x128, 128x64, 64x64 that still yields at

@@ -33,11 +33,11 @@ class Case:
 
 
 def exp01_case():
-    # experiments/01_native_cuda_checkpointing/results/summary.csv (d12, T=128, full replay)
+    # experiments/experiment1/results/summary.csv (d12, T=128, full replay)
     return Case("exp01 GPT-2 124M (d12), T=128", "d12", 128,
                 {"base": (2.590, 6.078), "sync": (2.611, 7.457), "async": (2.549, 6.973)},
                 lambda hw, c, mode, **kw: even_blocks_program(hw, c, mode, **kw),
-                "01_native_cuda_checkpointing/results/summary.csv")
+                "experiment1/results/summary.csv")
 
 
 def exp02_case():
