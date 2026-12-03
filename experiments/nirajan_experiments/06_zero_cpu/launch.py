@@ -1,7 +1,7 @@
 """Run ZeRO stages 0-3 on N CPU processes and compare them with single-process training.
 
-    uv run python experiments/06_zero_cpu/launch.py               # world 4, ~10 s
-    uv run python experiments/06_zero_cpu/launch.py --world 2 --layers 4 --width 64
+    uv run python experiments/nirajan_experiments/06_zero_cpu/launch.py               # world 4, ~10 s
+    uv run python experiments/nirajan_experiments/06_zero_cpu/launch.py --world 2 --layers 4 --width 64
 
 Each worker is a separate OS process, like one GPU per process in real data parallelism. They talk
 through torch.distributed's gloo backend over localhost TCP.

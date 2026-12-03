@@ -4,8 +4,8 @@ These are data-parallel training implementations of ZeRO ([Rajbhandari et al., 2
 written from scratch on top of `torch.distributed` (gloo backend). Each process plays one GPU.
 
 ```bash
-uv run python experiments/06_zero_cpu/launch.py      # 4 processes, ~2 s
-uv run pytest experiments/06_zero_cpu                # worlds 2, 3, 4; ~4 s
+uv run python experiments/nirajan_experiments/06_zero_cpu/launch.py      # 4 processes, ~2 s
+uv run pytest experiments/nirajan_experiments/06_zero_cpu                # worlds 2, 3, 4; ~4 s
 ```
 
 ## The idea

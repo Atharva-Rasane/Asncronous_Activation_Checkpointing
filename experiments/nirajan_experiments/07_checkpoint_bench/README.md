@@ -16,9 +16,9 @@ is already tested for bit-exact gradients and against a planted race. Only the s
 
 ```bash
 uv sync                                                         # once: .venv from uv.lock
-uv run python experiments/07_checkpoint_bench/bench.py --preset smoke     # Mac/CPU, ~1 s
-uv run python experiments/07_checkpoint_bench/bench.py --preset medium    # on a GPU
-uv run pytest experiments/07_checkpoint_bench                             # 8 tests (GPU test auto-skips)
+uv run python experiments/nirajan_experiments/07_checkpoint_bench/bench.py --preset smoke     # Mac/CPU, ~1 s
+uv run python experiments/nirajan_experiments/07_checkpoint_bench/bench.py --preset medium    # on a GPU
+uv run pytest experiments/nirajan_experiments/07_checkpoint_bench                             # 8 tests (GPU test auto-skips)
 ```
 
 On Windows (the original experiment machine), the same commands work. `uv sync` installs the CUDA 12.6
@@ -40,7 +40,7 @@ build of PyTorch there (see `[tool.uv.sources]` in `pyproject.toml`).
 | `--tag text` | added to the run directory name | — |
 | `-v` | print every timed step (the log file always has them) | off |
 
-`uv run python experiments/07_checkpoint_bench/bench.py --help` lists all flags.
+`uv run python experiments/nirajan_experiments/07_checkpoint_bench/bench.py --help` lists all flags.
 
 ## What one run does
 
@@ -77,22 +77,22 @@ A config that fails (wrong gradients, out of memory, crash) is logged with its t
 Combine many runs (e.g. A100 and A40 jobs) into one table:
 
 ```bash
-uv run python experiments/07_checkpoint_bench/summarize.py --csv all.csv
+uv run python experiments/nirajan_experiments/07_checkpoint_bench/summarize.py --csv all.csv
 ```
 
 ## Running on NCSA Delta
 
 ```bash
 # once, on a login node, from your clone of the repo:
-bash experiments/07_checkpoint_bench/slurm/setup_delta.sh
+bash experiments/nirajan_experiments/07_checkpoint_bench/slurm/setup_delta.sh
 
 # submit (from the repo root); everything after the script goes to bench.py:
-sbatch --account=<acct>-delta-gpu experiments/07_checkpoint_bench/slurm/delta.sbatch --preset medium
-sbatch --account=<acct>-delta-gpu --partition=gpuA40x4 experiments/07_checkpoint_bench/slurm/delta.sbatch \
+sbatch --account=<acct>-delta-gpu experiments/nirajan_experiments/07_checkpoint_bench/slurm/delta.sbatch --preset medium
+sbatch --account=<acct>-delta-gpu --partition=gpuA40x4 experiments/nirajan_experiments/07_checkpoint_bench/slurm/delta.sbatch \
        --layers 12,24,48 --width 1024,1600 --tokens 8192 --tag a40-sweep
 
 squeue -u $USER                                                  # is it running?
-tail -f experiments/07_checkpoint_bench/runs/slurm-<job>.out     # live log
+tail -f experiments/nirajan_experiments/07_checkpoint_bench/runs/slurm-<job>.out     # live log
 ```
 
 Your account name is shown by the `accounts` command on Delta. Partition names, the time limit and memory

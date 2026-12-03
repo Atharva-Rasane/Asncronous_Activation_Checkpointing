@@ -1,13 +1,13 @@
 # 04: CPU reference implementation (no GPU needed)
 
 This is a from-scratch async activation checkpointing implementation that runs on a laptop CPU. Its schedule
-mirrors [`01_native_cuda_checkpointing/src/benchmark.cu`](../01_native_cuda_checkpointing/src/benchmark.cu)
+mirrors [`01_native_cuda_checkpointing/src/benchmark.cu`](../../01_native_cuda_checkpointing/src/benchmark.cu)
 one-to-one, so the CUDA design can be read, tested and modified without CUDA.
 
 ```bash
 uv sync                                                  # once: creates .venv with Python 3.12 + torch (CPU)
 uv run pytest                                            # 25 tests, ~3 s
-uv run python experiments/04_cpu_reference/demo.py       # timings + stream timeline, ~3 s
+uv run python experiments/nirajan_experiments/04_cpu_reference/demo.py       # timings + stream timeline, ~3 s
 ```
 
 ## How CUDA maps onto this code

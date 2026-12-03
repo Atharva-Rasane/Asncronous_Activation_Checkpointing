@@ -2,13 +2,13 @@
 # One-time setup on an NCSA Delta LOGIN node (needs internet; compute nodes may not have it).
 #
 #   cd <your clone of the repo>
-#   bash experiments/07_checkpoint_bench/slurm/setup_delta.sh
+#   bash experiments/nirajan_experiments/07_checkpoint_bench/slurm/setup_delta.sh
 #
 # Creates <repo>/.venv with the exact package versions in uv.lock (PyTorch built for CUDA 12.6).
 # Nothing is installed system-wide: uv itself goes to ~/.local/bin, packages into .venv.
 set -euo pipefail
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 cd "$REPO"
 
 # The home quota is small and the PyTorch download is several GB. Point the uv cache somewhere roomier
@@ -30,7 +30,7 @@ print(f"torch {torch.__version__}, built for CUDA {torch.version.cuda}")
 print("GPU visible here:", torch.cuda.is_available(), "(False is expected on a login node)")
 EOF
 
-mkdir -p experiments/07_checkpoint_bench/runs  # SLURM writes its .out files here; it must exist
+mkdir -p experiments/nirajan_experiments/07_checkpoint_bench/runs  # SLURM writes its .out files here; it must exist
 echo
 echo "Setup done. Submit a job from $REPO with, for example:"
-echo "  sbatch --account=<your_account>-delta-gpu experiments/07_checkpoint_bench/slurm/delta.sbatch --preset medium"
+echo "  sbatch --account=<your_account>-delta-gpu experiments/nirajan_experiments/07_checkpoint_bench/slurm/delta.sbatch --preset medium"

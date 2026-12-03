@@ -5,8 +5,8 @@ schedules of experiments 01 and 02. It answers "what if" questions about schedul
 run, without a GPU.
 
 ```bash
-uv run python experiments/05_gpu_simulator/validate.py   # calibrate + compare with measurements, ~3 s
-uv run pytest experiments/05_gpu_simulator                # engine and schedule tests
+uv run python experiments/nirajan_experiments/05_gpu_simulator/validate.py   # calibrate + compare with measurements, ~3 s
+uv run pytest experiments/nirajan_experiments/05_gpu_simulator                # engine and schedule tests
 ```
 
 ## How it works

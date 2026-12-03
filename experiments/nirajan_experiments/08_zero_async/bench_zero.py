@@ -1,13 +1,13 @@
 """Benchmark ZeRO stages 0-3 on N processes: GPUs (NCCL) on a cluster, CPU processes (gloo) on a laptop.
 
     # laptop: 4 CPU processes, tiny model (~5 s)
-    uv run python experiments/08_zero_async/bench_zero.py --nproc 4 --preset smoke
+    uv run python experiments/nirajan_experiments/08_zero_async/bench_zero.py --nproc 4 --preset smoke
 
     # one node with 4 GPUs (what slurm/delta_zero.sbatch runs)
-    uv run torchrun --standalone --nproc-per-node 4 experiments/08_zero_async/bench_zero.py --preset medium
+    uv run torchrun --standalone --nproc-per-node 4 experiments/nirajan_experiments/08_zero_async/bench_zero.py --preset medium
 
     # stage 3 with and without weight prefetch (1 and 2 blocks ahead)
-    uv run python experiments/08_zero_async/bench_zero.py --nproc 4 --stages 3 --prefetch 0,1,2
+    uv run python experiments/nirajan_experiments/08_zero_async/bench_zero.py --nproc 4 --stages 3 --prefetch 0,1,2
 
 For each variant (a stage, plus a prefetch depth for stage 3) it:
   1. checks correctness on a small copy of the model: after 2 Adam steps, every rank's weights must
@@ -46,7 +46,7 @@ import zero_gpu
 from zero_gpu import ZeroTrainer
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[2]
 log = logging.getLogger("zero")
 
 PRESETS = {  # layers, width, tokens per rank, warmup, rounds

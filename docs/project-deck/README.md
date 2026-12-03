@@ -19,8 +19,8 @@ FONTCONFIG_FILE=~/.claude/slide-themes/fonts.conf soffice --headless --convert-t
 
 ## Sources
 
-- Numbers come from `experiments/07_checkpoint_bench/results/FINDINGS.md`, `experiments/08_zero_async/results/FINDINGS.md`,
+- Numbers come from `experiments/nirajan_experiments/07_checkpoint_bench/results/FINDINGS.md`, `experiments/nirajan_experiments/08_zero_async/results/FINDINGS.md`,
   and the aggregate and `summary.md` tables next to them. They are copied into `make_figures.py`.
 - The trace figure reads `trace_windows.json`. That file was cut from Nsight job 24635171 with
   `python3 extract_trace.py nsys_24635171.sqlite > trace_windows.json`. The sqlite export (33 MB) stays on Delta, in
-  `aac-zero-async/experiments/08_zero_async/runs/`.
+  `aac-zero-async/experiments/nirajan_experiments/08_zero_async/runs/`.

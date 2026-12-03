@@ -30,9 +30,9 @@ explicit = true
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-extraPaths = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator", "experiments/06_zero_cpu", "experiments/07_checkpoint_bench", "experiments/08_zero_async"]
+extraPaths = ["experiments/nirajan_experiments/04_cpu_reference", "experiments/nirajan_experiments/05_gpu_simulator", "experiments/nirajan_experiments/06_zero_cpu", "experiments/nirajan_experiments/07_checkpoint_bench", "experiments/nirajan_experiments/08_zero_async"]
 
 [tool.pytest.ini_options]
-testpaths = ["experiments/04_cpu_reference/tests", "experiments/05_gpu_simulator/tests", "experiments/06_zero_cpu/tests", "experiments/07_checkpoint_bench/tests", "experiments/08_zero_async/tests"]
-pythonpath = ["experiments/04_cpu_reference", "experiments/05_gpu_simulator", "experiments/06_zero_cpu", "experiments/07_checkpoint_bench", "experiments/08_zero_async"]
+testpaths = ["experiments/nirajan_experiments/04_cpu_reference/tests", "experiments/nirajan_experiments/05_gpu_simulator/tests", "experiments/nirajan_experiments/06_zero_cpu/tests", "experiments/nirajan_experiments/07_checkpoint_bench/tests", "experiments/nirajan_experiments/08_zero_async/tests"]
+pythonpath = ["experiments/nirajan_experiments/04_cpu_reference", "experiments/nirajan_experiments/05_gpu_simulator", "experiments/nirajan_experiments/06_zero_cpu", "experiments/nirajan_experiments/07_checkpoint_bench", "experiments/nirajan_experiments/08_zero_async"]
 addopts = "-q"

@@ -1,6 +1,6 @@
 """ZeRO stages 0-3 that run on real GPUs (NCCL) as well as CPU processes (gloo), with timing.
 
-The math is the same as experiments/06_zero_cpu/zero.py, which is the readable, exactly-tested
+The math is the same as experiments/nirajan_experiments/06_zero_cpu/zero.py, which is the readable, exactly-tested
 reference. This version is built for measurement:
 
   * device and dtype are parameters (bf16 compute + fp32 master weights and Adam state, like real
@@ -26,7 +26,7 @@ Gathers run on their own process group. NCCL runs all collectives of one group i
 internal stream, so with a single group a prefetched all-gather would queue behind the backward pass's
 reduce-scatters (and vice versa). A second group gives the gathers their own stream, as FSDP does.
 
-Activation checkpointing (`recompute=`), the schedule of experiments/04_cpu_reference/runner.py:
+Activation checkpointing (`recompute=`), the schedule of experiments/nirajan_experiments/04_cpu_reference/runner.py:
   base   keep (u, h) of every block
   sync   checkpointed blocks drop (u, h) after forward; backward recomputes them on the compute stream
   async  a second "recovery" stream recomputes `slots` checkpoints ahead; per-slot events

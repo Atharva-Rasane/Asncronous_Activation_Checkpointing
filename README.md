@@ -13,6 +13,7 @@ Atharva Rasane and Nirajan Paudel
 | [Experiment 3 · Kernel fusion](experiments/03_pytorch_stream_overlap/README.md) | Explores overlapping independent forward recomputation and backward work inside one fused CUDA kernel. |
 | [Experiment 4 · ZeRO-2 vs. ZeRO-3](experiments/09_delta_checkmate_zero/README.md) | Runs the main distributed comparison on Delta between Checkmate-optimized ZeRO-2 with synchronous activation checkpointing and a ZeRO-3 baseline. |
 | [Experiment 5 · Weight prefetch](experiments/10_delta_zero_replay/README.md) | An untested follow-up that explores prefetching sharded model weights for activation recomputation. |
+| [Nirajan's experiments](experiments/nirajan_experiments/README.md) | CPU reference, GPU simulation, checkpoint benchmarks, and ZeRO implementations. |
 
 ### Output files
 

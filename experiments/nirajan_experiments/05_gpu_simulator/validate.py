@@ -1,7 +1,7 @@
 """Calibrate the simulator on measured baseline forward time, then compare its predictions with the
 measured base/sync/async backward times of experiments 01 and 02.
 
-    uv run python experiments/05_gpu_simulator/validate.py
+    uv run python experiments/nirajan_experiments/05_gpu_simulator/validate.py
 
 Only ONE number per configuration is fitted: `scale`, chosen so that simulated *base forward* time
 equals the measured base forward time. Base backward, sync and async times are predictions.

@@ -1,15 +1,15 @@
 """Benchmark base / sync / async activation checkpointing on a GPU (or the CPU stream model).
 
     # laptop smoke test (CPU threads play the streams; checks correctness + the whole pipeline)
-    uv run python experiments/07_checkpoint_bench/bench.py --preset smoke
+    uv run python experiments/nirajan_experiments/07_checkpoint_bench/bench.py --preset smoke
 
     # one GPU config
-    uv run python experiments/07_checkpoint_bench/bench.py --layers 24 --width 1024 --tokens 8192
+    uv run python experiments/nirajan_experiments/07_checkpoint_bench/bench.py --layers 24 --width 1024 --tokens 8192
 
     # a sweep: every comma-separated value is crossed with the others
-    uv run python experiments/07_checkpoint_bench/bench.py --layers 12,24 --width 768,1600 --tokens 4096,16384
+    uv run python experiments/nirajan_experiments/07_checkpoint_bench/bench.py --layers 12,24 --width 768,1600 --tokens 4096,16384
 
-Modes (same schedule code as experiments/04_cpu_reference/runner.py):
+Modes (same schedule code as experiments/nirajan_experiments/04_cpu_reference/runner.py):
     base   keep all activations, no recompute         fastest, most memory
     sync   recompute each checkpointed block right before its backward, same stream
     async  recompute on a second stream, `--slots` blocks ahead, overlapping backward
@@ -45,8 +45,8 @@ from pathlib import Path
 import torch
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
-sys.path.insert(0, str(REPO / "experiments" / "04_cpu_reference"))
+REPO = HERE.parents[2]
+sys.path.insert(0, str(HERE.parent / "04_cpu_reference"))
 import streams as cpu_streams  # noqa: E402
 from model import autograd_reference, init_params  # noqa: E402
 from runner import MODES, Runner  # noqa: E402

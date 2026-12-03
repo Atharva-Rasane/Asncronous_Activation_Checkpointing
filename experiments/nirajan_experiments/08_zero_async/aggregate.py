@@ -1,7 +1,7 @@
 """Combine repeated bench_zero.py jobs: mean step time per variant with a 95% confidence interval.
 
-    uv run python experiments/08_zero_async/aggregate.py results/delta_*/*combo*
-    uv run python experiments/08_zero_async/aggregate.py runs/*combo-r* --baseline zero3+sync
+    uv run python experiments/nirajan_experiments/08_zero_async/aggregate.py results/delta_*/*combo*
+    uv run python experiments/nirajan_experiments/08_zero_async/aggregate.py runs/*combo-r* --baseline zero3+sync
 
 Why repeats: within one job, the 20 timed steps of a variant are very consistent (p10..p90 within ~1%), but
 the same variant differs by ~1.5% between jobs (different node, GPU clocks, NCCL topology). A difference

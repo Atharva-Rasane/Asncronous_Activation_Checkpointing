@@ -18,17 +18,17 @@ fp32 Adam (like real mixed-precision training), buffers allocated up front, ever
 
 ```bash
 # laptop: 4 CPU processes play 4 GPUs (~2 s)
-uv run python experiments/08_zero_async/bench_zero.py --nproc 4 --preset smoke
-uv run python experiments/08_zero_async/bench_zero.py --nproc 4 --stages 3 --prefetch 0,1,2 --layers 8 --width 256 --tokens 256
-uv run python experiments/08_zero_async/bench_zero.py --nproc 4 --stages 3 --prefetch 0,1 --recompute base,sync,async --layers 8 --width 256 --tokens 256
-uv run pytest experiments/08_zero_async                   # 12 tests, incl. world size 3 (padded shards)
+uv run python experiments/nirajan_experiments/08_zero_async/bench_zero.py --nproc 4 --preset smoke
+uv run python experiments/nirajan_experiments/08_zero_async/bench_zero.py --nproc 4 --stages 3 --prefetch 0,1,2 --layers 8 --width 256 --tokens 256
+uv run python experiments/nirajan_experiments/08_zero_async/bench_zero.py --nproc 4 --stages 3 --prefetch 0,1 --recompute base,sync,async --layers 8 --width 256 --tokens 256
+uv run pytest experiments/nirajan_experiments/08_zero_async                   # 12 tests, incl. world size 3 (padded shards)
 
-# NCSA Delta: one node, 4 x A100 (setup once with experiments/07_checkpoint_bench/slurm/setup_delta.sh)
-sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium
-sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset large --tag large
-sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium --stages 3 --prefetch 0,1,2 --tag prefetch
+# NCSA Delta: one node, 4 x A100 (setup once with experiments/nirajan_experiments/07_checkpoint_bench/slurm/setup_delta.sh)
+sbatch --account=bidb-delta-gpu experiments/nirajan_experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium
+sbatch --account=bidb-delta-gpu experiments/nirajan_experiments/08_zero_async/slurm/delta_zero.sbatch --preset large --tag large
+sbatch --account=bidb-delta-gpu experiments/nirajan_experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium --stages 3 --prefetch 0,1,2 --tag prefetch
 # the main experiment: ZeRO-3 x prefetch x recompute, 9 variants in one job
-sbatch --account=bidb-delta-gpu experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium --stages 3 \
+sbatch --account=bidb-delta-gpu experiments/nirajan_experiments/08_zero_async/slurm/delta_zero.sbatch --preset medium --stages 3 \
        --prefetch 0,1,2 --recompute base,sync,async --tag combo
 ```
 

@@ -29,10 +29,10 @@ build/
 Thumbs.db
 
 # --- Benchmark run outputs (copy summaries you want to keep into a results/ folder) ---
-experiments/07_checkpoint_bench/runs/*
-!experiments/07_checkpoint_bench/runs/.gitkeep
-experiments/08_zero_async/runs/*
-!experiments/08_zero_async/runs/.gitkeep
+experiments/nirajan_experiments/07_checkpoint_bench/runs/*
+!experiments/nirajan_experiments/07_checkpoint_bench/runs/.gitkeep
+experiments/nirajan_experiments/08_zero_async/runs/*
+!experiments/nirajan_experiments/08_zero_async/runs/.gitkeep
 
 # Explainer pages / slides built from the results (published as artifacts, not tracked)
 presentation/

@@ -1,8 +1,8 @@
 """Combine the results of many bench.py runs (e.g. several Delta jobs) into one table.
 
-    uv run python experiments/07_checkpoint_bench/summarize.py                     # every run under runs/
-    uv run python experiments/07_checkpoint_bench/summarize.py runs/2026*_123456*  # chosen runs
-    uv run python experiments/07_checkpoint_bench/summarize.py --csv all.csv
+    uv run python experiments/nirajan_experiments/07_checkpoint_bench/summarize.py                     # every run under runs/
+    uv run python experiments/nirajan_experiments/07_checkpoint_bench/summarize.py runs/2026*_123456*  # chosen runs
+    uv run python experiments/nirajan_experiments/07_checkpoint_bench/summarize.py --csv all.csv
 
 Each row is one (run, config). The GPU name and SLURM job id come from the run's env.json, so results
 from A100 and A40 nodes, or different code versions (git commit), stay distinguishable.

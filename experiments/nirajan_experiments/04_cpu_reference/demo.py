@@ -1,7 +1,7 @@
 """Time base / sync / async on CPU and draw the async stream timeline.
 
-    uv run python experiments/04_cpu_reference/demo.py            # about 10 s, light on the machine
-    uv run python experiments/04_cpu_reference/demo.py --help
+    uv run python experiments/nirajan_experiments/04_cpu_reference/demo.py            # about 10 s, light on the machine
+    uv run python experiments/nirajan_experiments/04_cpu_reference/demo.py --help
 
 CPU cores play the role of GPU SMs. With `--threads 1`, each stream uses one core, so the recovery
 stream runs on otherwise idle hardware, like a small model on a big GPU. With all cores per stream,

@@ -1,5 +1,5 @@
 """Figures for the project deck (docs/project-deck). All numbers are copied from
-experiments/07_checkpoint_bench/results/FINDINGS.md and experiments/08_zero_async/results/ (FINDINGS.md, the
+experiments/nirajan_experiments/07_checkpoint_bench/results/FINDINGS.md and experiments/nirajan_experiments/08_zero_async/results/ (FINDINGS.md, the
 aggregate tables, the per-job summary.md files); the trace figure reads trace_windows.json (extract_trace.py).
 
     uv run --no-project --with matplotlib --with numpy python make_figures.py

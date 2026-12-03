@@ -16,7 +16,7 @@ Model
   stream are resident on the GPU at dispatch time. This is a crude stand-in for contention in
   shared resources the SM model ignores (DRAM bandwidth, L2, ...).
 
-Events follow CUDA semantics exactly as in experiments/04_cpu_reference/streams.py: `wait` captures
+Events follow CUDA semantics exactly as in experiments/nirajan_experiments/04_cpu_reference/streams.py: `wait` captures
 the latest record enqueued at call time, and waiting on a never-recorded event is a no-op.
 """
 from __future__ import annotations
