@@ -49,6 +49,18 @@ We could not reproduce the paper’s exact implementation or make a one-to-one c
 
 The GPT-2 sweep used 36 measured steps per mode. A separate confirmation of the smallest configuration had a confidence interval that included zero. The wide-layer benchmark used 240 measured steps per mode.
 
+#### Why overlap saved little time
+
+CUDA streams let independent kernels run concurrently when the GPU has resources available for both. In the ideal case, backward and recomputation keep their standalone speeds and finish sooner than the serial schedule. When backward already keeps the GPU busy, replay kernels can wait for resources, interleave with backward kernels, or run alongside them at reduced speed. Overlapping intervals on two streams can therefore produce little change in elapsed time.
+
+![Three kernel timelines comparing serial execution, ideal overlap, and overlap with contention](experiments/experiment1/results/nsight/two-stream-kernel-execution.png)
+
+*Illustrative timelines on a common time scale.* The bottom panel illustrates how gaps and longer kernels can leave two streams finishing at nearly the same time as the synchronous reference.
+
+The GPT-2 774M Nsight Systems trace showed this at kernel granularity. All **18 recomputations** finished before their activations were needed, but matched backward kernel time increased from **22.66 ms** in the synchronous run to **25.36 ms** in the asynchronous run (**11.9% longer**). Gaps inside block backward also grew from **1.86 ms to 3.04 ms** even though the host had already submitted the next kernels. These are profiler measurements of block backward, separate from the whole-step results above. [Nsight capture](experiments/experiment1/results/nsight/stretch_774m.nsys-rep) · [Kernel-level analysis](experiments/experiment1/notes/backward_diagnosis.md)
+
+This helps explain why the gain tapered off in the wider workloads above. As backward consumes more of the GPU resources replay also needs, a second stream has less opportunity to hide that work. The trace supports contention or device-side scheduling as an explanation. It does not identify which hardware resource was limiting, and it does not establish a model size at which overlap stops helping. [Kernel-level analysis](experiments/experiment1/notes/backward_diagnosis.md)
+
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
 ### Goal 3 · Compare ZeRO-2 with activation checkpointing against ZeRO-3
