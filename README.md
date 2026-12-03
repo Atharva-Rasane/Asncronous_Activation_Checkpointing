@@ -34,7 +34,7 @@ PaReprop demonstrated this kind of overlap in reversible networks. Our proposal 
 
 Ma et al.’s Async-Checkpoint studies asynchronous execution as a way to reduce the overhead of gradient checkpointing. We tested the same broad idea in native CUDA on comparable workloads. We did not reproduce the paper’s experiments directly. A separate stream recomputes an earlier transformer block while the main stream computes gradients for a later block. Both checkpointed modes replay the same blocks. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
 
-Each row compares synchronous and asynchronous checkpointing with the same replay policy for that workload. Step times are means.
+**The two-stream method worked, but the measured speedup was modest and workload-dependent.** In the controlled repeated-layer benchmark, overlap saved only **0.18 ms per step (0.65%)** over 240 measured steps per mode. Both modes replayed the same layers with the same kernels, and all tested gradients matched exactly. [Repeated-layer benchmark](experiments/experiment1/notes/identical_layers.md)
 
 | Workload | Synchronous checkpointing | Asynchronous checkpointing | Lower step time with async |
 | --- | ---: | ---: | ---: |
@@ -42,7 +42,7 @@ Each row compares synchronous and asynchronous checkpointing with the same repla
 | GPT-2 774M, 128 tokens, alternating-block replay | 43.98 ms | 42.01 ms | 4.48% |
 | 16 repeated 2,048-wide Dense → GELU layers, alternating-layer replay | 27.065 ms | 26.888 ms | 0.65% |
 
-We saw a modest gain on GPT-2 124M, but the benefit was small in the separate repeated-layer benchmark. Both modes replayed the same layers with the same kernels, and all tested gradients matched exactly. Over 240 measured steps per mode, overlap saved only **0.18 ms per step**. The 774M short-context run still showed a measurable gain, so model size alone did not determine the benefit. [Experiment 1 timings](experiments/experiment1/README.md) · [Model scaling](experiments/experiment1/notes/model_scaling.md) · [Repeated-layer benchmark](experiments/experiment1/notes/identical_layers.md)
+The GPT-2 runs recovered some of the checkpointing overhead. For example, the 124M run took **9.54 ms** with asynchronous checkpointing and **8.68 ms** with checkpointing disabled. In a separate 774M trace, backward kernels took longer while running alongside replay. That helps explain why seeing overlap in Nsight did not imply a comparable reduction in step time. [Experiment 1 timings](experiments/experiment1/README.md) · [Model scaling](experiments/experiment1/notes/model_scaling.md) · [Backward kernel analysis](experiments/experiment1/notes/backward_diagnosis.md)
 
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
