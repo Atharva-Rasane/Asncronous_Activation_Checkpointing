@@ -34,6 +34,30 @@ PaReprop demonstrated this kind of overlap in reversible networks. Our proposal 
 
 Async-Checkpoint studies how asynchronous execution can reduce gradient checkpointing overhead. We tested the same idea with two CUDA streams. One stream recomputed an earlier block’s activations while the other computed gradients for a later block. [Async-Checkpoint paper](https://dl.acm.org/doi/pdf/10.1145/3832810.3832892)
 
+The diagram shows the two-stream overlap pattern we tested.
+
+```mermaid
+sequenceDiagram
+    participant Replay as Stream 1 · Activation replay
+    participant Backward as Stream 2 · Backward
+    Replay->>Backward: Block 3 activations ready
+    par While backward runs for block 3
+        Replay->>Replay: Recompute block 2 from its saved checkpoint
+    and
+        Backward->>Backward: Compute block 3 gradients
+    end
+    Replay->>Backward: Block 2 activations ready
+    par While backward runs for block 2
+        Replay->>Replay: Recompute block 1 from its saved checkpoint
+    and
+        Backward->>Backward: Compute block 2 gradients
+    end
+    Replay->>Backward: Block 1 activations ready
+    Backward->>Backward: Compute block 1 gradients
+```
+
+Backward for each block waits for both its recomputed activations and the gradients from the next block. The overlap helps only when running both streams together shortens the step.
+
 We could not reproduce the paper’s exact implementation or make a one-to-one comparison. In our native CUDA tests, some smaller, narrower configurations showed modest speedups over synchronous checkpointing. The benefit generally diminished on the larger configurations we tested and was negligible in the 2,048-wide benchmark. We did not reproduce a meaningful speedup on that wider workload. [GPT-2 shape sweep](experiments/experiment1/notes/shape_fit.md) · [Wide-layer benchmark](experiments/experiment1/notes/identical_layers.md)
 
 | Workload | Synchronous step | Asynchronous step | Reduction |
