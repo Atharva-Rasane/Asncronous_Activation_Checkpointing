@@ -36,13 +36,11 @@ Ma et al.’s Async-Checkpoint studies asynchronous execution as a way to reduce
 
 **The two-stream method worked, but the measured speedup was modest and workload-dependent.** In the controlled repeated-layer benchmark, overlap saved only **0.18 ms per step (0.65%)** over 240 measured steps per mode. Both modes replayed the same layers with the same kernels, and all tested gradients matched exactly. [Repeated-layer benchmark](experiments/experiment1/notes/identical_layers.md)
 
-| Workload | Synchronous checkpointing | Asynchronous checkpointing | Lower step time with async |
-| --- | ---: | ---: | ---: |
-| GPT-2 124M, 128 tokens, alternating-block replay | 10.08 ms | 9.54 ms | 5.40% |
-| GPT-2 774M, 128 tokens, alternating-block replay | 43.98 ms | 42.01 ms | 4.48% |
-| 16 repeated 2,048-wide Dense → GELU layers, alternating-layer replay | 27.065 ms | 26.888 ms | 0.65% |
+| Controlled workload | Synchronous checkpointing | Asynchronous checkpointing |
+| --- | ---: | ---: |
+| 16 repeated 2,048-wide Dense → GELU layers, alternating-layer replay | 27.065 ms | 26.888 ms |
 
-The GPT-2 runs recovered some of the checkpointing overhead. For example, the 124M run took **9.54 ms** with asynchronous checkpointing and **8.68 ms** with checkpointing disabled. In a separate 774M trace, backward kernels took longer while running alongside replay. That helps explain why seeing overlap in Nsight did not imply a comparable reduction in step time. [Experiment 1 timings](experiments/experiment1/README.md) · [Model scaling](experiments/experiment1/notes/model_scaling.md) · [Backward kernel analysis](experiments/experiment1/notes/backward_diagnosis.md)
+The earlier GPT-2 timings include implementation changes, so we report them separately and use the repeated-layer benchmark to assess the effect of overlapping replay and backward. A separate 774M Nsight trace showed that backward kernels took longer while running alongside replay, illustrating why overlapping work can yield little improvement in step time. [Earlier GPT-2 timings](experiments/experiment1/README.md) · [Backward kernel analysis](experiments/experiment1/notes/backward_diagnosis.md)
 
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
