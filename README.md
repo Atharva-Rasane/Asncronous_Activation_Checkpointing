@@ -1,48 +1,26 @@
 # Asynchronous Activation Checkpointing
 
-**Question:** activation checkpointing saves memory by discarding activations in the forward pass
-and recomputing them during backward. Can that recomputation run *concurrently* with the backward
-of later layers, on a second CUDA stream, so that its cost is hidden?
+Atharva Rasane and Nirajan Paudel
 
-## Contributors
+## Repository navigation
 
-- Atharva Rasane
-- Nirajan Paudel
+| Where to look | What it covers |
+| --- | --- |
+| [Project proposal](Project_Proposal.pdf) and [presentation](Presentation.pdf) | The original research question, approach, and goals |
+| [LiteratureSurvey/Links.md](LiteratureSurvey/Links.md) | References and papers we consulted during the project |
+| [Experiment 1 · Asynchronous checkpointing](experiments/01_native_cuda_checkpointing/README.md) | Implements activation recomputation on a separate CUDA stream so it can overlap with backward computation. |
+| [Experiment 2 · Checkmate scheduling](experiments/02_checkmate_schedule/README.md) | Gets the Checkmate solver ready to generate schedules that decide which activations to save and which to recompute. |
+| [Experiment 3 · Kernel fusion](experiments/03_pytorch_stream_overlap/README.md) | Explores overlapping independent forward recomputation and backward work inside one fused CUDA kernel. |
+| [Experiment 4 · ZeRO-2 vs. ZeRO-3](experiments/09_delta_checkmate_zero/README.md) | Runs the main distributed comparison on Delta between Checkmate-optimized ZeRO-2 with synchronous activation checkpointing and a ZeRO-3 baseline. |
+| [Experiment 5 · Weight prefetch](experiments/10_delta_zero_replay/README.md) | An untested follow-up that explores prefetching sharded model weights for activation recomputation. |
 
-## Repository map
+### Output files
 
-| Path | What it is | Needs |
-| --- | --- | --- |
-| [`experiments/01_native_cuda_checkpointing`](experiments/01_native_cuda_checkpointing/README.md) | Native CUDA (llm.c GPT-2 kernels): no checkpointing vs sync vs async replay. Also overlap profiling, model scaling, SM partitioning, and identical-layer / tiny-model variants | NVIDIA GPU, CUDA 12.4, MSVC (Windows build scripts) |
-| [`experiments/02_checkmate_schedule`](experiments/02_checkmate_schedule/README.md) | Checkmate ILP chooses which blocks to replay for GPT-2 774M / 1024 tokens; sync vs async execution of that plan | Same as experiment 1, plus Python for `solve.py` |
-| [`experiments/03_pytorch_stream_overlap`](experiments/03_pytorch_stream_overlap/README.md) | PyTorch two-stream overlap of independent forward/backward workloads across 7 model families | NVIDIA GPU, PyTorch |
-| [`experiments/04_cpu_reference`](experiments/04_cpu_reference/README.md) | CPU re-implementation of the async schedule (threads as streams), with bit-exact gradient tests, a negative-control race test and a timing demo | Python only: `uv sync` |
-| [`experiments/05_gpu_simulator`](experiments/05_gpu_simulator/README.md) | Discrete-event GPU model running the exact exp 01/02 schedules; calibrated on forward time, predicts 774M backward within 3%; shows SM idleness alone can't explain large-model overlap | Python only |
-| [`experiments/06_zero_cpu`](experiments/06_zero_cpu/README.md) | ZeRO stages 0–3 from scratch on CPU processes (gloo); trains identically to single-process, memory and communication match the ZeRO formulas | Python only |
-| [`experiments/07_checkpoint_bench`](experiments/07_checkpoint_bench/README.md) | The exp 04 schedule on real CUDA streams: base/sync/async via flags, size sweeps, correctness gate, paired timing stats, run logs, NCSA Delta SLURM scripts | NVIDIA GPU (or CPU for a smoke test) |
-| [`experiments/08_zero_async`](experiments/08_zero_async/README.md) | ZeRO stages 0–3 on real GPUs (NCCL) or CPU processes; plus stage-3 weight prefetch and sync/async activation recompute in one trainer; every combination checked against single-process training; 4-GPU Delta script | 4 GPUs (or CPU processes for a smoke test) |
-| [`docs/REVIEW.md`](docs/REVIEW.md) | Code review of experiments 1–3: verified-correct parts, open issues, methodology notes | — |
-| [`third_party/`](third_party/README.md) | Vendored llm.c, cutlass and Checkmate (shared by experiments 1 and 2), their provenance, and our local llm.c patch | — |
-| [`tools/check_paths.py`](tools/check_paths.py) | Static check that links, `#include`s, build-script paths and Python imports all resolve. Run after moving files | Python 3 only |
-| [`LiteratureSurvey`](LiteratureSurvey/Links.md) | Papers we read, with summaries | — |
-| [`Diary.md`](Diary.md), [`ToDo.md`](ToDo.md) | Project log and task list | — |
+- **Experiment 1 · Nsight Systems.** Open the raw captures in Nsight Systems to inspect the CUDA timelines. [Native overlap capture, 3.57 MiB](experiments/01_native_cuda_checkpointing/results/nsight/native_overlap.nsys-rep) · [Overlap rerun capture, 569 KiB](experiments/01_native_cuda_checkpointing/results/nsight/native_overlap_rerun.nsys-rep) · [GPT-2 774M backward capture, 16.35 MiB](experiments/01_native_cuda_checkpointing/results/nsight/stretch_774m.nsys-rep) · [Extracted overlap measurements, 2.53 KiB](experiments/01_native_cuda_checkpointing/results/analysis.json)
+- **Experiment 4 · Delta.** The archive contains the experiment summary, per-rank iteration logs, memory and throughput metrics, network snapshots, Slurm accounting, and Checkmate plans. [Delta results archive, 18.52 MiB uncompressed](https://github.com/Atharva-Rasane/Asncronous_Activation_Checkpointing/tree/ab59a8a20abd8b148b7f3e8cf917bf9b6189c28f/experiments/09_delta_checkmate_zero/results/delta-24806277)
 
-## Headline results so far
+## Project introduction
 
-| Setting | Async vs sync | Async vs no checkpointing |
-| --- | --- | --- |
-| GPT-2 124M, T=128, every other block replayed (exp. 1) | 5.4% faster (95% CI 2.6–8.1%) | still slower |
-| GPT-2 774M, T=1024, Checkmate plan (exp. 2) | 1.5% faster (95% CI 1.0–1.9%) | still slower |
+Activation checkpointing saves GPU memory by discarding some forward-pass activations and recomputing them during backpropagation. In a synchronous schedule, backward waits for those activations to be reconstructed. We set out to see whether the GPU could recompute an earlier segment while calculating gradients for a later one, reducing the cost of checkpointing while preserving its memory savings and gradient correctness.
 
-Recovery and backward compete for the same SMs, so overlap only pays off when backward leaves
-SMs idle. See `docs/REVIEW.md` for the caveats.
-
-## Large files
-
-Nsight profiler traces (`*.nsys-rep`, `*.sqlite`) and build outputs are git-ignored. Extracted
-measurements are committed as CSV/JSON next to each experiment. The historical traces can be
-restored from commit `5002cc2` (see `docs/REVIEW.md`).
-
-## Literature Survey
-
-The [literature survey](LiteratureSurvey/Links.md) lists the papers we read during this project. Each entry includes a summary of our understanding and key takeaways. It also includes papers that we found interesting and may explore further.
+PaReprop demonstrated this kind of overlap in reversible networks. Our proposal asked whether it could work in ordinary networks, where recomputation starts from a saved activation. The project explored CUDA streams and kernel fusion as ways to overlap the work, and prepared Checkmate to choose what to save and recompute under a memory budget. The distributed part of the project asked how checkpointed ZeRO-2 compares with ZeRO-3 in throughput and peak GPU memory. [Project proposal](Project_Proposal.pdf) · [Presentation](Presentation.pdf)

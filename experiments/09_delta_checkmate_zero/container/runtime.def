@@ -1,0 +1,15 @@
+Bootstrap: localimage
+From: {{ base }}
+
+%files
+    {{ deps }} /opt/checkmate/deps
+    {{ kernel }} /opt/checkmate/flash-attn2
+
+%environment
+    export PYTHONPATH="/opt/checkmate/deps"
+    export HF_HUB_OFFLINE=1
+    export LOCAL_KERNELS="kernels-community/flash-attn2=/opt/checkmate/flash-attn2"
+
+%labels
+    Experiment Qwen3-4B-Base Checkmate ZeRO comparison
+    FlashAttention2Snapshot db6b51744f0cd7061386442c09df890fc6d9f47e

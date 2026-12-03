@@ -5,7 +5,7 @@ import numpy as np
 from checkmate.core.dfgraph import DFGraph
 from checkmate.core.utils.definitions import Vertex
 
-SOLVER_DTYPE = np.int
+SOLVER_DTYPE = int
 
 
 def setup_implied_s_backwards(g: DFGraph, s: np.ndarray = None):

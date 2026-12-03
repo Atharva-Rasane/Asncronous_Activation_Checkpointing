@@ -97,7 +97,7 @@ def schedule_from_rs(g: DFGraph, r: np.ndarray, s: np.ndarray) -> Tuple[Optional
     with Timer("schedule_rs_matrix") as schedule_timer:
         # compute last usage to determine whether to update auxiliary variables
         # last_used = {i: max([t for t in range(T) if r[t, i] == 1]) for i in range(T)}
-        mem_usage = np.zeros((T, T), dtype=np.int)
+        mem_usage = np.zeros((T, T), dtype=int)
         sb = ScheduleBuilder(g, verbosity=1)
         for t in range(T):
             # Free unused checkpoints

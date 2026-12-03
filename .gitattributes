@@ -1,0 +1,2 @@
+experiments/build-linux.sh text eol=lf
+experiments/delta-smoke.sbatch text eol=lf

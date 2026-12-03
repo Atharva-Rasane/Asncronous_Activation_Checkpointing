@@ -9,6 +9,7 @@ import html
 import json
 import random
 import statistics
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -125,6 +126,9 @@ _nvtx = None
 
 
 def colored_range_push(label, color):
+    if sys.platform != "win32":
+        torch.cuda.nvtx.range_push(label)
+        return
     global _nvtx
     if _nvtx is None:
         _nvtx = ctypes.CDLL(str(Path(torch.__file__).parent / "lib" / "nvToolsExt64_1.dll"))
@@ -143,7 +147,10 @@ def colored_range_push(label, color):
 
 
 def colored_range_pop():
-    _nvtx.nvtxRangePop()
+    if sys.platform == "win32":
+        _nvtx.nvtxRangePop()
+    else:
+        torch.cuda.nvtx.range_pop()
 
 
 def elapsed_ms(a, b):

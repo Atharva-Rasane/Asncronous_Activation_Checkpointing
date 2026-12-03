@@ -1,4 +1,4 @@
-import fractions
+import math
 from collections import defaultdict
 from functools import reduce
 
@@ -52,7 +52,7 @@ def connected_components(adj_list: AdjList):
 
 def gcd(*args):
     values = np.array(list(args))
-    intvalues = values.astype(np.int)
+    intvalues = values.astype(int)
     if not np.allclose(intvalues, values):  # GCD is 1 if values are not integral
         return 1
-    return reduce(fractions.gcd, intvalues)
+    return reduce(math.gcd, intvalues)

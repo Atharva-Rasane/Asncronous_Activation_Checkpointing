@@ -112,7 +112,7 @@ def solve_checkmate_cvxpy(
     schedule, aux_data, min_threshold = None, None, None
     if lp_feasible:  # round the solution
         for threshold in rounding_thresholds:
-            s_ = (s >= threshold).astype(np.int)
+            s_ = (s >= threshold).astype(int)
             r_ = solve_r_opt(g, s_)
             schedule_, aux_data_ = schedule_from_rs(g, r_, s_)
             if aux_data_.activation_ram <= budget and (aux_data is None or aux_data_.cpu <= aux_data.cpu):
