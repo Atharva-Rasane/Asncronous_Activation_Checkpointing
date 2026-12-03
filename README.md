@@ -40,9 +40,9 @@ Each row compares synchronous and asynchronous checkpointing with the same repla
 | --- | ---: | ---: | ---: |
 | GPT-2 124M, 128 tokens, alternating-block replay | 10.08 ms | 9.54 ms | 5.40% |
 | GPT-2 774M, 128 tokens, alternating-block replay | 43.98 ms | 42.01 ms | 4.48% |
-| GPT-2 774M, 1,024 tokens, Checkmate replay schedule | 234.89 ms | 231.31 ms | 1.53% |
+| 16 repeated 2,048-wide Dense → GELU layers, alternating-layer replay | 27.065 ms | 26.888 ms | 0.65% |
 
-The 1,024-token benchmark also used a different replay policy, so the table does not isolate model size or context length as the cause of the smaller gain. A separate 774M Nsight trace showed that backward kernels took longer while running alongside recomputation. [Experiment 1 timings](experiments/experiment1/README.md) · [Model scaling](experiments/experiment1/notes/model_scaling.md) · [Long-context timings](experiments/nirajan_experiments/02_checkmate_schedule/performance_tuning.md) · [Backward kernel analysis](experiments/experiment1/notes/backward_diagnosis.md)
+We saw a modest gain on GPT-2 124M, but the benefit was small in the separate repeated-layer benchmark. Both modes replayed the same layers with the same kernels, and all tested gradients matched exactly. Over 240 measured steps per mode, overlap saved only **0.18 ms per step**. The 774M short-context run still showed a measurable gain, so model size alone did not determine the benefit. [Experiment 1 timings](experiments/experiment1/README.md) · [Model scaling](experiments/experiment1/notes/model_scaling.md) · [Repeated-layer benchmark](experiments/experiment1/notes/identical_layers.md)
 
 ### Goal 2 · Adapt Checkmate for asynchronous recomputation
 
